@@ -160,6 +160,66 @@ a.m-an{text-decoration:none;border-color:var(--line);margin:0;box-sizing:border-
 .ud .rev.done .rv-t{background:var(--muted)}.ud .rev.done .rv-m{font-weight:400}.ud .rev.done i{color:var(--muted)}
 [data-theme="dark"] .ud .rev .rv-t{color:#1a1410}
 @media (min-width:1080px){.ud .rev{width:calc((100% - 12px)*7/12);box-sizing:border-box}.ud .rev:has(+ .now.solo){width:auto}}
+
+/* 2026-11-30 첫 화면 재구성: 좌우 반(수험생 / 예비 고1·2·3) */
+.ud .top1{font-family:var(--f-title);font-size:1.12rem;line-height:1.4;color:var(--navy);margin:2px 0 -4px;font-weight:700}
+.ud .halves{display:flex;flex-direction:column;gap:26px}
+.ud .half{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ud .half-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;border-bottom:2px solid var(--navy);padding-bottom:7px}
+.ud .half-h b{font-family:var(--f-title);font-size:1.3rem;color:var(--navy)}
+.ud .half-h span{font-size:.82rem;color:var(--muted)}
+.ud .hr .half-h{border-color:var(--accent)}.ud .hr .half-h b{color:var(--accent)}
+.ud .halves .rev{margin:0;width:auto!important}
+.ud .rev.rv-r .rv-t{background:var(--navy);color:var(--navy-ink)}
+.ud .an .an-why{margin:-4px 0 12px;font-size:.78rem;color:rgba(255,255,255,.7);line-height:1.5}
+.ud .half.solo .an{flex:1}
+.ud .bk{display:flex;flex-direction:column;gap:0;background:var(--surface);border:1.5px solid var(--accent);border-radius:18px;padding:18px}
+.ud .bk .tag{background:var(--accent)}
+.ud .bk h2{font-family:var(--f-title);font-size:1.3rem;margin:9px 0 6px;line-height:1.35;color:var(--navy)}
+.ud .bk p{margin:0 0 14px;font-size:.88rem;color:var(--muted);line-height:1.6}
+.ud .covers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.ud .cv{display:flex;flex-direction:column;gap:5px;align-items:center;min-width:0}
+.ud .cv img{width:100%;aspect-ratio:497/702;object-fit:cover;border-radius:4px;border:1px solid var(--line);box-shadow:0 3px 10px rgba(22,35,63,.14);transition:transform .15s}
+.ud .bk:hover .cv img{transform:translateY(-2px)}
+.ud .cv small{font-size:.72rem;color:var(--ink);font-weight:600;white-space:nowrap}
+.ud .bk .who{display:block;margin:0 0 12px;font-size:.8rem;color:var(--muted);font-weight:400}
+.ud .bk .who b{color:var(--ink)}
+.ud .bk-go{margin-top:auto;display:flex;justify-content:center;gap:6px;background:var(--accent);color:#fff;font-weight:700;border-radius:12px;padding:12px;font-size:.95rem}
+.ud .bk-go i{font-style:normal}
+.ud .wm{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.ud .wm[hidden]{display:none}
+.ud .wm-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ud .wm .tag{background:var(--navy);color:var(--navy-ink)}
+.ud .wm-h em{font-style:normal;font-size:.8rem;color:var(--muted)}
+.ud .wm-fig{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
+.ud .wm-fig img{display:block;width:100%;height:auto}
+[data-theme="dark"] .ud .wm-fig img{filter:brightness(.9)}
+.ud .wm-src{font-size:.72rem;color:var(--muted)}
+.ud .wm p{margin:2px 0 0;font-size:.85rem;color:var(--muted);line-height:1.55}
+.ud .wm-steps{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:.74rem}
+.ud .wm-steps span{border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--ink);background:var(--sunk)}
+.ud .wm-steps span.on{border-color:var(--accent);color:var(--accent);font-weight:700;background:var(--accent-soft)}
+.ud .wm-steps i{font-style:normal;color:var(--muted)}
+.ud .wm-go{align-self:flex-start;margin-top:auto;background:none;border:1.5px solid var(--navy)!important;border-radius:12px;padding:9px 16px;font-weight:700;color:var(--navy)!important}
+.ud .wm-go i{font-style:normal}
+.ud .grid .card:last-child:nth-child(odd){grid-column:1/-1}
+#paid-slot .pd-book,#home-screen .paid .pd-book{text-decoration:none;color:inherit}
+@media (max-width:1079px){.ud .halves.kid-first .hr{order:-1}}
+@media (min-width:1080px){
+ .ud .top1{font-size:1.5rem;margin-top:8px}
+ .ud .halves{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto;column-gap:30px;row-gap:12px;align-items:stretch}
+ .ud .half{display:contents}
+ .ud .hl>*{grid-column:1}.ud .hr>*{grid-column:2}
+ .ud .half>.half-h{grid-row:1}.ud .half>.rev{grid-row:2}
+ .ud .hl>.an,.ud .hr>.bk{grid-row:3}.ud .hl>.ns,.ud .hr>.wm{grid-row:4}
+ .ud .half.solo>.an{grid-row:3/5}
+ .ud .an{justify-content:center}.ud .an h2{font-size:2rem}.ud .an p{font-size:.98rem}
+ .ud .wm-fig{flex:1;display:flex;align-items:center}.ud .wm-fig img{margin:auto}
+ .ud .an{padding:24px 26px}.ud .an h2{font-size:1.7rem;margin:12px 0 8px}
+ .ud .bk{padding:22px 24px}.ud .bk h2{font-size:1.7rem;margin:12px 0 8px}.ud .bk p{font-size:.95rem}
+ .ud .grid{grid-template-columns:repeat(3,1fr)}
+ .ud .grid .card:last-child:nth-child(odd){grid-column:auto}
+}
 </style>
 </head><body>
 <header class="site-h" id="site-h">
@@ -707,23 +767,16 @@ try{
   <div class="home-inner">
     <div class="pwa-bar" id="pwa-bar" hidden></div>
 <div class="ud" id="ud-home">
- <section class="face">
-  <div>
-   <small class="k">입시 수학 18년 · 수학·수리논술 강사가 만들고 직접 답합니다</small>
-   <h1>점수가 아니라,<br>붙을 가능성으로 보여 드립니다</h1>
-   <p>여러 해 입결과 흐름, 모집 인원 변화까지 따져 학과마다 안정·경합·부족으로 나누고, 왜 그 칸인지 근거를 함께 보여 드립니다. 재수학원 부원장·기숙학원 원장으로 학생들 원서를 함께 써 온 판단 기준을 그대로 담았습니다.</p>
-  </div>
-  <div>
-   <div class="proof"><div><b>여러 해 입결</b><span>2022~2026 흐름까지</span></div><div><b>학과마다 칸 + 판단 근거</b><span>안정부터 부족까지, 왜 그 칸인지</span></div><div><b>지난 네 해로 점검한 기준</b><span>실제 합격선에 대 보고 맞춤</span></div></div>
-  </div>
- </section>
- <p class="now-h">지금 — 수능 뒤부터 정시 원서 마감(1월 7일)까지</p>
- <a class="rev" id="ud-rev" href="https://blog.naver.com/kwon_th/224494755664" target="_blank" rel="noopener"><span class="rv-t">이벤트</span><span class="rv-m">정시분석기 써 보고 후기 남기면 이용 코드를 드립니다 · 선착순 30명</span><i>›</i></a>
- <section class="now" id="ud-now">
+ <h1 class="top1">18년, 입시 현장에서 직접 본 것을 담았습니다</h1>
+ <section class="halves" id="ud-halves">
+  <div class="half hl" id="ud-now">
+   <div class="half-h"><b>수험생</b><span>지금 — 수능 뒤부터 정시 원서 마감(1월 7일)까지</span></div>
+   <a class="rev" id="ud-rev" href="https://blog.naver.com/kwon_th/224494755664" target="_blank" rel="noopener"><span class="rv-t">이벤트</span><span class="rv-m">정시분석기 써 보고 후기 남기면 이용 코드를 드립니다 · 선착순 30명</span><i>›</i></a>
   <div class="an">
-   <span class="tag">정시 · 12월 10일까지 무료 범위가 넓습니다</span>
-   <h2>내 수능 점수로 어디가 될지 보기</h2>
+   <span class="tag">정시분석기 · 12월 10일까지 무료 범위가 넓습니다</span>
+   <h2>점수가 아니라,<br>붙을 가능성으로 보여 드립니다</h2>
    <p>가채점 점수를 넣으면 대학별 환산점수와 학과마다 안정·경합·부족 같은 다섯 단계가 무료로 나옵니다. 작년 합격선 점수와 차이, 여러 해 흐름까지 보려면 유료 이용권.</p>
+   <p class="an-why">여러 해 입결(2022~2026) · 학과마다 칸 + 판단 근거 · 지난 네 해로 점검한 기준</p>
    <div class="kans" aria-hidden="true"><span class="k1">안정</span><span>여유</span><span>경합</span><span class="k5">아슬아슬</span><span class="k5">부족</span></div>
    <a class="big an-link" href="https://uridongne-jeongsi.pages.dev/">무료로 내 점수 넣어 보기</a>
    <div class="lk"><a class="an-link" href="https://uridongne-jeongsi.pages.dev/">정시분석기 열기 ›</a><button type="button" data-go="jeongsi">직접 상담이 필요하면 — 정시 상담 ›</button></div>
@@ -737,13 +790,33 @@ try{
    <button class="row" type="button" data-go="ck"><span><b>내 답안 첨삭</b><small>줄마다 짚어 24시간 안 회신 · 유료</small></span><i>›</i></button>
    <button class="foot" type="button" data-go="jaryo">대학별 기출 완성 답안(무료)은 자료함에 ›</button>
   </div>
+  </div>
+  <div class="half hr">
+   <div class="half-h"><b>예비 고1·2·3</b><span>이제 여러분 차례입니다. 미리 준비해 둡시다</span></div>
+   <a class="rev rv-r" href="/book/#taste"><span class="rv-t">무료</span><span class="rv-m">마지막 조각 맛보기 PDF · 권마다 앞 글 + 1단계 2문항</span><i>›</i></a>
+   <a class="bk" href="/book/">
+    <span class="tag">마지막 조각 · 유료</span>
+    <h2>흔들리지 않는 1등급을 위한 책</h2>
+    <p>18년 동안 수학을 가르치며 보고, 느끼고, 고민한 것을 담았습니다. 10년치 평가원·교육청 모의고사에서, 해설지가 말해 주지 않는 마지막 한 조각이 있는 문제만 골랐습니다.</p>
+    <span class="covers"><span class="cv"><img src="/book/img/cover_common.jpg" alt="마지막 조각 공통수학 표지"><small>공통수학</small></span><span class="cv"><img src="/book/img/cover_algebra.jpg" alt="마지막 조각 대수 표지"><small>대수</small></span><span class="cv"><img src="/book/img/cover_calculus.jpg" alt="마지막 조각 미적분Ⅰ 표지"><small>미적분Ⅰ</small></span><span class="cv"><img src="/book/img/cover_stats.jpg" alt="마지막 조각 확률과 통계 표지"><small>확률과 통계</small></span></span>
+    <span class="who">예비 고1은 <b>공통수학</b>, 예비 고2·3은 <b>대수 · 미적분Ⅰ · 확률과 통계</b><br>기본기를 다지고 싶은 예비 고3이라면 <b>공통수학</b>도 함께 풀어 보세요</span>
+    <span class="bk-go">책 소개와 구매 안내 보기 <i>›</i></span>
+   </a>
+   <div class="wm" id="ud-wm" hidden>
+    <div class="wm-h"><span class="tag">이번 주 수학 한 문제</span><em id="ud-wm-tag"></em></div>
+    <figure class="wm-fig"><img id="ud-wm-img" alt="이번 주 문제"></figure>
+    <small class="wm-src" id="ud-wm-src"></small>
+    <p>「마지막 조각」에 실린 문항입니다. 먼저 풀어 보고, 해설은 책과 같은 순서로 열어 보세요.</p>
+    <div class="wm-steps" aria-hidden="true"><span>문제</span><i>›</i><span>일반적인 풀이</span><i>›</i><span>나의 풀이</span><i>›</i><span class="on">이 문항의 조각</span></div>
+    <button class="wm-go" type="button" data-go="math">풀어 보기 <i>›</i></button>
+   </div>
+  </div>
  </section>
  <div class="sec-h"><b>무료 도구</b><span>고1·고2라면 여기부터</span></div>
  <section class="grid">
   <button class="card" type="button" data-go="calc"><b>내신 계산기</b><small>누적 평균과 목표 등급, 한 줄 진단</small></button>
   <button class="card" type="button" data-go="imosu"><b>모의고사 대학 라인</b><small>이 모의고사가 수능이었다면(이모수)</small><em>수능 성적은 정시분석기가 더 정확합니다</em></button>
   <button class="card" type="button" data-go="terms"><b>입시 용어 사전</b><small>들은 말이 무슨 뜻인지</small></button>
-  <button class="card" type="button" data-go="math"><b>이번 주 수학 한 문제</b><small>일주일 동안 고민해 보기</small></button>
  </section>
  <div class="two">
   <section class="lst">
@@ -816,6 +889,7 @@ try{
         <button type="button" data-go="shop" data-nmark="shop"><b>수리논술<br>점수가 되는 답안<i class="nbadge" data-n="shop" hidden aria-label="새 소식">N</i></b><small>대학별 기출 6문항 PDF<br>채점 기준에 맞춰 쓰는 법</small></button>
         <button type="button" data-go="ck" data-nmark="ck"><b>수리논술<br>내 답안 첨삭<i class="nbadge" data-n="ck" hidden aria-label="새 소식">N</i></b><small>어느 대학 문항이든<br>보내면 한 줄씩 짚어 회신</small></button>
         <button type="button" data-go="jeongsi" data-nmark="jeongsi"><b>정시 상담<i class="nbadge" data-n="jeongsi" hidden aria-label="새 소식">N</i></b><small>가채점 상담 · 본 상담</small></button>
+        <a class="pd-book" href="/book/"><b>마지막 조각<br>수학 학습 PDF</b><small>공통수학 · 대수 · 미적분Ⅰ · 확률과 통계<br>예비 고1·2·3</small></a>
         <button type="button" data-go="mg" data-nmark="mg"><b>월 관리<i class="nbadge" data-n="mg" hidden aria-label="새 소식">N</i></b><small>매달 정기상담과 학년별 계획</small></button>
       </div>
     </section>
@@ -2424,6 +2498,26 @@ setInterval(()=>{try{wkApply();}catch(e){}},60000);
   if(location.hash&&typeof showScreen==="function")showScreen();
   // 2026-11-23: 화면 코드는 웹앱 모듈 안에 있어 여기서 showScreen을 못 부름 → 로딩이 끝나면 hashchange를 한 번 보내 #shop 같은 주소로 바로 열리게 함
   window.addEventListener("load",()=>{if(location.hash.length>1)window.dispatchEvent(new HashChangeEvent("hashchange"));});
+})();
+</script>
+
+<script>
+/* 2026-11-30 첫 화면 재구성: 이번 주 수학 한 문제 칸(자료함 weekly.json), 휴대폰 칸 순서(원서 마감 뒤 예비 고1·2·3 위로) */
+(function(){
+  const KST=d=>Date.parse(d+"+09:00"),now=Date.now();
+  const hv=document.getElementById("ud-halves");
+  if(hv&&now>=KST("2027-01-08T00:00:00"))hv.classList.add("kid-first");
+  const ns=document.getElementById("ud-ns"),lf=document.getElementById("ud-now");
+  if(lf&&ns&&ns.hidden)lf.classList.add("solo");
+  const J="https://uridongne-ipsi.co.kr/jaryo/",abs=u=>/^https:\/\//.test(u||"")?u:J+String(u||"").replace(/^\.?\//,"");
+  fetch(J+"weekly.json?t="+now,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
+    const L=(d&&Array.isArray(d.math)?d.math:[]).filter(x=>x&&Date.parse(x.from)<=now).sort((a,b)=>Date.parse(b.from)-Date.parse(a.from));
+    const m=L[0];if(!m)return;
+    document.getElementById("ud-wm-tag").textContent=[m.subject,m.unit].filter(Boolean).join(" · ");
+    document.getElementById("ud-wm-img").src=abs(m.img);
+    document.getElementById("ud-wm-src").textContent=m.src?"출처: "+m.src:"";
+    document.getElementById("ud-wm").hidden=false;
+  }).catch(()=>{});
 })();
 </script>
 </body></html>
