@@ -3,6 +3,10 @@
 .home-ask{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:10px 14px;border:1.5px solid var(--accent);border-radius:14px;background:var(--surface);color:inherit;font:inherit;text-align:left;cursor:pointer}
 .home-ask-copy{display:grid;gap:2px;flex:1;min-width:0}.home-ask-copy b{font-family:var(--f-title);font-size:.98rem;color:var(--navy)}.home-ask-copy small{font-size:.76rem;color:var(--muted)}
 #grade-btn,#grade-ov,[data-go="plan"]{display:none!important}
+
+/* 1.16: 유료 서비스 목록(pages.json paid) — 바깥 주소 칸, 홀수 개면 마지막 칸을 한 줄 전체로 */
+.paid-grid>a.pd-link{text-decoration:none;color:inherit}
+#home-screen .paid-grid>*:last-child:nth-child(odd){grid-column:1/-1;min-height:0}
 </style>  <script type="module" crossorigin src="./assets/index-GTNcBRle.js"></script>
 </head><body>
 <title>우리동네 입시연구소 | 내신성적 계산기</title>
@@ -582,7 +586,7 @@ try{
     </button>
     <section class="paid" aria-label="유료 서비스">
       <h2 class="paid-h">유료 서비스</h2>
-      <div class="paid-grid">
+      <div class="paid-grid" id="paid-grid">
         <button type="button" data-go="shop" data-nmark="shop"><b>수리논술<br>점수가 되는 답안<i class="nbadge" data-n="shop" hidden aria-label="새 소식">N</i></b><small>대학별 기출 6문항 PDF<br>채점 기준에 맞춰 쓰는 법</small></button>
         <button type="button" data-go="ck" data-nmark="ck"><b>수리논술<br>내 답안 첨삭<i class="nbadge" data-n="ck" hidden aria-label="새 소식">N</i></b><small>어느 대학 문항이든<br>보내면 한 줄씩 짚어 회신</small></button>
         <button type="button" data-go="jeongsi" data-nmark="jeongsi"><b>정시 상담<i class="nbadge" data-n="jeongsi" hidden aria-label="새 소식">N</i></b><small>가채점 상담 · 본 상담</small></button>
@@ -1014,7 +1018,8 @@ window.imRun=run;window.imAddFlow=addFlow;
 <div class="wrap sub-screen" id="diag-screen" hidden>
   <button class="btn calculator-home" type="button" data-back>← 계산기로</button>
   <h1 class="sub-title">한 줄 진단 받기</h1>
-  <p class="sub-desc">아래 네 가지를 고르면 지금 계산 결과와 함께 사진 한 장으로 만들어 드립니다. 그 사진을 1:1 채팅으로 보내 주시면 지금 성적에서 어디에 힘을 쓸지 짧게 진단해 드립니다.</p>
+  <p class="sub-desc">아래 다섯 가지를 고르면 지금 계산 결과와 함께 사진 한 장으로 만들어 드립니다. 그 사진을 1:1 채팅으로 보내 주시면 지금 성적에서 어디에 힘을 쓸지 짧게 진단해 드립니다.</p>
+  <div class="dq"><h2>보내는 분</h2><div class="chips" data-q="who"><button type="button">학생</button><button type="button">학부모</button></div></div>
   <div class="dq"><h2>희망 계열</h2><div class="chips" data-q="track"><button type="button">인문</button><button type="button">자연</button><button type="button">의약</button><button type="button">미정</button></div></div>
   <div class="dq"><h2>학교 유형</h2><div class="chips" data-q="school"><button type="button">일반고</button><button type="button">자사·특목고</button></div></div>
   <div class="dq"><h2>최근 모의고사 (대략)</h2><div class="chips" data-q="mock"><button type="button">1~2등급</button><button type="button">3~4등급</button><button type="button">5~6등급</button><button type="button">7등급 이하</button><button type="button">아직 없음</button></div></div>
@@ -1230,8 +1235,16 @@ function seasonApply(d){const s=d&&d.season;const c=document.getElementById("sea
   c.hidden=!live||!forMe;if(!live){if(location.hash==="#season")go("");return;}
   let sub=s.sub||"";if(Array.isArray(s.rounds)){const nx=s.rounds.find(r=>r&&r.text&&Date.parse(r.at)>Date.now());if(nx)sub=nx.text;}
   $("season-g").textContent=s.tag||"지금 진행 중";$("season-t").textContent=s.title;$("season-s").textContent=sub;$("season-h").textContent=s.page_title||s.title;}
+/* 1.16: 첫 화면 「유료 서비스」 목록 — 자료함 저장소 pages.json "paid"(없으면 앱 안 기본본). 홈페이지가 복사해 둔 목록(.paid-grid)도 함께 바꿈 */
+const PAID_DEFAULT=[{"b": "수리논술\n점수가 되는 답안", "s": "대학별 기출 6문항 PDF\n채점 기준에 맞춰 쓰는 법", "go": "shop", "n": "shop"}, {"b": "수리논술\n내 답안 첨삭", "s": "어느 대학 문항이든\n보내면 한 줄씩 짚어 회신", "go": "ck", "n": "ck"}, {"b": "정시 상담", "s": "가채점 상담 · 본 상담", "go": "jeongsi", "n": "jeongsi"}, {"b": "월 관리", "s": "매달 정기상담과 학년별 계획", "go": "mg", "n": "mg"}, {"b": "마지막 조각\n수학 학습 PDF", "s": "공통수학 · 대수 · 미적분Ⅰ · 확률과 통계\n예비 고1·2·3", "url": "https://uridongne-ipsi.co.kr/book/", "n": "book"}];
+function paidApply(d){const L=(d&&Array.isArray(d.paid)&&d.paid.length)?d.paid:PAID_DEFAULT;
+  const h=L.map(it=>{if(!it||!it.b)return "";const nm=it.n?' data-nmark="'+pgA(it.n)+'"':"",nb=it.n?'<i class="nbadge" data-n="'+pgA(it.n)+'" hidden aria-label="새 소식">N</i>':"";
+    const inner='<b>'+pgT(it.b)+nb+'</b><small>'+pgT(it.s||"")+'</small>';
+    if(it.go)return '<button type="button" data-go="'+pgA(it.go)+'"'+nm+'>'+inner+'</button>';
+    if(/^https:\/\//.test(it.url||""))return '<a class="pd-link" href="'+pgA(it.url)+'"'+nm+'>'+inner+'</a>';return "";}).join("");
+  if(!h)return;document.querySelectorAll(".paid-grid").forEach(g=>{g.innerHTML=h;});if(typeof nPaint==="function")setTimeout(nPaint,0);}
 function pgOk(d){return d&&typeof d==="object"&&d.pages&&typeof d.pages==="object";}
-function pgShow(d,remote){const key=JSON.stringify(d)+remote;if(key===pgCur)return;pgCur=key;pgFrom=remote?"remote":"local";pgLast=d;pgRender(d,remote);seasonApply(d);}
+function pgShow(d,remote){const key=JSON.stringify(d)+remote;if(key===pgCur)return;pgCur=key;pgFrom=remote?"remote":"local";pgLast=d;pgRender(d,remote);seasonApply(d);try{paidApply(d);}catch(e){}}
 (function(){let c=null;if(!PG_PV){try{c=JSON.parse(localStorage.getItem(PG_KEY)||"null");}catch(e){}}pgShow(pgOk(c)?c:PG_DEFAULT,pgOk(c));})();
 async function loadPages(){const now=Date.now();if(now-pgTried<60000)return;pgTried=now;
   try{const r=await fetch(JR_BASE+"pages/"+PG_FILE+"?t="+now,{cache:"no-store"});if(!r.ok)throw new Error(r.status);const d=await r.json();if(!pgOk(d))return;
@@ -1361,9 +1374,9 @@ async function busy(btn,fn){if(btn.disabled)return;const old=btn.textContent;btn
   try{return await fn();}finally{btn.disabled=false;btn.textContent=old;}}
 $("dq-make").addEventListener("click",()=>busy($("dq-make"),async()=>{
   const ask=$("dq-ask").value.trim();
-  if(!DQ.track||!DQ.school||!DQ.mock){$("dq-msg").textContent="희망 계열, 학교 유형, 모의고사를 모두 골라 주세요.";return;}
+  if(!DQ.who||!DQ.track||!DQ.school||!DQ.mock){$("dq-msg").textContent="보내는 분, 희망 계열, 학교 유형, 모의고사를 모두 골라 주세요.";return;}
   if(!ask){$("dq-msg").textContent="가장 궁금한 것을 한 줄 적어 주세요.";return;}
-  let blob;try{blob=await drawSummary({track:DQ.track,school:DQ.school,mock:DQ.mock,ask});}catch(e){blob=null;}
+  let blob;try{blob=await drawSummary({who:DQ.who,track:DQ.track,school:DQ.school,mock:DQ.mock,ask});}catch(e){blob=null;}
   if(!blob){$("dq-msg").textContent="사진을 만들지 못했습니다. 다시 눌러 주세요.";return;}
   const filename="한줄진단_신청_"+today().replace(/-/g,"")+".png";
   let saved=false;
@@ -1769,7 +1782,7 @@ async function drawSummary(dq){
     rr(ctx,sx,ty-40,sw,40,20);ctx.fillStyle=sc[0];ctx.fill();ctx.fillStyle=sc[1];ctx.fillText(t.state,sx+16,ty-12);}
   ty+=bigRow?50:54;ctx.fillStyle=IMG.ink;ctx.font=`400 26px ${SANS}`;lines.forEach(l=>{ctx.fillText(l,P+28,ty);ty+=38;});
   y+=tgtH+46;
-  if(dq){y+=16;ctx.fillStyle=IMG.ink;ctx.font=`700 30px ${SERIF}`;ctx.fillText("한 줄 진단 신청",P,y);y+=20;
+  if(dq){y+=16;ctx.fillStyle=IMG.ink;ctx.font=`700 30px ${SERIF}`;ctx.fillText("한 줄 진단 신청",P,y);if(dq.who){const hw=ctx.measureText("한 줄 진단 신청").width;ctx.fillStyle=IMG.accent;ctx.font=`700 26px ${SANS}`;ctx.fillText("· 보낸 분 "+dq.who,P+hw+16,y);}y+=20;
     rr(ctx,P,y,IW,dqH,16);ctx.fillStyle=IMG.soft;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=IMG.accent;ctx.stroke();
     let qy=y+50;ctx.fillStyle=IMG.ink;ctx.font=`600 25px ${SANS}`;
     ctx.fillText(`희망 계열 ${dq.track}  ·  ${dq.school}  ·  최근 모의고사 ${dq.mock}`,P+28,qy);
