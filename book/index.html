@@ -234,7 +234,7 @@ h1,h2,h3{font-family:var(--f-title);margin:0;line-height:1.35;text-wrap:balance}
      <tr class="bun"><td>3권 묶음<small>대수 · 미적분Ⅰ · 확률과 통계 (낱권 합 45,700원)</small></td><td class="w">39,900원</td></tr>
      <tr class="bun"><td>4권 묶음<small>네 권 모두 (낱권 합 61,600원)</small></td><td class="w">52,900원</td></tr>
     </table>
-        <div class="acct"><span>입금 계좌</span><b id="acct">국민은행 104301-04-396828</b><small>예금주 권태형</small><button class="btn n" type="button" id="acp">계좌 복사</button></div>
+        <div class="acct"><span>입금 계좌</span><b id="acct">국민은행 104301-04-396828</b><small>예금주 권*형</small><button class="btn n" type="button" id="acp">계좌 복사</button></div>
     <ol class="stp">
      <li>오른쪽에서 권을 고르고 예금주명을 넣어 합계를 확인합니다.</li>
      <li>위 계좌로 합계 금액을 입금합니다.</li>
@@ -295,7 +295,7 @@ h1,h2,h3{font-family:var(--f-title);margin:0;line-height:1.35;text-wrap:balance}
  $("picks").addEventListener("change",()=>{calc();$("msg").textContent="";});
  const how=()=>document.querySelector('input[name=how]:checked').value;
  document.querySelectorAll('input[name=how]').forEach(r=>r.onchange=()=>{$("ml").hidden=how()!=="메일";});
- $("acp").onclick=async()=>{const t="국민은행 104301-04-396828 권태형";try{await navigator.clipboard.writeText(t);$("acp").textContent="복사됨";}catch(e){prompt("계좌를 길게 눌러 복사하세요",t);}};
+ $("acp").onclick=async()=>{const t="국민은행 104301-04-396828 권*형";try{await navigator.clipboard.writeText(t);$("acp").textContent="복사됨";}catch(e){prompt("계좌를 길게 눌러 복사하세요",t);}};
  $("cp").onclick=async()=>{const {c,t,b}=calc(),nm=$("nm").value.trim(),ml=$("ml").value.trim();
   if(!c.length){$("msg").textContent="받으실 권을 골라 주세요.";return;}
   if(!nm){$("msg").textContent="예금주명을 넣어 주세요.";return;}
