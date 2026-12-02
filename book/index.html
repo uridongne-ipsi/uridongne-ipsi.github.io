@@ -86,17 +86,18 @@ h1,h2,h3{font-family:var(--f-title);margin:0;line-height:1.35;text-wrap:balance}
 .price td.w{text-align:right;font-weight:700;white-space:nowrap}
 .price tr.bun td{background:var(--sunk)}
 .price small{display:block;color:var(--muted);font-size:.78rem;font-weight:400}
-.order{display:grid;gap:12px;margin-top:16px}
+.order{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:16px}
 .order h3{font-size:1.05rem;color:var(--navy)}
-.picks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .picks label{display:flex;gap:8px;align-items:center;background:var(--sunk);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:.92rem}
 .picks label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
 .picks input{accent-color:var(--accent);width:18px;height:18px}
 .sum{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px dashed var(--line);padding-top:10px}
 .sum b{font-size:1.3rem;color:var(--navy)}.sum small{color:var(--accent);font-weight:700}
 .fld{display:grid;gap:5px}.fld span{font-size:.85rem;font-weight:700}.fld small{color:var(--muted);font-size:.78rem}
-.fld input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.fld input{width:100%;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .rad{display:flex;gap:8px}.rad label{flex:1;display:flex;gap:6px;align-items:center;justify-content:center;border:1.5px solid var(--line);border-radius:10px;padding:9px;cursor:pointer}
+.rad input{width:auto;margin:0}
 .rad label:has(input:checked){border-color:var(--accent);color:var(--accent);font-weight:700}
 .msg{min-height:1.2em;font-size:.85rem;color:var(--accent)}
 .done{background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:.9rem}
