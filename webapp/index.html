@@ -7,6 +7,20 @@
 /* 1.16: 유료 서비스 목록(pages.json paid) — 바깥 주소 칸, 홀수 개면 마지막 칸을 한 줄 전체로 */
 .paid-grid>a.pd-link{text-decoration:none;color:inherit}
 #home-screen .paid-grid>*:last-child:nth-child(odd){grid-column:1/-1;min-height:0}
+
+/* 1.17: 시즌 칸 여러 개(반 칸·크게) + 업데이트 띠 */
+.sx-box{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sx-box[hidden]{display:none}
+.sx-box>.season-card{grid-column:1/-1;text-decoration:none}
+.sx-box>.season-card.half{grid-column:auto;align-items:flex-start}
+.sx-box>.season-card.half .season-copy b{font-size:.9rem}
+.sx-box>.season-card.half .home-feature-arrow{display:none}
+.sx-box>.season-card.big{padding:15px 15px}
+.sx-box>.season-card.big .season-copy b{font-size:1.12rem}
+.sx-box>.season-card.big .season-copy small{font-size:.82rem}
+.au-bar{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;background:var(--navy,#1f2a44);color:#fff;font-size:.88rem;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.au-bar[hidden]{display:none}.au-bar span{flex:1}
+.au-bar button{border:0;border-radius:999px;padding:7px 13px;font:inherit;font-weight:700;background:var(--clay,#A84D1F);color:#fff;cursor:pointer}
 </style>  <script type="module" crossorigin src="./assets/index-GTNcBRle.js"></script>
 </head><body>
 <title>우리동네 입시연구소 | 내신성적 계산기</title>
@@ -550,7 +564,7 @@ try{
       </div>
       <button class="me-plan" type="button" data-go="plan"><span aria-hidden="true">📝</span><b>플래너</b></button>
     </div>
-    <a class="season-card" id="jsa-card" href="https://uridongne-jeongsi.pages.dev/?utm_source=webapp" target="_blank" rel="noopener" style="text-decoration:none;margin-bottom:8px"><span class="season-copy"><em>정시</em><b>정시분석기</b><small>대학별 환산점수와 작년 입결로 보는 내 위치</small></span><span class="home-feature-arrow" aria-hidden="true">›</span></a>     <button class="season-card" id="season-card" type="button" data-go="season" hidden><span class="season-copy"><em id="season-g"></em><b id="season-t"></b><small id="season-s"></small></span><span class="home-feature-arrow" aria-hidden="true">›</span></button>
+    <a class="season-card" id="jsa-card" href="https://uridongne-jeongsi.pages.dev/?utm_source=webapp" target="_blank" rel="noopener" style="text-decoration:none;margin-bottom:8px"><span class="season-copy"><em>정시</em><b>정시분석기</b><small>대학별 환산점수와 작년 입결로 보는 내 위치</small></span><span class="home-feature-arrow" aria-hidden="true">›</span></a>     <div class="sx-box" id="sx-box" hidden></div><button class="season-card" id="season-card" type="button" data-go="season" hidden><span class="season-copy"><em id="season-g"></em><b id="season-t"></b><small id="season-s"></small></span><span class="home-feature-arrow" aria-hidden="true">›</span></button>
     <div class="home-duo">
       <button class="home-big" id="open-calculator" type="button">
         <b>내신 계산하고<br>한 줄 진단 받기</b>
@@ -1228,7 +1242,7 @@ function pgRender(d,remote){const P=(d&&d.pages)||{};const CH={};Object.keys(P).
   const tr=(d&&d.try)||PG_DEFAULT.try;const row=document.getElementById("try-row");
   if(row&&tr){if(tr.tag)$("wk-try-tag").textContent=tr.tag;if(tr.desc2)row.querySelector("small").textContent=tr.desc2;if(/^https:\/\//.test(tr.url||""))row.href=tr.url;}
   try{wkApply();}catch(e){}}
-function seasonApply(d){const s=d&&d.season;const c=document.getElementById("season-card");if(!c)return;const end=s&&Date.parse(s.end);
+function seasonApply(d){const s=d&&d.season;const c=document.getElementById("season-card");if(!c)return;if(window.__sxOn){c.hidden=true;return;}const end=s&&Date.parse(s.end);
   const live=!!(s&&s.on===true&&s.title&&!isNaN(end)&&Date.now()<end&&Array.isArray(d.pages&&d.pages.season)&&d.pages.season.length);
   const gs=Array.isArray(s&&s.grades)?s.grades:null;let myG="";try{myG=gradeNow();}catch(e){}
   const forMe=!gs||!gs.length||!myG||gs.includes(myG);
@@ -1243,8 +1257,48 @@ function paidApply(d){const L=(d&&Array.isArray(d.paid)&&d.paid.length)?d.paid:P
     if(it.go)return '<button type="button" data-go="'+pgA(it.go)+'"'+nm+'>'+inner+'</button>';
     if(/^https:\/\//.test(it.url||""))return '<a class="pd-link" href="'+pgA(it.url)+'"'+nm+'>'+inner+'</a>';return "";}).join("");
   if(!h)return;document.querySelectorAll(".paid-grid").forEach(g=>{g.innerHTML=h;});if(typeof nPaint==="function")setTimeout(nPaint,0);}
+/* 1.17: 시즌 칸 여러 개 — pages.json "seasons". 없으면 예전 seasonApply 그대로 */
+let SX_LIST=[],SX_KEY="";
+function sxLive(s){const end=s&&Date.parse(s.end);if(!(s&&s.on===true&&s.title&&!isNaN(end)&&Date.now()<end))return false;
+  const gs=Array.isArray(s.grades)?s.grades:null;let myG="";try{myG=gradeNow();}catch(e){}return !gs||!gs.length||!myG||gs.includes(myG);}
+function sxSub(s){let sub=s.sub||"";if(Array.isArray(s.rounds)){const nx=s.rounds.find(r=>r&&r.text&&Date.parse(r.at)>Date.now());if(nx)sub=nx.text;}return sub;}
+function sxApply(d){const box=document.getElementById("sx-box");if(!box)return false;
+  if(!d||!Array.isArray(d.seasons)){window.__sxOn=false;box.hidden=true;box.innerHTML="";return false;}
+  const P=(d.pages)||{};
+  const L=d.seasons.filter(s=>sxLive(s)&&((/^https:\/\//.test(s.url||""))||(Array.isArray(P[s.page||"season"])&&P[s.page||"season"].length))).slice(0,3);
+  window.__sxOn=true;SX_LIST=L;const c=document.getElementById("season-card");if(c)c.hidden=true;
+  if(!L.length){box.hidden=true;box.innerHTML="";if(location.hash==="#season")go("");return true;}
+  const ws=L.map(s=>s.w==="half"?"half":"full");
+  for(let i=0;i<ws.length;i++){if(ws[i]!=="half")continue;if(ws[i+1]==="half"){i++;continue;}ws[i]="full";}
+  box.innerHTML=L.map((s,i)=>{const cls="season-card"+(ws[i]==="half"?" half":"")+(s.big?" big":"");
+    const inner='<span class="season-copy"><em>'+pgT(s.tag||"지금 진행 중")+'</em><b>'+pgT(s.title)+'</b><small>'+pgT(sxSub(s))+'</small></span><span class="home-feature-arrow" aria-hidden="true">›</span>';
+    if(/^https:\/\//.test(s.url||"")&&!s.page)return '<a class="'+cls+'" href="'+pgA(s.url)+'">'+inner+'</a>';
+    return '<button class="'+cls+'" type="button" data-sx="'+i+'">'+inner+'</button>';}).join("");
+  box.hidden=false;if(SX_KEY)sxFill(SX_KEY);return true;}
+function sxFill(i){const s=SX_LIST[+i];const el=document.querySelector('.pg[data-pg="season"]');if(!s||!el)return;
+  const P=(pgLast&&pgLast.pages)||{};const bl=P[s.page||"season"]||[];
+  el.innerHTML=bl.map(b=>{try{return pgBlock(b,pgFrom==="remote");}catch(e){return "";}}).join("");
+  $("season-h").textContent=s.page_title||s.title;if(typeof nPaint==="function")setTimeout(nPaint,0);}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sx]");if(!b)return;SX_KEY=b.dataset.sx;try{sessionStorage.setItem("uridongne-sx",SX_KEY);}catch(x){}sxFill(SX_KEY);go("season");});
+try{SX_KEY=sessionStorage.getItem("uridongne-sx")||"";}catch(e){}
+
+/* 1.17: 플레이스토어 업데이트 안내(안드로이드 앱만 — 웹앱에는 window.appUpdate가 없어 아무것도 안 함) */
+function auBar(){let b=document.getElementById("au-bar");if(!b){b=document.createElement("div");b.id="au-bar";b.className="au-bar";
+  b.innerHTML='<span>새 버전을 받았어요. 다시 시작하면 적용됩니다.</span><button type="button">다시 시작</button>';document.body.appendChild(b);
+  b.querySelector("button").addEventListener("click",()=>{try{window.appUpdate.complete();}catch(e){}});}b.hidden=false;}
+async function auRun(){const U=window.appUpdate;if(!U)return;let r;try{r=await U.check();}catch(e){return;}if(!r)return;
+  if(r.downloaded){auBar();return;}
+  if(!r.available||!r.flexible)return;
+  let days=3;try{const n=pgLast&&pgLast.app_update&&pgLast.app_update.days;if(typeof n==="number"&&n>=0)days=n;}catch(e){}
+  if(!(r.staleDays>=days))return;
+  const K="uridongne-au-asked";let asked="";try{asked=localStorage.getItem(K)||"";}catch(e){}
+  if(asked===String(r.versionCode))return;
+  try{localStorage.setItem(K,String(r.versionCode));}catch(e){}
+  try{await U.start();}catch(e){}}
+window.appUpdateState=function(st){if(st===11)auBar();};
+setTimeout(()=>{auRun();},3500);
 function pgOk(d){return d&&typeof d==="object"&&d.pages&&typeof d.pages==="object";}
-function pgShow(d,remote){const key=JSON.stringify(d)+remote;if(key===pgCur)return;pgCur=key;pgFrom=remote?"remote":"local";pgLast=d;pgRender(d,remote);seasonApply(d);try{paidApply(d);}catch(e){}}
+function pgShow(d,remote){const key=JSON.stringify(d)+remote;if(key===pgCur)return;pgCur=key;pgFrom=remote?"remote":"local";pgLast=d;pgRender(d,remote);let sxOn=false;try{sxOn=sxApply(d);}catch(e){}if(!sxOn)seasonApply(d);try{paidApply(d);}catch(e){}}
 (function(){let c=null;if(!PG_PV){try{c=JSON.parse(localStorage.getItem(PG_KEY)||"null");}catch(e){}}pgShow(pgOk(c)?c:PG_DEFAULT,pgOk(c));})();
 async function loadPages(){const now=Date.now();if(now-pgTried<60000)return;pgTried=now;
   try{const r=await fetch(JR_BASE+"pages/"+PG_FILE+"?t="+now,{cache:"no-store"});if(!r.ok)throw new Error(r.status);const d=await r.json();if(!pgOk(d))return;
