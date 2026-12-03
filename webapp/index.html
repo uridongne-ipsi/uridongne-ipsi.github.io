@@ -1476,7 +1476,7 @@ async function loadShop(){
     const d=await r.json();spData=d;$("sp-state").hidden=true;spRender();try{localStorage.setItem("uridongne-shop",JSON.stringify(d));}catch(e){}}
   catch(e){if(!spData){const st=$("sp-state");st.textContent="파일 목록을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 들어와 주세요. 아래 블로그 안내 글에서도 목록을 보실 수 있습니다.";st.hidden=false;}}
   finally{spLoading=false;}}
-async function copyText(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){}
+async function copyToClip(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){}
   try{const ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.append(ta);ta.select();const ok=document.execCommand("copy");ta.remove();return ok;}catch(e){return false;}}
 $("sp-go").addEventListener("click",async()=>{
   const n=spSel.size,name=$("sp-name").value.trim(),how=DQ.sp_how,mail=$("sp-mail").value.trim();
@@ -1486,7 +1486,7 @@ $("sp-go").addEventListener("click",async()=>{
   if(how==="메일"&&!/^\S+@\S+\.\S+$/.test(mail)){$("sp-msg").textContent="받으실 메일 주소를 확인해 주세요.";return;}
   const picked=spData.items.filter(i=>spSel.has(i.id));
   const t=["[해설 파일 주문]",...picked.map(i=>"- "+i.name+(i.soon?" ("+i.soon+" 예약)":"")),"합계: "+n+"개 "+won(spPrice(n)),"예금주명: "+name,"받는 방법: "+how+(how==="메일"?" ("+mail+")":"")].join("\n");
-  const ok=await copyText(t);
+  const ok=await copyToClip(t);
   $("sp-done").querySelector("p").innerHTML=ok?"주문 내용이 복사됐습니다. 아래 버튼으로 1:1 채팅을 열고, 입력 칸을 길게 눌러 <b>붙여넣기</b> 한 뒤 보내 주세요. 입금 계좌는 1:1 채팅으로 안내해 드립니다."
     :"복사가 되지 않았습니다. 아래 버튼으로 1:1 채팅을 열고 고른 파일과 예금주명, 받으실 방법을 적어 보내 주세요.";
   $("sp-done").hidden=false;$("sp-done").scrollIntoView({behavior:"smooth",block:"center"});});
@@ -1497,7 +1497,7 @@ $("ck-go").addEventListener("click",async()=>{
   if(!kind){$("ck-msg").textContent="1문항권·3문항권 중 하나를 골라 주세요.";return;}
   if(!name){$("ck-msg").textContent="입금하실 분 예금주명을 적어 주세요.";return;}
   const t=["[첨삭권 신청]","상품: "+kind,"예금주명: "+name,"대학·문항: "+(what||"아직 정하지 않음")].join("\n");
-  const ok=await copyText(t);
+  const ok=await copyToClip(t);
   $("ck-done").querySelector("p").innerHTML=ok?"신청 내용이 복사됐습니다. 아래 버튼으로 1:1 채팅을 열고, 입력 칸을 길게 눌러 <b>붙여넣기</b> 한 뒤 보내 주세요. 입금 계좌를 안내해 드리고, 입금이 확인되면 답안 사진을 같은 대화방으로 보내 주시면 됩니다."
     :"복사가 되지 않았습니다. 아래 버튼으로 1:1 채팅을 열고 고르신 첨삭권과 예금주명을 적어 보내 주세요.";
   $("ck-done").hidden=false;$("ck-done").scrollIntoView({behavior:"smooth",block:"center"});});
@@ -1507,7 +1507,7 @@ document.querySelectorAll("#mg-tabs button").forEach(b=>b.addEventListener("clic
 $("mg-go").addEventListener("click",async()=>{
   const k=DQ.mg_kind,g=DQ.mg_grade;
   if(!k||!g){$("mg-msg").textContent="신청할 것과 학년을 골라 주세요.";return;}
-  const ok=await copyText(["[월 관리 신청]","신청: "+k,"학년: "+g].join("\n"));
+  const ok=await copyToClip(["[월 관리 신청]","신청: "+k,"학년: "+g].join("\n"));
   $("mg-done").querySelector("p").innerHTML=ok?"신청 내용이 복사됐습니다. 아래 버튼으로 1:1 채팅을 열고, 입력 칸을 길게 눌러 <b>붙여넣기</b> 한 뒤 보내 주세요. 결제 전 확인사항과 상담 전 질문지를 보내 드립니다.":"복사가 되지 않았습니다. 아래 버튼으로 1:1 채팅을 열고 신청할 것과 학년을 적어 보내 주세요.";
   $("mg-done").hidden=false;$("mg-done").scrollIntoView({behavior:"smooth",block:"center"});});
 /* 1.8: 사진 크게 보기 */
@@ -1519,7 +1519,7 @@ $("js-go").addEventListener("click",async()=>{
   if(!ty||!who){$("js-msg").textContent="신청할 상담과 학생(고3·N수생)을 골라 주세요.";return;}
   if(!when){$("js-msg").textContent="희망 날짜·시간을 2~3개 적어 주세요.";return;}
   const t=["[정시 상담 신청]","상담: "+ty,"학생: "+who,"희망 날짜·시간: "+when,"가채점 점수: "+(sc||"수능 뒤에 보내 드림")].join("\n");
-  const ok=await copyText(t);
+  const ok=await copyToClip(t);
   $("js-done").querySelector("p").innerHTML=ok?"신청 내용이 복사됐습니다. 아래 버튼으로 1:1 채팅을 열고, 입력 칸을 길게 눌러 <b>붙여넣기</b> 한 뒤 보내 주세요."
     :"복사가 되지 않았습니다. 아래 버튼으로 1:1 채팅을 열고 「정시 상담」이라고 적어 보내 주세요.";
   $("js-done").hidden=false;$("js-done").scrollIntoView({behavior:"smooth",block:"center"});});
