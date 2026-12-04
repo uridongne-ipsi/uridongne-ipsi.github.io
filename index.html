@@ -2321,13 +2321,16 @@ function mtRender(){const m=wkCur(wkData&&wkData.math);if(!m){go("");return;}con
   const open=!!S.sol||done;$("mt-sol").hidden=!open;$("mt-sol-b").hidden=open||!(S.hint||S.wrong);$("mt-sol-b").textContent=S.wrong&&!S.hint?"그래도 해설 보기":"해설 보기";
   if(open){$("mt-sol-imgs").innerHTML=(Array.isArray(m.sol)?m.sol:[]).map(u=>'<img src="'+esc4(wkSrc(u))+'" alt="해설" loading="lazy" data-zoom>').join("");
     $("mt-pdf").innerHTML=(m.prob_pdf?'<a class="btn wide" href="'+esc4(wkSrc(m.prob_pdf))+'">문제 PDF 받기</a>':"")+(m.sol_pdf?'<a class="btn wide" href="'+esc4(wkSrc(m.sol_pdf))+'">해설 PDF 받기</a>':"");}}
+/* 2026-12-04 사용자 결정: 이번 주 수학 한 문제 기록(애널리틱스) — 답 넣기(맞음·틀림)·힌트·해설 열기·PDF 받기. 넣은 답은 보내지 않고 회차 id만 */
+function mtEv(n){try{const m=wkCur(wkData&&wkData.math);gtag("event",n,{math_id:m?String(m.id).slice(0,30):""});}catch(e){}}
 function mtCheck(v){const m=wkCur(wkData&&wkData.math);if(!m)return;v=String(v||"").replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/\s/g,"");if(!v)return;
   const a=String(m.answer).trim(),ok=v===a||(!isNaN(Number(v))&&!isNaN(Number(a))&&Number(v)===Number(a));
-  if(ok)mtSet(m.id,{ok:true,sol:true});else mtSet(m.id,{wrong:true});mtRender();}
+  if(ok)mtSet(m.id,{ok:true,sol:true});else mtSet(m.id,{wrong:true});mtEv(ok?"math_answer_ok":"math_answer_wrong");mtRender();}
 $("mt-ans").addEventListener("click",e=>{const b=e.target.closest(".mc");if(b)mtCheck(b.dataset.a);if(e.target.id==="mt-go")mtCheck($("mt-in").value);});
 $("mt-ans").addEventListener("keydown",e=>{if(e.target.id==="mt-in"&&e.key==="Enter")mtCheck(e.target.value);});
-$("mt-hint-b").addEventListener("click",()=>{const m=wkCur(wkData&&wkData.math);if(m){const keep=$("mt-in")?$("mt-in").value:"";mtSet(m.id,{hint:true});mtRender();if(keep&&$("mt-in"))$("mt-in").value=keep;}});
-$("mt-sol-b").addEventListener("click",()=>{const m=wkCur(wkData&&wkData.math);if(m){mtSet(m.id,{sol:true});mtRender();}});
+$("mt-hint-b").addEventListener("click",()=>{const m=wkCur(wkData&&wkData.math);if(m){const keep=$("mt-in")?$("mt-in").value:"";mtSet(m.id,{hint:true});mtEv("math_hint");mtRender();if(keep&&$("mt-in"))$("mt-in").value=keep;}});
+$("mt-sol-b").addEventListener("click",()=>{const m=wkCur(wkData&&wkData.math);if(m){mtSet(m.id,{sol:true});mtEv("math_sol_open");mtRender();}});
+$("mt-pdf").addEventListener("click",e=>{const a=e.target.closest("a");if(a)mtEv(/해설/.test(a.textContent)?"math_pdf_sol":"math_pdf_prob");});
 
 /* 용어 사전 — 자료함 저장소 terms.json. 파일이 없거나 terms가 비면 첫 화면 검색창을 숨김. term·alias 둘 다에서 찾음, 검색 기록은 남기지 않음 */
 const TM_KEY="uridongne-terms";let tmData=LS(TM_KEY,null),tmTried=0;
