@@ -21,6 +21,16 @@
 .au-bar{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;background:var(--navy,#1f2a44);color:#fff;font-size:.88rem;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .au-bar[hidden]{display:none}.au-bar span{flex:1}
 .au-bar button{border:0;border-radius:999px;padding:7px 13px;font:inherit;font-weight:700;background:var(--clay,#A84D1F);color:#fff;cursor:pointer}
+
+/* 1.18: 낱말 단위 줄바꿈 + 맨 위 운영 칸(top) */
+body{word-break:keep-all;overflow-wrap:break-word}
+.sx-box>.season-card.span2{grid-column:1/-1;padding:15px 15px}
+.sx-box>.season-card.span2 .season-copy b{font-size:1.15rem}
+.sx-box>.season-card.span2 .season-copy small{font-size:.82rem}
+.season-copy .tp-chips{display:flex;gap:4px;margin-top:9px}
+.season-copy .tp-chips i{flex:1;font-style:normal;text-align:center;color:#fff;font-size:.74rem;font-weight:700;padding:5px 0;border-radius:7px;white-space:nowrap}
+.season-copy .tp-imgs{display:flex;gap:6px;margin-top:9px}
+.season-copy .tp-imgs img{width:22%;max-width:76px;aspect-ratio:3/4;object-fit:cover;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.22);background:var(--line,#e3ddd0)}
 </style>  <script type="module" crossorigin src="./assets/index-GTNcBRle.js"></script>
 </head><body>
 <title>우리동네 입시연구소 | 내신성적 계산기</title>
@@ -582,7 +592,7 @@ try{
     <p class="wk-h">이번 주</p>
     <div class="wk-duo" id="wk-duo">
       <button class="wk-card" id="wk-math" type="button" data-go="math" data-nmark="math" hidden><i class="nbadge" data-n="math" hidden aria-label="새 소식">N</i><em id="wk-math-tag"></em><b>이번 주의<br>수학 한 문제</b><small>일주일 동안 고민해 보기</small></button>
-      <a class="wk-card" id="try-row" href="https://uridongne-ipsi.co.kr/try/" data-nmark="try"><i class="nbadge" data-n="try" hidden aria-label="새 소식">N</i><em id="wk-try-tag">수리논술</em><b class="sr-t">이번 주 무료<br>첨삭 맛보기</b><small>답안을 써서 보내면 첨삭</small></a>
+      <a class="wk-card" id="try-row" href="https://uridongne-ipsi.co.kr/try/" data-nmark="try"><i class="nbadge" data-n="try" hidden aria-label="새 소식">N</i><em id="wk-try-tag">수리논술</em><b class="sr-t">실전처럼 쓴 답안<br>직접 첨삭·진단</b><small>답안을 써서 보내면 첨삭</small></a>
     </div>
     <section class="hinfo" aria-labelledby="hinfo-h">
       <div class="hinfo-top"><h2 id="hinfo-h">입시 정보</h2><a href="https://blog.naver.com/kwon_th">블로그 전체 글 ↗</a></div>
@@ -1297,8 +1307,28 @@ async function auRun(){const U=window.appUpdate;if(!U)return;let r;try{r=await U
   try{await U.start();}catch(e){}}
 window.appUpdateState=function(st){if(st===11)auBar();};
 setTimeout(()=>{auRun();},3500);
+/* 1.18: 맨 위 운영 칸 — pages.json "top"(최대 4칸, span:2는 2칸 몫). 있으면 고정 정시분석기·seasons·season을 숨김 */
+function tpUtm(){try{const a=document.getElementById("jsa-card");return new URL(a.href).searchParams.get("utm_source")||"app";}catch(e){return "app";}}
+function tpUrl(s){let u=String(s.url||"");if(s.utm&&/^https:\/\//.test(u)&&!/[?&]utm_source=/.test(u))u+=(u.indexOf("?")<0?"?":"&")+"utm_source="+tpUtm();return u;}
+function tpApply(d){const box=document.getElementById("sx-box"),jc=document.getElementById("jsa-card");if(!box)return false;
+  if(!d||!Array.isArray(d.top)){window.__tpOn=false;if(jc)jc.hidden=false;return false;}
+  window.__tpOn=true;window.__sxOn=true;if(jc)jc.hidden=true;const c=document.getElementById("season-card");if(c)c.hidden=true;
+  const P=(d.pages)||{};let room=4;
+  const L=d.top.filter(s=>sxLive(s)&&((/^https:\/\//.test(s.url||""))||(Array.isArray(P[s.page||"season"])&&P[s.page||"season"].length))).filter(s=>{const n=s.span===2?2:1;if(room<n)return false;room-=n;return true;});
+  SX_LIST=L;
+  if(!L.length){box.hidden=true;box.innerHTML="";if(location.hash==="#season")go("");return true;}
+  const ws=L.map(s=>(s.w==="half"&&s.span!==2)?"half":"full");
+  for(let i=0;i<ws.length;i++){if(ws[i]!=="half")continue;if(ws[i+1]==="half"){i++;continue;}ws[i]="full";}
+  const remote=pgFrom==="remote";
+  box.innerHTML=L.map((s,i)=>{const cls="season-card"+(ws[i]==="half"?" half":"")+(s.big?" big":"")+(s.span===2?" span2":"");
+    const chips=Array.isArray(s.chips)&&s.chips.length?'<span class="tp-chips">'+s.chips.slice(0,6).map(x=>'<i style="background:'+pgA((x&&x.c)||"#1f2a44")+'">'+pgT(x&&x.t)+'</i>').join("")+'</span>':"";
+    const imgs=Array.isArray(s.imgs)&&s.imgs.length?'<span class="tp-imgs">'+s.imgs.slice(0,4).map(u=>'<img src="'+pgA(pgSrc(u,remote))+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">').join("")+'</span>':"";
+    const inner='<span class="season-copy"><em>'+pgT(s.tag||"지금 진행 중")+'</em><b>'+pgT(s.title)+'</b><small>'+pgT(sxSub(s))+'</small>'+chips+imgs+'</span><span class="home-feature-arrow" aria-hidden="true">›</span>';
+    if(/^https:\/\//.test(s.url||"")&&!s.page)return '<a class="'+cls+'" href="'+pgA(tpUrl(s))+'">'+inner+'</a>';
+    return '<button class="'+cls+'" type="button" data-sx="'+i+'">'+inner+'</button>';}).join("");
+  box.hidden=false;if(SX_KEY)sxFill(SX_KEY);return true;}
 function pgOk(d){return d&&typeof d==="object"&&d.pages&&typeof d.pages==="object";}
-function pgShow(d,remote){const key=JSON.stringify(d)+remote;if(key===pgCur)return;pgCur=key;pgFrom=remote?"remote":"local";pgLast=d;pgRender(d,remote);let sxOn=false;try{sxOn=sxApply(d);}catch(e){}if(!sxOn)seasonApply(d);try{paidApply(d);}catch(e){}}
+function pgShow(d,remote){const key=JSON.stringify(d)+remote;if(key===pgCur)return;pgCur=key;pgFrom=remote?"remote":"local";pgLast=d;pgRender(d,remote);let tpOn=false;try{tpOn=tpApply(d);}catch(e){}let sxOn=tpOn;if(!tpOn){try{sxOn=sxApply(d);}catch(e){}}if(!sxOn)seasonApply(d);try{paidApply(d);}catch(e){}}
 (function(){let c=null;if(!PG_PV){try{c=JSON.parse(localStorage.getItem(PG_KEY)||"null");}catch(e){}}pgShow(pgOk(c)?c:PG_DEFAULT,pgOk(c));})();
 async function loadPages(){const now=Date.now();if(now-pgTried<60000)return;pgTried=now;
   try{const r=await fetch(JR_BASE+"pages/"+PG_FILE+"?t="+now,{cache:"no-store"});if(!r.ok)throw new Error(r.status);const d=await r.json();if(!pgOk(d))return;
@@ -2034,7 +2064,7 @@ function wkSrc(u){u=String(u||"");return /^https:\/\//.test(u)?u:JR_BASE+u.repla
 function wkApply(){const m=wkCur(wkData&&wkData.math),t=wkCur(wkData&&wkData.try);
   $("wk-math").hidden=!m;$("wk-duo").classList.toggle("one",!m);
   if(m){$("wk-math-tag").textContent=[m.subject,m.unit].filter(Boolean).join(" · ");nSet("math",m.from);}
-  if(t){if(t.tag)$("wk-try-tag").textContent=t.tag;if(t.desc)$("try-row").querySelector("small").textContent=t.desc;if(/^https:\/\//.test(t.url||""))$("try-row").href=t.url;nSet("try",t.from);}
+  if(t){if(t.tag)$("wk-try-tag").textContent=t.tag;if(t.title){const tt=$("try-row").querySelector(".sr-t");if(tt)tt.innerHTML=pgT(t.title);}if(t.desc)$("try-row").querySelector("small").textContent=t.desc;if(/^https:\/\//.test(t.url||""))$("try-row").href=t.url;nSet("try",t.from);}
   if(location.hash==="#math")mtRender();}
 async function loadWeekly(){const now=Date.now();if(now-wkTried<60000){wkApply();return;}wkTried=now;wkApply();
   try{const r=await fetch(JR_BASE+"weekly.json?t="+now,{cache:"no-store"});if(r.status===404){wkData=null;LSset(WK_KEY,null);wkApply();return;}if(!r.ok)throw 0;const d=await r.json();if(d&&typeof d==="object"){wkData=d;LSset(WK_KEY,d);wkApply();}}catch(e){}}
