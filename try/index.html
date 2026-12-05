@@ -1,9 +1,10 @@
 <!doctype html><html><head><script async src="https://www.googletagmanager.com/gtag/js?id=G-SG586MWQHP"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-SG586MWQHP");</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>수리논술 첨삭 맛보기</title>
+<title>수리논술 무료 첨삭과 수준 진단</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<script>/* 12/7 0시 전에는 지난 맛보기 페이지로 */(function(){if(Date.now()<Date.parse("2026-12-07T00:00:00+09:00"))location.replace("old.html");})();</script>
 <style>
 /* Layout: 모눈 답안지 위에 한 장짜리 안내 — 이번 주 문항 카드가 주인공, 아래로 참여 순서 → 받는 것 → 첨삭권 */
 :root{
@@ -88,8 +89,19 @@ h2{font-family:var(--f-display);font-size:23px;margin:0 0 14px}
 
 footer{font-size:12px;color:var(--sub);border-top:1px solid var(--line);padding-top:14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><style>
+.lv{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lv li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.lv b{color:var(--clay);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lv span{font-weight:600}
+.lv small{grid-column:2;color:var(--sub);font-size:14px;line-height:1.5}
+.note{margin:0;font-size:15px;color:var(--clay);font-weight:600;line-height:1.6}
+.morelinks{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.morelinks a{color:var(--clay);font-weight:600;text-decoration:none}
+.gate{font-size:14px;background:var(--clay-soft);border-radius:8px;padding:10px 14px;margin:0}
+.lvnote{margin:-4px 0 12px;font-size:.86rem;color:var(--sub);line-height:1.6}
+body{word-break:keep-all;overflow-wrap:break-word}.nw{white-space:nowrap}
 </style>
-
 <div class="wrap">
   <div class="brand">
     <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -102,128 +114,90 @@ footer{font-size:12px;color:var(--sub);border-top:1px solid var(--line);padding-
   </div>
 
   <header>
-    <span class="week" id="wk-week">11월 6일(금) – 11월 15일(일) 문항</span>
-    <h1>이번 주 수리논술<br><em>무료 첨삭</em> 맛보기</h1>
-    <p class="lede">매주 한 문항을 정해 두었습니다. 직접 쓴 답안을 사진으로 보내 주시면, 유료 첨삭과 똑같은 기준으로 빨간 펜 첨삭을 해 드립니다.</p>
+    <span class="week">수리논술 무료 첨삭과 수준 진단</span>
+    <h1>실제 시험처럼 쓴 답안,<br>직접 첨삭하고 <em>지금 수준</em>을<br>알려 드립니다</h1>
+    <p class="lede">아래 문제를 시험장에서 쓰듯 직접 풀어 사진으로 보내 주세요. 18년 동안 수학을 가르친 운영자가 답안을 한 줄씩 직접 읽고, 빨간 펜 첨삭과 함께 지금 수준과 앞으로의 준비 방향을 무료로 알려 드립니다.</p>
   </header>
-
-  <div id="wk-sheet">
-  <section class="sheet" aria-labelledby="qtitle">
-    <div class="sheet-head">
-      <b id="qtitle">건국대 2026 자연 [문제 4]</b>
-      <div class="meta">
-        <span>배점 <strong>31점</strong></span>
-        <span>권장 시간 <strong>30분</strong></span>
-        <span>2027 시험일 <strong>11월 21일(토)</strong></span>
-      </div>
-    </div>
-    <div class="sheet-body">
-      <p class="q">곡선 <span class="math">y <span class="up">=</span> <span class="frac"><span>1</span><span>2</span></span>x<sup class="up">2</sup></span> 위의 점 <span class="math"><span class="n">P</span>(t, <span class="frac"><span>1</span><span>2</span></span>t<sup class="up">2</sup>)</span>에서의 접선과 직선 <span class="math"><span class="n">AP</span></span>가 수직이 되도록 하는 점 <span class="math"><span class="n">P</span></span>를 생각합니다. 점 <span class="math"><span class="n">A</span></span>는 곡선 위에 있지 않습니다.</p>
-      <ul class="conds">
-        <li data-n="(1)"><div><span class="math">a</span>와 <span class="math">b</span>는 모두 자연수이고 <span class="math"><span class="n">4</span> <span class="up">&le;</span> a <span class="up">&le;</span> <span class="n">20</span></span>, <span class="math"><span class="n">5</span> <span class="up">&le;</span> b <span class="up">&le;</span> <span class="n">7</span></span></div></li>
-        <li data-n="(2)"><div>위와 같은 점 <span class="math"><span class="n">P</span></span>가 3개 있다</div></li>
-      </ul>
-      <p class="q">두 조건을 모두 만족시키는 점 <span class="math"><span class="n">A</span>(a, b)</span>의 개수를 구하는 문제입니다. 답만 맞히는 문제가 아닙니다. 수직 조건을 어떤 식으로 바꾸었는지, 점 <span class="math"><span class="n">P</span></span>가 3개라는 것을 무엇으로 확인했는지를 답안에 써야 점수가 나옵니다.</p>
-    </div>
-    <div class="src">
-      <span>문항은 조건만 요약해 소개했습니다. 제시문·그림이 포함된 원문은 건국대 입학처 누리집 수시 → 기출문제 게시판의 「2026학년도 KU논술우수자전형 기출문제」에서 받으세요(자연 문제지). <a href="https://admission.konkuk.ac.kr" target="_blank" rel="noopener">건국대 입학처 열기</a></span>
-      <span>문항 원문의 저작권은 건국대학교에 있습니다.</span>
-    </div>
-  </section>
-  </div>
-
-  <section aria-labelledby="how">
-    <h2 id="how">이렇게 참여하세요</h2>
-    <ol class="steps">
-      <li><div><h3>권장 시간을 재고 직접 써 보세요</h3><p>해설이나 답을 보지 않고, 시험장처럼 풀이 과정을 처음부터 끝까지 답안지에 써 주세요.</p></div></li>
-      <li><div><h3>답안을 사진으로 찍어 주세요</h3><p>답안지 한 면이 사진 한 장에 다 들어가게, 위에서 똑바로 찍어 주세요(그림자·기울어짐 없이). 여러 장이면 순서대로 보내 주세요.</p></div></li>
-      <li><div><h3>1:1 문의로 보내 주세요</h3><p>아래 버튼을 누르면 우리동네 입시연구소와 1:1 대화가 열립니다.</p></div></li>
-      <li><div><h3>첨삭을 받아 보세요</h3><p>답안 위에 빨간 펜으로 표시한 첨삭본을 같은 대화방으로 보내 드립니다. 보통 하루 안에 돌려드립니다.</p></div></li>
-    </ol>
-    <div class="cta">
-      <a class="btn" href="https://open.kakao.com/o/sMOPxKTi" target="_blank" rel="noopener">카카오톡 1:1 문의 열기</a>
-      <div class="linkrow">
-        <span>버튼이 안 열리면</span>
-        <code id="kakao">https://open.kakao.com/o/sMOPxKTi</code>
-        <button type="button" id="copy">주소 복사</button>
-      </div>
-      <p class="say">사진과 함께 <b id="wk-say">"건국대 맛보기 답안입니다"</b> 한 줄만 남겨 주세요.</p>
-    </div>
-  </section>
 
   <section aria-labelledby="get">
     <h2 id="get">돌려받는 것</h2>
     <div class="get">
       <div><strong>빨간 펜 첨삭본</strong><p>감점되는 줄과 보완할 줄을 답안 위에 직접 표시합니다.</p></div>
-      <div><strong>점수와 깎인 이유</strong><p>대학이 공개한 채점 기준에 맞춰 몇 점이 나오는지, 어디서 깎였는지 알려 드립니다.</p></div>
-      <div><strong>다시 쓰는 방향</strong><p>같은 풀이를 점수가 되게 쓰려면 어떤 문장이 필요한지 보여 드립니다.</p></div>
+      <div><strong>지금 내 수준</strong><p>아래 네 단계 가운데 지금 어디에 있는지, 왜 그렇게 봤는지 알려 드립니다.</p></div>
+      <div><strong>앞으로의 준비 방향</strong><p>지금 단계에서 무엇부터, 어떤 순서로 준비하면 좋을지 짚어 드립니다.</p></div>
     </div>
-    <p class="same">무료라고 덜 보지 않습니다. 유료 첨삭권과 같은 사람이, 같은 기준으로 봅니다.</p>
+  </section>
+  <section class="sheet" aria-labelledby="qtitle">
+    <div class="sheet-head">
+      <b id="qtitle">점검 문항</b>
+      <div class="meta">
+        <span>범위 <strong>미분(미적분Ⅰ · 수학Ⅱ)</strong></span>
+        <span>소문항 <strong>3개</strong></span>
+        <span>권장 시간 <strong>20분</strong></span>
+      </div>
+    </div>
+    <div class="sheet-body">
+      <p class="q">함수 <span class="math">f(x) <span class="up">=</span> x<sup class="up">3</sup> <span class="up">&minus;</span> <span class="n">3</span>x <span class="up">+</span> a</span> (<span class="math">a</span>는 실수)에 대하여 다음 물음에 답하시오.</p>
+      <ul class="conds">
+        <li data-n="(1)"><div>방정식 <span class="math">f(x) <span class="up">=</span> <span class="n">0</span></span>이 서로 다른 세 실근을 갖도록 하는 <span class="math">a</span>의 값의 범위를 구하시오.</div></li>
+        <li data-n="(2)"><div>(1)의 조건에서 세 실근을 <span class="math">&alpha; <span class="up">&lt;</span> &beta; <span class="up">&lt;</span> &gamma;</span>라 할 때, <span class="math"><span class="up">&minus;</span><span class="n">2</span> <span class="up">&lt;</span> &alpha; <span class="up">&lt;</span> <span class="up">&minus;</span><span class="n">1</span></span>임을 보이시오.</div></li>
+        <li data-n="(3)"><div>(1)의 조건에서 <span class="math">a <span class="up">&gt;</span> <span class="n">0</span></span>이면 <span class="math">&beta; <span class="up">&gt;</span> <span class="n">0</span></span>, <span class="math">a <span class="up">&lt;</span> <span class="n">0</span></span>이면 <span class="math">&beta; <span class="up">&lt;</span> <span class="n">0</span></span>임을 설명하시오.</div></li>
+      </ul>
+      <p class="note">답만 쓰지 말고, 수리논술 답안이라고 생각하고 왜 그렇게 되는지 근거를 문장으로 함께 써 주세요. 그래야 지금 수준을 정확히 볼 수 있습니다.</p>
+    </div>
+    <div class="src"><span>우리동네 입시연구소가 수리논술 수준 점검용으로 만든 문항입니다.</span></div>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">이렇게 참여하세요</h2>
+    <ol class="steps">
+      <li><div><h3>실제 시험이라 생각하고 답안을 써 보세요</h3><p>20분을 재고, 해설이나 답을 찾아보지 않고 수리논술 답안을 쓰듯 풀이 과정과 근거를 처음부터 끝까지 써 주세요. 끝까지 못 풀어도 괜찮습니다. 쓴 데까지가 지금 수준입니다.</p></div></li>
+      <li><div><h3>답안을 사진으로 찍어 주세요</h3><p>답안지 한 면이 사진 한 장에 다 들어가게, 위에서 똑바로 찍어 주세요(그림자·기울어짐 없이). 여러 장이면 순서대로 보내 주세요.</p></div></li>
+      <li><div><h3>카카오톡 1:1로 보내 주세요</h3><p>아래 버튼을 누르면 우리동네 입시연구소와 1:1 대화가 열립니다.</p></div></li>
+      <li><div><h3>첨삭과 수준 진단을 받아 보세요</h3><p>첨삭본과 함께 지금 수준, 앞으로의 준비 방향까지 알려 드릴 수 있는 만큼 담아 같은 대화방으로 보내 드립니다. 보통 1~2일 안에 돌려드립니다.</p></div></li>
+    </ol>
+    <div class="cta">
+      <a class="btn" href="https://open.kakao.com/o/sMOPxKTi" target="_blank" rel="noopener">카카오톡 1:1로 답안 보내기</a>
+      <div class="linkrow">
+        <span>버튼이 안 열리면</span>
+        <code id="kakao">https://open.kakao.com/o/sMOPxKTi</code>
+        <button type="button" id="copy">주소 복사</button>
+      </div>
+      <p class="say">사진과 함께 <b>학년</b>과 <b>걸린 시간</b>을 적어 주세요. (예: 예비 고3, 25분)</p>
+    </div>
+  </section>
+
+
+  <section aria-labelledby="lvh">
+    <h2 id="lvh">수준은 이렇게 나눠 봅니다</h2>
+    <p class="lvnote">계산은 가볍게, 쓰는 힘이 드러나게 만든 한 문항입니다. 이 문항에서 보이는 만큼의 수준이고, 실제 시험은 범위가 더 넓습니다.</p>
+    <ol class="lv">
+      <li><b>1단계</b><span>풀이 방향부터 잡아야 하는 단계</span><small>문제를 보고 어디서부터 풀지 정하는 것부터 연습이 필요한 단계입니다. 이제 짧은 기출 소문항으로 풀이 방향을 세우는 연습부터 하면 됩니다.</small></li>
+      <li><b>2단계</b><span>답은 내지만 근거가 빠지는 단계</span><small>계산은 되지만, 왜 그런지를 답안에 쓰지 않아 점수가 깎이는 단계입니다. 이제 답마다 「왜 그런지」를 한 문장씩 붙여 쓰는 연습을 하면 됩니다.</small></li>
+      <li><b>3단계</b><span>근거는 쓰지만 빈틈이 있는 단계</span><small>조건 확인, 경우 나누기, 「그 근이 바로 그것」임을 보이는 부분 등에서 빈틈이 생기는 단계입니다. 이제 조건 확인과 경우 나누기를 빠짐없이 쓰는 연습을 하면 됩니다.</small></li>
+      <li><b>4단계</b><span>채점 기준에 맞춰 쓰는 단계</span><small>이제 대학별 기출로 실전 연습을 하면 되는 단계입니다.</small></li>
+    </ol>
   </section>
 
   <section aria-labelledby="rules">
     <h2 id="rules">알아 두실 것</h2>
     <ul class="rules">
-      <li>문항은 매주 월요일 0시에 바뀝니다. 한 문항에 한 사람당 한 번 받을 수 있습니다.</li>
-      <li>고1·고2 학생도 참여할 수 있습니다.</li>
+      <li>한 사람당 한 번 받을 수 있습니다.</li>
+      <li>수리논술에 관심 있는 학생이라면 학년과 상관없이 참여할 수 있습니다. 미분(미적분Ⅰ · 수학Ⅱ)을 아직 배우지 않았다면 배운 뒤에 써 보는 것을 권합니다.</li>
       <li>보내 주신 답안은 허락 없이 어디에도 공개하지 않습니다.</li>
     </ul>
   </section>
 
   <aside class="more" aria-labelledby="moreh">
-    <h2 id="moreh">원하는 대학 문제로 받고 싶다면</h2>
-    <p>첨삭권으로 어느 대학, 어느 문항이든 받을 수 있습니다. 고쳐 쓴 답안을 한 번 더 확인해 드리는 것까지 포함입니다. 이용 방법은 같은 1:1 문의로 물어봐 주세요.</p>
-    <p id="wk-more">이번 문항처럼 접선과 수직 조건을 다루는 같은 해 [문제 3]의 해설은 건국대 해설 파일에 실려 있습니다. <a href="https://blog.naver.com/kwon_th/224448090448" target="_blank" rel="noopener">해설 파일 안내 보기</a></p>
+    <h2 id="moreh">다른 수리논술 자료가 궁금하다면</h2>
+    <div class="morelinks">
+      <a href="https://uridongne-ipsi.co.kr/#jaryo">대학별 기출 완성 답안 · 지난 실전 모의고사 <span class="nw">(무료, 자료함) ›</span></a>
+      <a href="https://blog.naver.com/kwon_th/224448090448" target="_blank" rel="noopener">대학별 기출 해설 PDF 안내 ›</a>
+    </div>
   </aside>
 
-  <footer>우리동네 입시연구소 · 입시 수학 18년 · 문항은 매주 월요일 0시에 이 페이지에서 바뀝니다.</footer>
+  <footer>우리동네 입시연구소 · 입시 수학 18년</footer>
 </div>
-
-
-<!-- 다음 주 문항 예약: data-from 시각(한국 시각)이 지나면 휴대폰 시각을 보고 저절로 바뀝니다.
-     template 안에는 data-slot="week|sheet|say|more" 네 조각. 지난 주 template은 지워도 됩니다. -->
-<template class="wk" data-from="2026-11-26T00:00:00+09:00">
-  <span data-slot="week">11월 26일(목) – 12월 6일(일) 문항</span>
-  <div data-slot="sheet">
-  <section class="sheet" aria-labelledby="qtitle">
-    <div class="sheet-head">
-      <b id="qtitle">아주대 2026 자연(오전) [문항 2]</b>
-      <div class="meta">
-        <span>배점 <strong>50점</strong></span>
-        <span>권장 시간 <strong>60분</strong></span>
-        <span>2027 시험일 <strong>12월 5일(토)</strong></span>
-      </div>
-    </div>
-    <div class="sheet-body">
-      <p class="q">제시문 두 개에 딸린 소문항 5개로 된 문항입니다. 다섯 물음을 모두 써 주세요.</p>
-      <ul class="conds">
-        <li data-n="(가)"><div>점 <span class="math"><span class="n">B</span>(c, <span class="n">0</span>)</span> (<span class="math">c <span class="up">&gt;</span> <span class="n">0</span></span>)를 지나고 기울기가 <span class="math">f(t)</span>, <span class="math">g(t)</span>인 두 직선을 <span class="math">ℓ<sub class="up">1</sub></span>, <span class="math">ℓ<sub class="up">2</sub></span>라 합니다(<span class="math"><span class="n">0</span> <span class="up">&le;</span> t <span class="up">&le;</span> <span class="n">4</span></span>). <span class="math">f(t)</span>는 <span class="math"><span class="n">0</span> <span class="up">&le;</span> t <span class="up">&le;</span> <span class="n">2</span></span>에서 <span class="math"><span class="up">&minus;</span><span class="frac"><span>1</span><span>4</span></span>t <span class="up">&minus;</span> <span class="n">2</span></span>, <span class="math"><span class="n">2</span> <span class="up">&lt;</span> t <span class="up">&le;</span> <span class="n">4</span></span>에서 <span class="math"><span class="up">&minus;</span><span class="frac"><span>5</span><span>2</span></span> <span class="up">+</span> <span class="up">sin</span> <span class="n">2</span><span class="up">π</span>t</span>이고, <span class="math">g(t)</span>는 <span class="math"><span class="n">0</span> <span class="up">&le;</span> t <span class="up">&le;</span> <span class="n">3</span></span>에서 <span class="math"><span class="n">4</span></span>, <span class="math"><span class="n">3</span> <span class="up">&lt;</span> t <span class="up">&le;</span> <span class="n">4</span></span>에서 <span class="math"><span class="n">4</span> <span class="up">+</span> <span class="up">sin</span> <span class="n">2</span><span class="up">π</span>t</span>입니다. 점 <span class="math"><span class="n">A</span></span>는 <span class="math">ℓ<sub class="up">1</sub></span>과 <span class="math">y</span>축의 교점, 제1사분면의 점 <span class="math"><span class="n">P</span></span>는 <span class="math">ℓ<sub class="up">2</sub></span> 위의 점, <span class="math">R</span>은 삼각형 <span class="math"><span class="n">ABP</span></span>의 외접원의 반지름입니다.<br>
-        (1) <span class="math">c <span class="up">=</span> <span class="frac"><span>&radic;10</span><span>2</span></span></span>일 때 <span class="math"><span class="n">AB</span> <span class="up">=</span> <span class="n">5</span></span>가 되는 <span class="math">t</span>를 모두 구하기<br>(2) <span class="math"><span class="n">BP</span> <span class="up">=</span> s</span>, <span class="math">c <span class="up">=</span> <span class="up">&radic;</span><span class="n">5</span></span>, <span class="math">t <span class="up">=</span> <span class="n">0</span></span>일 때 <span class="math">s <span class="up">&rarr;</span> <span class="n">0</span><span class="up">+</span></span>에서 <span class="math">R</span>의 극한<br>(3) 두 직선이 이루는 예각의 크기의 최솟값을 <span class="math"><span class="up">θ</span></span>라 할 때 <span class="math"><span class="up">tan θ</span></span></div></li>
-        <li data-n="(나)"><div>원점이 중심이고 반지름이 <span class="math"><span class="n">5</span></span>인 원 <span class="math">C</span>가 있습니다. 양수 <span class="math">m</span> (<span class="math">m <span class="up">&ne;</span> <span class="n">1</span></span>)에 대해 점 <span class="math">(<span class="n">0</span>, <span class="up">&minus;</span><span class="n">5</span>)</span>를 지나고 기울기가 <span class="math">m</span>인 직선이 원 <span class="math">C</span>와 만나는 점 중 <span class="math">x</span>좌표가 <span class="math"><span class="n">0</span></span>이 아닌 점을 <span class="math"><span class="n">Q</span></span>, 점 <span class="math"><span class="n">Q</span></span>에서의 접선과 <span class="math">x</span>축, <span class="math">y</span>축으로 둘러싸인 삼각형의 넓이를 <span class="math">S(m)</span>이라 합니다.<br>
-        (1) 기울기가 <span class="math"><span class="n">2</span></span>, <span class="math"><span class="n">5</span><span class="up">&radic;</span><span class="n">3</span> <span class="up">&minus;</span> <span class="n">8</span></span>일 때의 두 점 <span class="math"><span class="n">Q<sub>1</sub></span></span>, <span class="math"><span class="n">Q<sub>2</sub></span></span>에 대해 점 <span class="math">(<span class="n">0</span>, <span class="up">&minus;</span><span class="n">5</span>)</span>를 포함하지 않는 호 <span class="math"><span class="n">Q<sub>1</sub>Q<sub>2</sub></span></span>의 길이<br>(2) <span class="math"><span class="up">lim</span><sub>m<span class="up">&rarr;</span><span class="up">∞</span></sub> <span class="frac"><span><i>S</i>(<i>m</i>)</span><span><i>m</i><sup><i>α</i></sup></span></span></span>가 <span class="math"><span class="n">0</span></span>이 아닌 실수가 되는 <span class="math"><span class="up">α</span></span>와 그 극한값</div></li>
-      </ul>
-      <p class="q">답만 맞히는 문제가 아닙니다. 어떤 조건에서 식을 세웠는지, 구간을 어떻게 나눠 최솟값을 확인했는지, 극한값이 왜 그 값이 되는지를 답안에 써야 점수가 나옵니다.</p>
-    </div>
-    <div class="src">
-      <span>문항은 조건만 요약해 소개했습니다(그림 2개는 원문에 있습니다). 원문은 아주대 입학처 누리집의 논술 기출문제 자료에서 「2026학년도 자연계열(오전) 논술 문제」를 받으세요. <a href="https://www.iajou.ac.kr/pasttest/view.php?bn=78436&amp;m_type=SUSI&amp;nPage=1&amp;f=&amp;s=" target="_blank" rel="noopener">아주대 입학처 열기</a></span>
-      <span>문항 원문의 저작권은 아주대학교에 있습니다.</span>
-    </div>
-  </section>
-  </div>
-  <span data-slot="say">"아주대 맛보기 답안입니다"</span>
-  <span data-slot="more">아주대 2025·2026 자연 시험과 2027 모의논술 6문항의 해설은 아주대 해설 파일에 실려 있습니다.</span>
-</template>
-
-<script>
-(function(){
-  var now=Date.now(),pick=null;
-  [].forEach.call(document.querySelectorAll('template.wk'),function(t){var f=Date.parse(t.getAttribute('data-from'));if(!isNaN(f)&&f<=now&&(!pick||f>=Date.parse(pick.getAttribute('data-from'))))pick=t;});
-  if(!pick)return;
-  var c=pick.content;
-  [['week','wk-week'],['sheet','wk-sheet'],['say','wk-say'],['more','wk-more']].forEach(function(p){var src=c.querySelector('[data-slot="'+p[0]+'"]'),dst=document.getElementById(p[1]);if(src&&dst)dst.innerHTML=src.innerHTML;});
-})();
-</script>
-
 <script>
 document.getElementById('copy').addEventListener('click', function(){
   var btn=this, text=document.getElementById('kakao').textContent;

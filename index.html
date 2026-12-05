@@ -224,6 +224,33 @@ a.m-an{text-decoration:none;border-color:var(--line);margin:0;box-sizing:border-
  .ud .grid{grid-template-columns:repeat(3,1fr)}
  .ud .grid .card:last-child:nth-child(odd){grid-column:auto}
 }
+
+/* 2026-12-05 수리논술 수준 점검 칸 */
+.ud .nc[hidden]{display:none}
+.ud .nc{display:flex;flex-direction:column;gap:10px}
+.ud .nc h2{margin:2px 0 0}
+.ud .nc .nw{white-space:nowrap}
+.ud .nc{word-break:keep-all}
+.ud .nc-q{background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:10px 12px;background-image:linear-gradient(transparent 27px,var(--line) 27px);background-size:100% 28px;line-height:28px}
+.ud .nc-q p{margin:0;font-size:.88rem}
+.ud .nc-q b{color:var(--accent)}
+.ud .nc-q small{display:block;font-size:.72rem;color:var(--muted);line-height:28px}
+.ud .nc .m{font-family:'Times New Roman',Georgia,serif;font-size:1.05em;white-space:nowrap}
+.ud .nc .m i{font-style:italic}
+.ud .nc-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;counter-reset:f}
+.ud .nc-flow li{counter-increment:f;border:1px solid var(--line);border-radius:10px;padding:7px 8px;display:flex;flex-direction:column;gap:1px;background:var(--surface)}
+.ud .nc-flow li b{font-size:.8rem}
+.ud .nc-flow li b::before{content:counter(f) ". ";color:var(--accent)}
+.ud .nc-flow li small{font-size:.7rem;color:var(--muted)}
+.ud .nc-flow li.on{border-color:var(--accent);background:var(--accent-soft)}
+.ud .nc-go{align-self:stretch;text-align:center;margin-top:auto;text-decoration:none;border:1.5px solid var(--accent);color:var(--accent);border-radius:12px;padding:13px 16px;font-size:1.02rem;font-weight:700}
+.ud .nc-go i{font-style:normal}
+.ud .nc-more summary{text-align:center;cursor:pointer;font-size:.84rem;font-weight:700;color:var(--accent);list-style:none}
+.ud .nc-more summary::-webkit-details-marker{display:none}
+.ud .nc-more summary i{font-style:normal;display:inline-block;transition:transform .15s}
+.ud .nc-more[open] summary i{transform:rotate(90deg)}
+.ud .nc-more .row{margin-top:6px}
+@media(min-width:1080px){.ud .hl>.nc{grid-row:4}}
 </style>
 </head><body>
 <header class="site-h" id="site-h">
@@ -793,6 +820,24 @@ try{
    <button class="row" type="button" data-go="shop"><span><b>대학별 기출 해설 PDF</b><small>6문항, 채점 기준에 맞춰 쓰는 법 · 유료</small></span><i>›</i></button>
    <button class="row" type="button" data-go="ck"><span><b>내 답안 첨삭</b><small>줄마다 짚어 24시간 안 회신 · 유료</small></span><i>›</i></button>
    <button class="foot" type="button" data-go="jaryo">대학별 기출 완성 답안(무료)은 자료함에 ›</button>
+  </div>
+  <div class="ns nc" id="ud-nc" hidden>
+   <span class="tag">수리논술 무료 첨삭과 수준 진단</span>
+   <h2>실제 시험처럼 쓴 답안, <span class="nw">직접 첨삭하고</span> 지금 수준을 알려 드립니다</h2>
+   <div class="nc-q">
+    <p>함수 <span class="m"><i>f</i>(<i>x</i>) = <i>x</i><sup>3</sup> &minus; 3<i>x</i> + <i>a</i></span>에 대하여</p>
+    <p><b>(1)</b> <span class="m"><i>f</i>(<i>x</i>) = 0</span>이 서로 다른 세 실근을 갖는 <span class="m"><i>a</i></span>의 범위</p>
+    <p><b>(2)</b> 세 실근 <span class="m"><i>&alpha;</i> &lt; <i>&beta;</i> &lt; <i>&gamma;</i></span>에서 <span class="nw"><span class="m">&minus;2 &lt; <i>&alpha;</i> &lt; &minus;1</span>임을 보이기</span></p>
+    <p><b>(3)</b> <span class="m"><i>a</i> &gt; 0</span>이면 <span class="m"><i>&beta;</i> &gt; 0</span>, <span class="nw"><span class="m"><i>a</i> &lt; 0</span>이면 <span class="m"><i>&beta;</i> &lt; 0</span>임을 설명하기</span></p>
+    <small><span class="nw">권장 20분</span> · <span class="nw">미분(미적분Ⅰ · 수학Ⅱ)</span> · <span class="nw">문항 요약</span><br>답안은 문제 전체를 보고 써 주세요</small>
+   </div>
+   <ol class="nc-flow"><li><b>실전처럼<br>답안 쓰기</b><small>시험장이라 생각하고</small></li><li><b>사진<br>보내기</b><small>카톡 1:1</small></li><li class="on"><b>첨삭 +<br><span class="nw">수준 진단</span></b><small>무료 · 앞으로의 준비까지</small></li></ol>
+   <a class="nc-go" href="https://uridongne-ipsi.co.kr/try/">문제 전체와 보내는 법 <i>›</i></a>
+   <details class="nc-more"><summary>다른 수리논술 자료가 궁금하다면 <i>›</i></summary>
+    <button class="row" type="button" data-go="jaryo"><span><b>대학별 기출 완성 답안 · 지난 실전 모의고사</b><small>자료함에서 무료로 받기</small></span><i>›</i></button>
+    <button class="row" type="button" data-go="shop"><span><b>대학별 기출 해설 PDF</b><small>6문항, 채점 기준에 맞춰 쓰는 법 · 유료</small></span><i>›</i></button>
+    <button class="row" type="button" data-go="ck"><span><b>내 답안 첨삭</b><small>원하는 대학 문항으로 · 유료</small></span><i>›</i></button>
+   </details>
   </div>
   </div>
   <div class="half hr">
@@ -2413,7 +2458,7 @@ setInterval(()=>{try{wkApply();}catch(e){}},60000);
   if(m&&now>=KST("2026-12-03T00:00:00")){m.removeAttribute("href");m.setAttribute("role","button");m.dataset.go="jaryo";
     m.querySelector("b").textContent="지난 실전 모의고사 시험지·해설";m.querySelector("small").textContent="자료함에서 무료로 받기";}
   const ns=document.getElementById("ud-ns");
-  if(ns&&now>=KST("2026-12-07T00:00:00")){ns.hidden=true;ns.style.display="none";document.getElementById("ud-now").classList.add("solo");}
+  if(ns&&now>=KST("2026-12-07T00:00:00")){ns.hidden=true;ns.style.display="none";const nc=document.getElementById("ud-nc");if(nc)nc.hidden=false;}
 })();
 </script>
 <script id="site-js">
@@ -2514,7 +2559,7 @@ setInterval(()=>{try{wkApply();}catch(e){}},60000);
   const hv=document.getElementById("ud-halves");
   if(hv&&now>=KST("2027-01-08T00:00:00"))hv.classList.add("kid-first");
   const ns=document.getElementById("ud-ns"),lf=document.getElementById("ud-now");
-  if(lf&&ns&&ns.hidden)lf.classList.add("solo");
+  if(lf&&ns&&ns.hidden){const nc=document.getElementById("ud-nc");if(!nc||nc.hidden)lf.classList.add("solo");}
   const J="https://uridongne-ipsi.co.kr/jaryo/",abs=u=>/^https:\/\//.test(u||"")?u:J+String(u||"").replace(/^\.?\//,"");
   fetch(J+"weekly.json?t="+now,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
     const L=(d&&Array.isArray(d.math)?d.math:[]).filter(x=>x&&Date.parse(x.from)<=now).sort((a,b)=>Date.parse(b.from)-Date.parse(a.from));

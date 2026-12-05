@@ -1,0 +1,245 @@
+<!doctype html><html><head><script async src="https://www.googletagmanager.com/gtag/js?id=G-SG586MWQHP"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-SG586MWQHP");</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>수리논술 첨삭 맛보기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: 모눈 답안지 위에 한 장짜리 안내 — 이번 주 문항 카드가 주인공, 아래로 참여 순서 → 받는 것 → 첨삭권 */
+:root{
+  --bg:#F6F2E9; --grid:rgba(22,35,63,.055); --paper:#FFFDF8; --line:#E2DCCD;
+  --fg:#16233F; --sub:#5F6A82; --clay:#A84D1F; --clay-soft:#F3E2D7; --navy:#16233F; --on-navy:#F6F2E9;
+  --f-display:'Gowun Batang','Nanum Myeongjo','AppleMyungjo',serif;
+  --f-body:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#111829; --grid:rgba(236,231,218,.05); --paper:#19223A; --line:#2B3552;
+  --fg:#ECE7DA; --sub:#A3ABBE; --clay:#E39468; --clay-soft:#3B2A23; --navy:#ECE7DA; --on-navy:#111829;
+  color-scheme:dark}
+*{box-sizing:border-box}
+.themebtn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--fg);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;flex:none}
+
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.65;
+  background-image:repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 28px)}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:flex;flex-direction:column;gap:34px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:4px}
+
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;letter-spacing:.02em;color:var(--sub)}
+.brand svg{width:30px;height:30px;flex:none}
+
+header{display:flex;flex-direction:column;gap:12px}
+.week{display:inline-flex;align-self:flex-start;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--clay);background:var(--clay-soft);border-radius:999px;padding:4px 12px;font-variant-numeric:tabular-nums}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,7vw,42px);line-height:1.25;margin:0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--clay)}
+.lede{margin:0;color:var(--sub);max-width:60ch}
+
+/* 이번 주 문항: 답안지처럼 */
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--line)}
+.sheet-head b{font-family:var(--f-display);font-size:20px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.meta span strong{color:var(--fg);font-weight:600}
+.sheet-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:14px;
+  background-image:linear-gradient(transparent 31px,var(--line) 31px);background-size:100% 32px;line-height:32px}
+.q{margin:0;font-size:17px}
+.math{font-family:'Times New Roman',Georgia,serif;font-style:italic;font-size:1.06em;white-space:nowrap}
+.math .up{font-style:normal}
+.math .n{font-style:normal}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-style:normal;font-size:.82em;line-height:1.05;margin:0 .12em}
+.frac>span{padding:0 .12em}
+.frac>span:first-child{border-bottom:1px solid currentColor}
+.conds{list-style:none;margin:0;padding:0}
+.conds li{display:flex;gap:10px}
+.conds li::before{content:attr(data-n);color:var(--clay);font-weight:700;flex:none}
+.src{font-size:13px;color:var(--sub);line-height:1.6;padding:14px 18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.src a{color:var(--clay);font-weight:600}
+
+h2{font-family:var(--f-display);font-size:23px;margin:0 0 14px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;counter-increment:s}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;border:1.5px solid var(--clay);color:var(--clay);display:grid;place-items:center;font-weight:700;font-variant-numeric:tabular-nums}
+.steps h3{margin:4px 0 2px;font-size:16px}
+.steps p{margin:0;color:var(--sub);min-width:0}
+
+.cta{display:flex;flex-direction:column;gap:10px;margin-top:6px;padding:16px;border:1.5px dashed var(--clay);border-radius:8px}
+.cta a.btn{display:block;text-align:center;text-decoration:none;background:var(--navy);color:var(--on-navy);font-weight:700;font-size:17px;padding:14px 16px;border-radius:8px}
+.cta a.btn:hover{opacity:.92}
+.linkrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--sub)}
+.linkrow code{font-family:var(--f-body);color:var(--fg);user-select:all;overflow-wrap:anywhere}
+.linkrow button{font:inherit;font-size:13px;font-weight:600;color:var(--clay);background:transparent;border:1px solid var(--clay);border-radius:999px;padding:3px 12px;cursor:pointer}
+.say{font-size:14px;color:var(--sub);margin:0}
+.say b{color:var(--fg)}
+
+.get{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.get div{border-top:2px solid var(--clay);padding-top:10px;min-width:0}
+.get strong{display:block;margin-bottom:2px}
+.get p{margin:0;color:var(--sub);font-size:15px}
+.same{margin:14px 0 0;font-size:15px}
+
+.rules{margin:0;padding-left:1.1em;color:var(--sub);font-size:15px;display:flex;flex-direction:column;gap:4px}
+
+.more{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.more h2{margin:0;font-size:20px}
+.more p{margin:0;color:var(--sub);font-size:15px}
+.price{display:flex;flex-wrap:wrap;gap:6px 18px;font-variant-numeric:tabular-nums}
+.price span{font-weight:600}
+.more a{color:var(--clay);font-weight:600}
+
+footer{font-size:12px;color:var(--sub);border-top:1px solid var(--line);padding-top:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="4" y="4" width="56" height="56" rx="14" fill="var(--paper)" stroke="var(--sub)" stroke-width="3.5" opacity=".9"/>
+      <path d="M22 4v56M42 4v56M4 24h56M4 44h56" stroke="var(--line)" stroke-width="2"/>
+      <path d="M15 49c10-1 16-8 22-18 4-7 6-11 9-14" fill="none" stroke="var(--navy)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="47" cy="16" r="7" fill="var(--clay)"/>
+    </svg>
+    우리동네 입시연구소<button type="button" class="themebtn" id="themebtn" aria-label="화면 밝기 바꾸기"><span id="themeico">🌙</span><span id="themetxt">어둡게</span></button>
+  </div>
+
+  <header>
+    <span class="week" id="wk-week">11월 6일(금) – 11월 15일(일) 문항</span>
+    <h1>이번 주 수리논술<br><em>무료 첨삭</em> 맛보기</h1>
+    <p class="lede">매주 한 문항을 정해 두었습니다. 직접 쓴 답안을 사진으로 보내 주시면, 유료 첨삭과 똑같은 기준으로 빨간 펜 첨삭을 해 드립니다.</p>
+  </header>
+
+  <div id="wk-sheet">
+  <section class="sheet" aria-labelledby="qtitle">
+    <div class="sheet-head">
+      <b id="qtitle">건국대 2026 자연 [문제 4]</b>
+      <div class="meta">
+        <span>배점 <strong>31점</strong></span>
+        <span>권장 시간 <strong>30분</strong></span>
+        <span>2027 시험일 <strong>11월 21일(토)</strong></span>
+      </div>
+    </div>
+    <div class="sheet-body">
+      <p class="q">곡선 <span class="math">y <span class="up">=</span> <span class="frac"><span>1</span><span>2</span></span>x<sup class="up">2</sup></span> 위의 점 <span class="math"><span class="n">P</span>(t, <span class="frac"><span>1</span><span>2</span></span>t<sup class="up">2</sup>)</span>에서의 접선과 직선 <span class="math"><span class="n">AP</span></span>가 수직이 되도록 하는 점 <span class="math"><span class="n">P</span></span>를 생각합니다. 점 <span class="math"><span class="n">A</span></span>는 곡선 위에 있지 않습니다.</p>
+      <ul class="conds">
+        <li data-n="(1)"><div><span class="math">a</span>와 <span class="math">b</span>는 모두 자연수이고 <span class="math"><span class="n">4</span> <span class="up">&le;</span> a <span class="up">&le;</span> <span class="n">20</span></span>, <span class="math"><span class="n">5</span> <span class="up">&le;</span> b <span class="up">&le;</span> <span class="n">7</span></span></div></li>
+        <li data-n="(2)"><div>위와 같은 점 <span class="math"><span class="n">P</span></span>가 3개 있다</div></li>
+      </ul>
+      <p class="q">두 조건을 모두 만족시키는 점 <span class="math"><span class="n">A</span>(a, b)</span>의 개수를 구하는 문제입니다. 답만 맞히는 문제가 아닙니다. 수직 조건을 어떤 식으로 바꾸었는지, 점 <span class="math"><span class="n">P</span></span>가 3개라는 것을 무엇으로 확인했는지를 답안에 써야 점수가 나옵니다.</p>
+    </div>
+    <div class="src">
+      <span>문항은 조건만 요약해 소개했습니다. 제시문·그림이 포함된 원문은 건국대 입학처 누리집 수시 → 기출문제 게시판의 「2026학년도 KU논술우수자전형 기출문제」에서 받으세요(자연 문제지). <a href="https://admission.konkuk.ac.kr" target="_blank" rel="noopener">건국대 입학처 열기</a></span>
+      <span>문항 원문의 저작권은 건국대학교에 있습니다.</span>
+    </div>
+  </section>
+  </div>
+
+  <section aria-labelledby="how">
+    <h2 id="how">이렇게 참여하세요</h2>
+    <ol class="steps">
+      <li><div><h3>권장 시간을 재고 직접 써 보세요</h3><p>해설이나 답을 보지 않고, 시험장처럼 풀이 과정을 처음부터 끝까지 답안지에 써 주세요.</p></div></li>
+      <li><div><h3>답안을 사진으로 찍어 주세요</h3><p>답안지 한 면이 사진 한 장에 다 들어가게, 위에서 똑바로 찍어 주세요(그림자·기울어짐 없이). 여러 장이면 순서대로 보내 주세요.</p></div></li>
+      <li><div><h3>1:1 문의로 보내 주세요</h3><p>아래 버튼을 누르면 우리동네 입시연구소와 1:1 대화가 열립니다.</p></div></li>
+      <li><div><h3>첨삭을 받아 보세요</h3><p>답안 위에 빨간 펜으로 표시한 첨삭본을 같은 대화방으로 보내 드립니다. 보통 하루 안에 돌려드립니다.</p></div></li>
+    </ol>
+    <div class="cta">
+      <a class="btn" href="https://open.kakao.com/o/sMOPxKTi" target="_blank" rel="noopener">카카오톡 1:1 문의 열기</a>
+      <div class="linkrow">
+        <span>버튼이 안 열리면</span>
+        <code id="kakao">https://open.kakao.com/o/sMOPxKTi</code>
+        <button type="button" id="copy">주소 복사</button>
+      </div>
+      <p class="say">사진과 함께 <b id="wk-say">"건국대 맛보기 답안입니다"</b> 한 줄만 남겨 주세요.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="get">
+    <h2 id="get">돌려받는 것</h2>
+    <div class="get">
+      <div><strong>빨간 펜 첨삭본</strong><p>감점되는 줄과 보완할 줄을 답안 위에 직접 표시합니다.</p></div>
+      <div><strong>점수와 깎인 이유</strong><p>대학이 공개한 채점 기준에 맞춰 몇 점이 나오는지, 어디서 깎였는지 알려 드립니다.</p></div>
+      <div><strong>다시 쓰는 방향</strong><p>같은 풀이를 점수가 되게 쓰려면 어떤 문장이 필요한지 보여 드립니다.</p></div>
+    </div>
+    <p class="same">무료라고 덜 보지 않습니다. 유료 첨삭권과 같은 사람이, 같은 기준으로 봅니다.</p>
+  </section>
+
+  <section aria-labelledby="rules">
+    <h2 id="rules">알아 두실 것</h2>
+    <ul class="rules">
+      <li>문항은 매주 월요일 0시에 바뀝니다. 한 문항에 한 사람당 한 번 받을 수 있습니다.</li>
+      <li>고1·고2 학생도 참여할 수 있습니다.</li>
+      <li>보내 주신 답안은 허락 없이 어디에도 공개하지 않습니다.</li>
+    </ul>
+  </section>
+
+  <aside class="more" aria-labelledby="moreh">
+    <h2 id="moreh">원하는 대학 문제로 받고 싶다면</h2>
+    <p>첨삭권으로 어느 대학, 어느 문항이든 받을 수 있습니다. 고쳐 쓴 답안을 한 번 더 확인해 드리는 것까지 포함입니다. 이용 방법은 같은 1:1 문의로 물어봐 주세요.</p>
+    <p id="wk-more">이번 문항처럼 접선과 수직 조건을 다루는 같은 해 [문제 3]의 해설은 건국대 해설 파일에 실려 있습니다. <a href="https://blog.naver.com/kwon_th/224448090448" target="_blank" rel="noopener">해설 파일 안내 보기</a></p>
+  </aside>
+
+  <footer>우리동네 입시연구소 · 입시 수학 18년 · 문항은 매주 월요일 0시에 이 페이지에서 바뀝니다.</footer>
+</div>
+
+
+<!-- 다음 주 문항 예약: data-from 시각(한국 시각)이 지나면 휴대폰 시각을 보고 저절로 바뀝니다.
+     template 안에는 data-slot="week|sheet|say|more" 네 조각. 지난 주 template은 지워도 됩니다. -->
+<template class="wk" data-from="2026-11-26T00:00:00+09:00">
+  <span data-slot="week">11월 26일(목) – 12월 6일(일) 문항</span>
+  <div data-slot="sheet">
+  <section class="sheet" aria-labelledby="qtitle">
+    <div class="sheet-head">
+      <b id="qtitle">아주대 2026 자연(오전) [문항 2]</b>
+      <div class="meta">
+        <span>배점 <strong>50점</strong></span>
+        <span>권장 시간 <strong>60분</strong></span>
+        <span>2027 시험일 <strong>12월 5일(토)</strong></span>
+      </div>
+    </div>
+    <div class="sheet-body">
+      <p class="q">제시문 두 개에 딸린 소문항 5개로 된 문항입니다. 다섯 물음을 모두 써 주세요.</p>
+      <ul class="conds">
+        <li data-n="(가)"><div>점 <span class="math"><span class="n">B</span>(c, <span class="n">0</span>)</span> (<span class="math">c <span class="up">&gt;</span> <span class="n">0</span></span>)를 지나고 기울기가 <span class="math">f(t)</span>, <span class="math">g(t)</span>인 두 직선을 <span class="math">ℓ<sub class="up">1</sub></span>, <span class="math">ℓ<sub class="up">2</sub></span>라 합니다(<span class="math"><span class="n">0</span> <span class="up">&le;</span> t <span class="up">&le;</span> <span class="n">4</span></span>). <span class="math">f(t)</span>는 <span class="math"><span class="n">0</span> <span class="up">&le;</span> t <span class="up">&le;</span> <span class="n">2</span></span>에서 <span class="math"><span class="up">&minus;</span><span class="frac"><span>1</span><span>4</span></span>t <span class="up">&minus;</span> <span class="n">2</span></span>, <span class="math"><span class="n">2</span> <span class="up">&lt;</span> t <span class="up">&le;</span> <span class="n">4</span></span>에서 <span class="math"><span class="up">&minus;</span><span class="frac"><span>5</span><span>2</span></span> <span class="up">+</span> <span class="up">sin</span> <span class="n">2</span><span class="up">π</span>t</span>이고, <span class="math">g(t)</span>는 <span class="math"><span class="n">0</span> <span class="up">&le;</span> t <span class="up">&le;</span> <span class="n">3</span></span>에서 <span class="math"><span class="n">4</span></span>, <span class="math"><span class="n">3</span> <span class="up">&lt;</span> t <span class="up">&le;</span> <span class="n">4</span></span>에서 <span class="math"><span class="n">4</span> <span class="up">+</span> <span class="up">sin</span> <span class="n">2</span><span class="up">π</span>t</span>입니다. 점 <span class="math"><span class="n">A</span></span>는 <span class="math">ℓ<sub class="up">1</sub></span>과 <span class="math">y</span>축의 교점, 제1사분면의 점 <span class="math"><span class="n">P</span></span>는 <span class="math">ℓ<sub class="up">2</sub></span> 위의 점, <span class="math">R</span>은 삼각형 <span class="math"><span class="n">ABP</span></span>의 외접원의 반지름입니다.<br>
+        (1) <span class="math">c <span class="up">=</span> <span class="frac"><span>&radic;10</span><span>2</span></span></span>일 때 <span class="math"><span class="n">AB</span> <span class="up">=</span> <span class="n">5</span></span>가 되는 <span class="math">t</span>를 모두 구하기<br>(2) <span class="math"><span class="n">BP</span> <span class="up">=</span> s</span>, <span class="math">c <span class="up">=</span> <span class="up">&radic;</span><span class="n">5</span></span>, <span class="math">t <span class="up">=</span> <span class="n">0</span></span>일 때 <span class="math">s <span class="up">&rarr;</span> <span class="n">0</span><span class="up">+</span></span>에서 <span class="math">R</span>의 극한<br>(3) 두 직선이 이루는 예각의 크기의 최솟값을 <span class="math"><span class="up">θ</span></span>라 할 때 <span class="math"><span class="up">tan θ</span></span></div></li>
+        <li data-n="(나)"><div>원점이 중심이고 반지름이 <span class="math"><span class="n">5</span></span>인 원 <span class="math">C</span>가 있습니다. 양수 <span class="math">m</span> (<span class="math">m <span class="up">&ne;</span> <span class="n">1</span></span>)에 대해 점 <span class="math">(<span class="n">0</span>, <span class="up">&minus;</span><span class="n">5</span>)</span>를 지나고 기울기가 <span class="math">m</span>인 직선이 원 <span class="math">C</span>와 만나는 점 중 <span class="math">x</span>좌표가 <span class="math"><span class="n">0</span></span>이 아닌 점을 <span class="math"><span class="n">Q</span></span>, 점 <span class="math"><span class="n">Q</span></span>에서의 접선과 <span class="math">x</span>축, <span class="math">y</span>축으로 둘러싸인 삼각형의 넓이를 <span class="math">S(m)</span>이라 합니다.<br>
+        (1) 기울기가 <span class="math"><span class="n">2</span></span>, <span class="math"><span class="n">5</span><span class="up">&radic;</span><span class="n">3</span> <span class="up">&minus;</span> <span class="n">8</span></span>일 때의 두 점 <span class="math"><span class="n">Q<sub>1</sub></span></span>, <span class="math"><span class="n">Q<sub>2</sub></span></span>에 대해 점 <span class="math">(<span class="n">0</span>, <span class="up">&minus;</span><span class="n">5</span>)</span>를 포함하지 않는 호 <span class="math"><span class="n">Q<sub>1</sub>Q<sub>2</sub></span></span>의 길이<br>(2) <span class="math"><span class="up">lim</span><sub>m<span class="up">&rarr;</span><span class="up">∞</span></sub> <span class="frac"><span><i>S</i>(<i>m</i>)</span><span><i>m</i><sup><i>α</i></sup></span></span></span>가 <span class="math"><span class="n">0</span></span>이 아닌 실수가 되는 <span class="math"><span class="up">α</span></span>와 그 극한값</div></li>
+      </ul>
+      <p class="q">답만 맞히는 문제가 아닙니다. 어떤 조건에서 식을 세웠는지, 구간을 어떻게 나눠 최솟값을 확인했는지, 극한값이 왜 그 값이 되는지를 답안에 써야 점수가 나옵니다.</p>
+    </div>
+    <div class="src">
+      <span>문항은 조건만 요약해 소개했습니다(그림 2개는 원문에 있습니다). 원문은 아주대 입학처 누리집의 논술 기출문제 자료에서 「2026학년도 자연계열(오전) 논술 문제」를 받으세요. <a href="https://www.iajou.ac.kr/pasttest/view.php?bn=78436&amp;m_type=SUSI&amp;nPage=1&amp;f=&amp;s=" target="_blank" rel="noopener">아주대 입학처 열기</a></span>
+      <span>문항 원문의 저작권은 아주대학교에 있습니다.</span>
+    </div>
+  </section>
+  </div>
+  <span data-slot="say">"아주대 맛보기 답안입니다"</span>
+  <span data-slot="more">아주대 2025·2026 자연 시험과 2027 모의논술 6문항의 해설은 아주대 해설 파일에 실려 있습니다.</span>
+</template>
+
+<script>
+(function(){
+  var now=Date.now(),pick=null;
+  [].forEach.call(document.querySelectorAll('template.wk'),function(t){var f=Date.parse(t.getAttribute('data-from'));if(!isNaN(f)&&f<=now&&(!pick||f>=Date.parse(pick.getAttribute('data-from'))))pick=t;});
+  if(!pick)return;
+  var c=pick.content;
+  [['week','wk-week'],['sheet','wk-sheet'],['say','wk-say'],['more','wk-more']].forEach(function(p){var src=c.querySelector('[data-slot="'+p[0]+'"]'),dst=document.getElementById(p[1]);if(src&&dst)dst.innerHTML=src.innerHTML;});
+})();
+</script>
+
+<script>
+document.getElementById('copy').addEventListener('click', function(){
+  var btn=this, text=document.getElementById('kakao').textContent;
+  function done(){btn.textContent='복사했어요';setTimeout(function(){btn.textContent='주소 복사'},1800)}
+  function fallback(){var r=document.createRange();r.selectNodeContents(document.getElementById('kakao'));var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='길게 눌러 복사하세요'}
+  try{navigator.clipboard.writeText(text).then(done,fallback)}catch(e){fallback()}
+});
+</script>
+
+<script>
+(function(){
+  var root=document.documentElement,K='uridongne-theme';
+  function apply(t){root.setAttribute('data-theme',t);var d=t==='dark';document.getElementById('themeico').textContent=d?'☀️':'🌙';document.getElementById('themetxt').textContent=d?'밝게':'어둡게';}
+  var saved=null;try{saved=localStorage.getItem(K)}catch(e){}
+  apply(saved==='dark'?'dark':'light');
+  document.getElementById('themebtn').addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';apply(n);try{localStorage.setItem(K,n)}catch(e){}});
+})();
+</script>
+</body></html>
