@@ -2531,9 +2531,7 @@ setInterval(()=>{try{wkApply();}catch(e){}},60000);
   let lastPv=location.hash;
   window.addEventListener("hashchange",()=>{if(location.hash===lastPv)return;lastPv=location.hash;const k=location.hash.slice(1);
     gtag("event","page_view",{page_location:location.href,page_title:"우리동네 입시연구소 - "+(NM[k]||k||"홈")});});
-  document.addEventListener("click",e=>{const a=e.target.closest(".sn-i,[data-go],.site-app,.an-link");if(!a)return;
-    const where=a.closest("#site-nav")?"top_menu":a.closest("#site-drawer")?"drawer":a.closest("#site-hero")?"hero":a.classList.contains("m-an")?"home_mobile":"page";
-    gtag("event","site_click",{where:where,target:(a.classList.contains("an-link")?"analyzer":(a.dataset.go||a.getAttribute("href")||a.textContent||"")).trim().slice(0,40)});},true);
+  // 2026-12-05: 누름 기록은 /track.js(모든 링크·단추)로 옮김
   window.addEventListener("message",e=>{if(!/^https:\/\/([a-z0-9-]+\.)?uridongne-jeongsi\.pages\.dev$/.test(e.origin))return;const d=e.data||{};
     if(d.type!=="ud-ev"||!/^js_[a-z_]{2,30}$/.test(d.name||""))return;const p=d.params||{},q={place:"site"};
     if(typeof p.univ==="string")q.univ=p.univ.slice(0,30);if(typeof p.tab==="string")q.tab=p.tab.slice(0,20);gtag("event",d.name,q);});
@@ -2571,4 +2569,5 @@ setInterval(()=>{try{wkApply();}catch(e){}},60000);
   }).catch(()=>{});
 })();
 </script>
+<script src="/track.js" defer></script>
 </body></html>
