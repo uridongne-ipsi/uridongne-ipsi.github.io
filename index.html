@@ -28,7 +28,7 @@
 .site-drawer .sn-i.on{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
 .sd-ext{grid-column:1/-1;display:flex;gap:14px;justify-content:center;padding-top:6px}
 .sd-ext a{color:var(--muted);font-size:.86rem}
-/* 앱 첫 화면 맨 위(로고·학년·밝기)는 위쪽 메뉴가 대신함 */
+@media (min-width:1080px){.site-h-in{gap:10px}.sn-i{padding:8px 7px;font-size:.86rem}} /* 앱 첫 화면 맨 위(로고·학년·밝기)는 위쪽 메뉴가 대신함 */
 #home-screen .home-top{display:none}
 @media (max-width:1079px){
   .site-nav,.site-app{display:none}
@@ -257,7 +257,7 @@ a.m-an{text-decoration:none;border-color:var(--line);margin:0;box-sizing:border-
 <header class="site-h" id="site-h">
  <div class="site-h-in">
   <a class="site-brand" href="#" aria-label="우리동네 입시연구소 홈"><svg class="mark" viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect class="frame" x="2" y="2" width="92" height="92" rx="20" stroke-width="3"/><path class="gl" d="M33.33 2V94M62.67 2V94M2 33.33H94M2 62.67H94" stroke-width="1.5"/><path class="cv" d="M20 74C34 72 44 60 52 45C59 32 68 25 75 21" stroke-width="6" stroke-linecap="round"/><circle class="dot" cx="75" cy="21" r="7.4"/></svg><span>우리동네 입시연구소</span></a>
-  <nav class="site-nav" id="site-nav" aria-label="메뉴"><a class="sn-i" href="#calc" data-sn="calc diag">내신 계산</a><a class="sn-i" href="#imosu" data-sn="imosu">이모수</a><a class="sn-i an-link" href="https://uridongne-jeongsi.pages.dev/" data-sn="analyzer">정시분석기</a><a class="sn-i" href="#info" data-sn="info terms">입시 정보</a><a class="sn-i" href="#math" data-sn="math">이번 주 수학</a><a class="sn-i" href="#jaryo" data-sn="jaryo">자료함</a><a class="sn-i" href="#paid" data-sn="paid shop ck jeongsi jsga jsbon jsapply mg season">유료 서비스</a><a class="sn-i" href="#ask" data-sn="ask">물어보기</a></nav>
+  <nav class="site-nav" id="site-nav" aria-label="메뉴"><a class="sn-i an-link" href="https://uridongne-jeongsi.pages.dev/" data-sn="analyzer">정시분석기</a><a class="sn-i" href="/book/" data-sn="book">마지막 조각</a><a class="sn-i" href="#math" data-sn="math">이번 주 수학</a><a class="sn-i" href="#calc" data-sn="calc diag">내신 계산</a><a class="sn-i" href="#imosu" data-sn="imosu">모의고사 라인</a><a class="sn-i" href="#info" data-sn="info terms">입시 정보</a><a class="sn-i" href="#jaryo" data-sn="jaryo">자료함</a><a class="sn-i" href="#paid" data-sn="paid shop ck jeongsi jsga jsbon jsapply mg season">상담·학습 PDF</a><a class="sn-i" href="#ask" data-sn="ask">물어보기</a></nav>
   <div class="site-tools" id="site-tools">
    <a class="site-app" href="https://uridongne-ipsi.co.kr/app/?utm_source=site" target="_blank" rel="noopener">앱 받기</a>
    <button class="theme-toggle" type="button" data-theme-toggle aria-label="어두운 화면으로 바꾸기"><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg></button>
@@ -265,7 +265,7 @@ a.m-an{text-decoration:none;border-color:var(--line);margin:0;box-sizing:border-
   </div>
  </div>
  <nav class="site-drawer" id="site-drawer" hidden aria-label="전체 메뉴">
-  <a class="sn-i" href="#" data-sn="">홈</a><a class="sn-i" href="#calc" data-sn="calc diag">내신 계산</a><a class="sn-i" href="#imosu" data-sn="imosu">이모수</a><a class="sn-i an-link" href="https://uridongne-jeongsi.pages.dev/" data-sn="analyzer">정시분석기</a><a class="sn-i" href="#info" data-sn="info terms">입시 정보</a><a class="sn-i" href="#math" data-sn="math">이번 주 수학</a><a class="sn-i" href="#jaryo" data-sn="jaryo">자료함</a><a class="sn-i" href="#paid" data-sn="paid shop ck jeongsi jsga jsbon jsapply mg season">유료 서비스</a><a class="sn-i" href="#ask" data-sn="ask">물어보기</a><a class="sn-i" href="#about" data-sn="about">운영자 소개</a>
+  <a class="sn-i" href="#" data-sn="">홈</a><a class="sn-i an-link" href="https://uridongne-jeongsi.pages.dev/" data-sn="analyzer">정시분석기</a><a class="sn-i" href="/book/" data-sn="book">마지막 조각</a><a class="sn-i" href="#math" data-sn="math">이번 주 수학</a><a class="sn-i" href="#calc" data-sn="calc diag">내신 계산</a><a class="sn-i" href="#imosu" data-sn="imosu">모의고사 라인</a><a class="sn-i" href="#info" data-sn="info terms">입시 정보</a><a class="sn-i" href="#jaryo" data-sn="jaryo">자료함</a><a class="sn-i" href="#paid" data-sn="paid shop ck jeongsi jsga jsbon jsapply mg season">상담·학습 PDF</a><a class="sn-i" href="#ask" data-sn="ask">물어보기</a><a class="sn-i" href="#about" data-sn="about">운영자 소개</a>
   <div class="sd-ext"><a href="https://uridongne-ipsi.co.kr/app/?utm_source=site" target="_blank" rel="noopener">앱 받기 ↗</a><a href="https://blog.naver.com/kwon_th" target="_blank" rel="noopener">블로그 ↗</a><a href="https://www.youtube.com/@uridongne_ipsi" target="_blank" rel="noopener">유튜브 ↗</a></div>
  </nav>
 </header>
@@ -935,11 +935,10 @@ try{
     <section class="paid" aria-label="유료 서비스">
       <h2 class="paid-h">유료 서비스</h2>
       <div class="paid-grid">
-        <button type="button" data-go="shop" data-nmark="shop"><b>수리논술<br>점수가 되는 답안<i class="nbadge" data-n="shop" hidden aria-label="새 소식">N</i></b><small>대학별 기출 6문항 PDF<br>채점 기준에 맞춰 쓰는 법</small></button>
-        <button type="button" data-go="ck" data-nmark="ck"><b>수리논술<br>내 답안 첨삭<i class="nbadge" data-n="ck" hidden aria-label="새 소식">N</i></b><small>어느 대학 문항이든<br>보내면 한 줄씩 짚어 회신</small></button>
         <button type="button" data-go="jeongsi" data-nmark="jeongsi"><b>정시 상담<i class="nbadge" data-n="jeongsi" hidden aria-label="새 소식">N</i></b><small>가채점 상담 · 본 상담</small></button>
-        <a class="pd-book" href="/book/"><b>마지막 조각<br>수학 학습 PDF</b><small>공통수학 · 대수 · 미적분Ⅰ · 확률과 통계<br>예비 고1·2·3</small></a>
         <button type="button" data-go="mg" data-nmark="mg"><b>월 관리<i class="nbadge" data-n="mg" hidden aria-label="새 소식">N</i></b><small>매달 정기상담과 학년별 계획</small></button>
+        <a class="pd-book" href="/book/"><b>마지막 조각<br>수학 학습 PDF</b><small>공통수학 · 대수 · 미적분Ⅰ · 확률과 통계<br>예비 고1·2·3</small></a>
+        <button type="button" data-go="shop" data-nmark="shop"><b>수리논술<br>점수가 되는 답안<i class="nbadge" data-n="shop" hidden aria-label="새 소식">N</i></b><small>대학별 기출 6문항 PDF<br>채점 기준에 맞춰 쓰는 법</small></button>
       </div>
     </section>
     <footer class="hfoot">
@@ -1405,7 +1404,7 @@ window.imRun=run;window.imAddFlow=addFlow;
 </div>
 <div class="wrap sub-screen" id="paid-screen" hidden>
  <button class="btn calculator-home site-home-btn" type="button">← 홈으로</button>
- <h1 class="pd-title">유료 서비스</h1>
+ <h1 class="pd-title">상담·학습 PDF</h1>
  <p class="pd-desc">무엇을 받는지, 왜 필요한지 먼저 보시고 고르시면 됩니다.</p>
  <div id="paid-slot"></div>
 </div>
