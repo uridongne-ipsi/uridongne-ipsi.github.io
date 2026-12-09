@@ -41,7 +41,50 @@
  .ud #ud-halves .hl>.ns,.ud #ud-halves .hl>.nc{order:9}
  .ud #ud-halves .hr>.half-h{margin-top:16px}
 }
-@media (max-width:520px){.ud .pmc{flex-direction:column}.ud .pmc figure{max-width:none;flex:none;width:62%;align-self:center}}
+@media (max-width:520px){.ud .pmc{flex-direction:column}.ud .pmc figure{flex:none}}
+/* 2차: 오른쪽 두 칸 그림 키우고 내용 채움 — 그림은 칸 높이만큼 늘림(견본 위쪽부터 보임, 세로로 긴 견본 report1t·consult1t) */
+.ud .pmc figure{flex:0 0 42%;max-width:230px;align-self:flex-start}
+.ud .pmc .pm-under{display:block;margin-top:10px}
+.ud .pmc .pm-under small{text-align:left;margin:0 0 2px}
+.ud .pmc .pm-when{font-size:.82rem;font-weight:700;color:var(--accent);text-align:center}
+.ud .pmc .pm-note{display:block;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:9px 10px;font-size:.82rem;line-height:1.6;color:var(--ink);word-break:keep-all}
+.ud .pmc .pm-note em{display:block;font-style:normal;text-align:right;margin-top:4px;font-size:.76rem;color:var(--muted)}
+.ud .pmc ol.pm-steps{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:.82rem;line-height:1.5;word-break:keep-all}
+.ud .pmc ol.pm-steps li{display:flex;gap:8px;align-items:baseline;background:var(--sunk);border-radius:9px;padding:6px 9px}
+.ud .pmc ol.pm-steps b{flex:none;color:var(--navy)}
+@media (max-width:520px){.ud .pmc figure{order:-1;width:100%;max-width:none}.ud .pmc figure img{width:66%;margin:0 auto}}
+.ud .pmc .pm-q{margin:2px 0 0;border-left:3px solid var(--navy);background:var(--sunk);border-radius:0 10px 10px 0;padding:8px 10px;font-size:.82rem;line-height:1.6;color:var(--ink);word-break:keep-all}
+.ud .pmc .pm-q small{display:block;font-size:.72rem;color:var(--muted);margin-bottom:2px}
+.ud .pmc .pm-q b{color:var(--navy)}
+.ud .pmc ol.pm-toc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.82rem;line-height:1.5;word-break:keep-all}
+.ud .pmc ol.pm-toc li{display:contents}.ud .pmc ol.pm-toc b{color:var(--accent);white-space:nowrap}
+/* 2차: 왼쪽 아래 결과 견본 칸 */
+.ud .smp{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1.5px solid var(--navy);border-radius:18px;padding:16px;text-decoration:none;color:var(--ink)}
+.ud .smp .tag{background:var(--navy);color:var(--navy-ink)}
+.ud .smp h2{font-family:var(--f-title);font-size:1.18rem;line-height:1.38;margin:0;color:var(--navy);word-break:keep-all}
+.ud .smp-f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ud .smp-f figure{margin:0;min-width:0}
+.ud .smp-f img{display:block;width:100%;aspect-ratio:720/470;object-fit:cover;object-position:top left;border-radius:8px;border:1px solid var(--line);box-shadow:0 3px 10px rgba(22,35,63,.12)}
+.ud .smp-f small{display:block;margin-top:5px;font-size:.76rem;line-height:1.45;color:var(--muted);word-break:keep-all}
+.ud .smp-f small b{color:var(--ink)}
+.ud .smp-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.84rem;line-height:1.55;word-break:keep-all}
+.ud .smp-l li{background:var(--sunk);border-radius:10px;padding:7px 10px}
+.ud .smp-l b{display:inline-block;margin-right:6px;color:var(--navy)}.ud .smp-l li.pd b{color:var(--accent)}
+.ud .smp-t{font-size:.78rem;line-height:1.55;color:var(--muted);word-break:keep-all;border-top:1px dashed var(--line);padding-top:8px}
+.ud .smp-go{margin-top:auto;font-weight:700;font-size:.9rem;color:var(--navy)}
+@media (min-width:1080px){.ud .hl>.smp{grid-row:4}}
+@media (max-width:1079px){.ud #ud-halves .hl>.an{order:1}.ud #ud-halves .hl>.smp{order:2}.ud #ud-halves .hr>*{order:3}}
+/* 2차: 예비 고1·2·3 줄 — 수리논술 첨삭·진단 줄인 칸 */
+.ud .kid .nc{display:flex;flex-direction:column;gap:10px}
+.ud .kid .nc .nc-q{display:none}
+.ud .kid .nc h2{font-size:1.12rem}
+@media (min-width:1080px){
+ .ud .kid.ka{grid-template-columns:repeat(3,1fr);column-gap:18px}
+ .ud .kid.ka>.bk{padding:18px}.ud .kid.ka>.bk h2{font-size:1.35rem;margin:0 0 6px}.ud .kid.ka>.bk p{font-size:.88rem;margin-bottom:12px}
+ .ud .kid.ka .covers{gap:6px;margin-bottom:10px}.ud .kid.ka .cv small{font-size:.72rem}.ud .kid.ka>.bk .who{font-size:.8rem;margin-bottom:12px}.ud .kid.ka .bk-go{padding:12px;font-size:.95rem}
+ .ud .kid.kb{grid-template-rows:auto auto auto auto}
+ .ud .kid.kb>.bk{grid-column:1;grid-row:3/5}.ud .kid.kb>.wm{grid-column:2;grid-row:3}.ud .kid.kb>.nc{grid-column:2;grid-row:4}
+}
 </style>  <script type="module" crossorigin src="https://uridongne-ipsi.co.kr/webapp/assets/index-GTNcBRle.js"></script>
 
 <style id="site-css">
@@ -850,32 +893,15 @@ try{
    <a class="big an-link" href="https://uridongne-jeongsi.pages.dev/">무료로 내 점수 넣어 보기</a>
    <div class="lk"><a class="an-link" href="https://uridongne-jeongsi.pages.dev/">정시분석기 열기 ›</a><a href="#ud-pm2">상담이 필요하면 — 서면 정시 상담 ›</a></div>
   </div>
-  <div class="ns" id="ud-ns">
-   <span class="tag">수리논술 · 시험이 남은 수험생</span>
-   <h2>풀 줄 아는 것과, 답안지에 점수가 되게 쓰는 것은 다릅니다</h2>
-   <a class="row" href="https://uridongne-ipsi.co.kr/try/"><span><b>이번 주 무료 첨삭 맛보기</b><small>한 문항 써서 보내면 첨삭 · 무료</small></span><i>›</i></a>
-   <a class="row" id="ud-mock" href="https://open.kakao.com/o/pTP7qoVi"><span><b>제3회 실전 모의고사 · 12/2(수) 18시</b><small>시험지·해설 무료 · 첨삭 + 모범 답안 유료</small></span><i>›</i></a>
-   <button class="row" type="button" data-go="shop"><span><b>대학별 기출 해설 PDF</b><small>6문항, 채점 기준에 맞춰 쓰는 법 · 유료</small></span><i>›</i></button>
-   <button class="row" type="button" data-go="ck"><span><b>내 답안 첨삭</b><small>줄마다 짚어 24시간 안 회신 · 유료</small></span><i>›</i></button>
-   <button class="foot" type="button" data-go="jaryo">대학별 기출 완성 답안(무료)은 자료함에 ›</button>
-  </div>
-  <div class="ns nc" id="ud-nc" hidden>
-   <span class="tag">수리논술 무료 첨삭과 수준 진단</span>
-   <h2>실제 시험처럼 쓴 답안, <span class="nw">직접 첨삭하고</span> 지금 수준을 알려 드립니다</h2>
-   <div class="nc-q">
-    <p>함수 <span class="m"><i>f</i>(<i>x</i>) = <i>x</i><sup>3</sup> &minus; 3<i>x</i> + <i>a</i></span>에 대하여</p>
-    <p><b>(1)</b> <span class="m"><i>f</i>(<i>x</i>) = 0</span>이 서로 다른 세 실근을 갖는 <span class="m"><i>a</i></span>의 범위</p>
-    <p><b>(2)</b> 세 실근 <span class="m"><i>&alpha;</i> &lt; <i>&beta;</i> &lt; <i>&gamma;</i></span>에서 <span class="nw"><span class="m">&minus;2 &lt; <i>&alpha;</i> &lt; &minus;1</span>임을 보이기</span></p>
-    <p><b>(3)</b> <span class="m"><i>a</i> &gt; 0</span>이면 <span class="m"><i>&beta;</i> &gt; 0</span>, <span class="nw"><span class="m"><i>a</i> &lt; 0</span>이면 <span class="m"><i>&beta;</i> &lt; 0</span>임을 설명하기</span></p>
-    <small><span class="nw">권장 20분</span> · <span class="nw">미분(미적분Ⅰ · 수학Ⅱ)</span> · <span class="nw">문항 요약</span><br>답안은 문제 전체를 보고 써 주세요</small>
-   </div>
-   <ol class="nc-flow"><li><b>실전처럼<br>답안 쓰기</b><small>시험장이라 생각하고</small></li><li><b>사진<br>보내기</b><small>카톡 1:1</small></li><li class="on"><b>첨삭 +<br><span class="nw">수준 진단</span></b><small>무료 · 앞으로의 준비까지</small></li></ol>
-   <a class="nc-go" href="https://uridongne-ipsi.co.kr/try/">문제 전체와 보내는 법 <i>›</i></a>
-   <details class="nc-more"><summary>다른 수리논술 자료가 궁금하다면 <i>›</i></summary>
-    <button class="row" type="button" data-go="jaryo"><span><b>대학별 기출 완성 답안 · 지난 실전 모의고사</b><small>자료함에서 무료로 받기</small></span><i>›</i></button>
-    <button class="row" type="button" data-go="shop"><span><b>대학별 기출 해설 PDF</b><small>6문항, 채점 기준에 맞춰 쓰는 법 · 유료</small></span><i>›</i></button>
-   </details>
-  </div>
+  <a class="smp" id="ud-smp" href="https://uridongne-jeongsi.pages.dev/">
+   <span class="tag">결과 견본 · 가상 성적</span>
+   <h2>정시분석기 결과는 이렇게 나옵니다</h2>
+   <span class="smp-f"><figure><img src="/promo/an_free.jpg" alt="무료 결과 견본 — 대학 단추판" loading="lazy"><small><b>무료</b> 대학마다 단추 색으로 내 칸</small></figure><figure><img src="/promo/an_paid.jpg" alt="전체 분석 결과 견본 — 학과 줄과 자세히" loading="lazy"><small><b>이용 코드</b> 학과마다 합격선·내 차이·지난 해 결과와 이유</small></figure></span>
+   <ul class="smp-l"><li id="ud-smp-free"><b>무료 · 12월 10일까지</b>대학별 환산점수 + 학과마다 다섯 칸 + 대학 단추 색</li><li class="pd"><b>이용 코드</b>작년 합격선과 내 차이 · 지난 해 결과 · 응시 조건 · 군별 담기 · 최종 지원 정리 리포트</li></ul>
+   <span class="smp-t">12/11 실제 성적 → 12월 중순 대학별 변환표준점수 → 12/31~1/3 수시 이월 → 1/7 원서 마감까지, 같은 코드로 새 기준에 맞춰 다시 봅니다</span>
+   <span class="smp-go">정시분석기 열기 ›</span>
+  </a>
+  
   </div>
   <div class="half hr pm" id="ud-pm">
    <div class="half-h"><b>정시분석기 이용자 혜택</b><span>이용 코드로 받으실 수 있는 것</span></div>
@@ -884,27 +910,28 @@ try{
     <span class="pm-t">
      <span class="tag">이용 코드 혜택 · 무료</span>
      <h2>최종 지원 정리 리포트</h2>
-     <p>「④ 최종 지원 확정」 뒤 카톡 1:1로 「최종 지원 정리 받기」와 이용 코드를 함께 보내 주시면, 가·나·다 세 원서를 지난 5해 합격 자료로 함께 본 정리를 사진 2장으로 보내 드립니다.</p>
+     <p>가·나·다 세 원서를 지난 5해 합격 자료로 함께 본 정리를 사진 2장으로 보내 드립니다.</p>
+     <ol class="pm-steps"><li><b>①</b><span>정시분석기에서 「④ 최종 지원 확정」</span></li><li><b>②</b><span>카톡 1:1로 「최종 지원 정리 받기」 + 이용 코드</span></li><li><b>③</b><span>정리 사진 2장 회신</span></li></ol>
      <ul><li>원서마다 거는 것과 얻는 것</li><li>세 장이 같은 이유로 흔들리는지</li><li>지켜보실 것 하나 · 가족이 정하실 질문 하나</li></ul>
-     <p><span class="nw2">코드당 1번 무료</span> · <span class="nw2">이용자방은 구매 뒤 1:1로 안내</span></p>
+     <p><span class="nw2">코드당 1번 무료</span> · <span class="nw2">정시분석기 자료만으로 본 정리입니다</span> — <span class="nw2">진학사·고속성장분석기까지 함께 보고</span> <span class="nw2">상담자 의견이 필요하면 아래 서면 정시 상담</span></p>
      <span class="pm-go">견본 2장과 이용자방 안내 보기 <i>›</i></span>
     </span>
-    <figure><img src="/promo/report1.jpg" alt="최종 지원 정리 리포트 견본" loading="lazy"><small>견본(가상 학생)</small></figure>
+    <figure><img src="/promo/report1.jpg" alt="최종 지원 정리 리포트 견본" loading="lazy"><small>견본(가상 학생)</small><span class="pm-under pm-q"><small>리포트에 들어가는 문장 — 견본</small><b>가 · A대 불어불문학과</b> 거는 것: 지난 4해 중 3해 합격선 이상 · 모집 7명 / 얻는 것: 합격선이 다군보다 백분위 9.2 높은 학과</span></figure>
    </a>
    <a class="pmc pm2" id="ud-pm2" href="https://blog.naver.com/kwon_th/224509937629" target="_blank" rel="noopener">
     <span class="pm-t">
      <span class="tag">정시분석기 이용자 전용</span>
      <h2>서면 정시 상담 — <span class="nw2">세 도구의 판단을 나란히,</span> <span class="nw2">상담자 의견까지</span></h2>
      <p>확정한 세 학과를 정시분석기 · 고속성장분석기(선택) · 진학사 모의지원 순위와 함께 놓고, 같은 쪽을 가리키는지 어디서 갈리는지를 리포트 6장에 담아 드립니다. 세 학과 질문은 카톡으로 받습니다.</p>
+     <ol class="pm-toc"><li><b>1장</b><span>내 성적과 세 도구를 한 그림에</span></li><li><b>2~4장</b><span>가·나·다 학과별 — 세 도구가 같은 쪽인지, 어디서 갈리는지</span></li><li><b>5장</b><span>같은 군 다른 칸 · 세 장이 함께 흔들리는지 · 받침돌</span></li><li><b>6장</b><span>원서 마감까지 할 일 · 상담자 의견</span></li></ol>
      <span class="pm-price"><b>이용자 전용 5만 원</b> · 신청 다음 날까지 회신<br>이용 코드(<span class="nw2">12/10까지 2만 원,</span> <span class="nw2">12/11부터 3만 원)와</span> 진학사 모의지원은 따로 필요합니다</span>
-     <p><span class="nw2">신청은 12월 11일</span> <span class="nw2">성적 발표 뒤부터</span></p>
      <span class="pm-go">리포트 6장 견본과 신청 방법 보기 <i>›</i></span>
     </span>
-    <figure><img src="/promo/consult1.jpg" alt="서면 정시 상담 리포트 견본" loading="lazy"><small>견본(가상 학생)</small></figure>
+    <figure><img src="/promo/consult1.jpg" alt="서면 정시 상담 리포트 견본" loading="lazy"><small>견본(가상 학생)</small><span class="pm-under pm-note">올해 개인 정시 상담은 마감했습니다. 그래도 정시분석기를 쓰시는 분들의 원서 고민은 끝까지 함께하고 싶어, 글로 받아 보시는 상담을 따로 열었습니다.<em>— 우리동네 입시연구소</em></span><span class="pm-under pm-when"><span class="nw2">신청은 12월 11일</span> <span class="nw2">성적 발표 뒤부터</span></span></figure>
    </a>
   </div>
  </section>
- <section class="kid" id="ud-kid">
+ <section class="kid kb" id="ud-kid">
    <div class="half-h"><b>예비 고1·2·3</b><span>이제 여러분 차례입니다. 미리 준비해 둡시다</span></div>
    <a class="rev rv-r" href="/book/#taste"><span class="rv-t">무료</span><span class="rv-m">마지막 조각 맛보기 PDF · 권마다 앞 글 + 1단계 1문항 + 2단계 1문항</span><i>›</i></a>
    <a class="bk" href="/book/">
@@ -922,6 +949,23 @@ try{
     <div class="wm-steps" aria-hidden="true"><span>문제</span><i>›</i><span>일반적인 풀이</span><i>›</i><span>나의 풀이</span><i>›</i><span class="on">이 문항의 조각</span></div>
     <button class="wm-go" type="button" data-go="math">풀어 보기 <i>›</i></button>
    </div>
+   <div class="ns nc" id="ud-nc">
+   <span class="tag">수리논술 무료 첨삭과 수준 진단</span>
+   <h2>실제 시험처럼 쓴 답안, <span class="nw">직접 첨삭하고</span> 지금 수준을 알려 드립니다</h2>
+   <div class="nc-q">
+    <p>함수 <span class="m"><i>f</i>(<i>x</i>) = <i>x</i><sup>3</sup> &minus; 3<i>x</i> + <i>a</i></span>에 대하여</p>
+    <p><b>(1)</b> <span class="m"><i>f</i>(<i>x</i>) = 0</span>이 서로 다른 세 실근을 갖는 <span class="m"><i>a</i></span>의 범위</p>
+    <p><b>(2)</b> 세 실근 <span class="m"><i>&alpha;</i> &lt; <i>&beta;</i> &lt; <i>&gamma;</i></span>에서 <span class="nw"><span class="m">&minus;2 &lt; <i>&alpha;</i> &lt; &minus;1</span>임을 보이기</span></p>
+    <p><b>(3)</b> <span class="m"><i>a</i> &gt; 0</span>이면 <span class="m"><i>&beta;</i> &gt; 0</span>, <span class="nw"><span class="m"><i>a</i> &lt; 0</span>이면 <span class="m"><i>&beta;</i> &lt; 0</span>임을 설명하기</span></p>
+    <small><span class="nw">권장 20분</span> · <span class="nw">미분(미적분Ⅰ · 수학Ⅱ)</span> · <span class="nw">문항 요약</span><br>답안은 문제 전체를 보고 써 주세요</small>
+   </div>
+   <ol class="nc-flow"><li><b>실전처럼<br>답안 쓰기</b><small>시험장이라 생각하고</small></li><li><b>사진<br>보내기</b><small>카톡 1:1</small></li><li class="on"><b>첨삭 +<br><span class="nw">수준 진단</span></b><small>무료 · 앞으로의 준비까지</small></li></ol>
+   <a class="nc-go" href="https://uridongne-ipsi.co.kr/try/">문제 전체와 보내는 법 <i>›</i></a>
+   <details class="nc-more"><summary>다른 수리논술 자료가 궁금하다면 <i>›</i></summary>
+    <button class="row" type="button" data-go="jaryo"><span><b>대학별 기출 완성 답안 · 지난 실전 모의고사</b><small>자료함에서 무료로 받기</small></span><i>›</i></button>
+    <button class="row" type="button" data-go="shop"><span><b>대학별 기출 해설 PDF</b><small>6문항, 채점 기준에 맞춰 쓰는 법 · 유료</small></span><i>›</i></button>
+   </details>
+  </div>
   </section>
  <div class="sec-h"><b>무료 도구</b><span>고1·고2라면 여기부터</span></div>
  <section class="grid">
@@ -2638,6 +2682,10 @@ var up=t>=D('2026-12-11T00:00:00+09:00');
 var pb=document.getElementById('ud-price');
 if(pb){if(up){pb.querySelector('.rv-m').textContent='12월 11일 성적 발표 반영 — 실제 성적으로 다시 계산됩니다 · 이용 코드 3만 원';}}
 var rv=document.getElementById('ud-pmrev');
+var sf=document.getElementById('ud-smp-free');
+if(sf&&up){sf.innerHTML='<b>무료 · 12월 11일부터</b>대학별 환산점수만 — 학과마다 칸은 이용 코드로';}
+var an=document.querySelector('#ud-now .an');
+if(an&&up){var tg=an.querySelector('.tag');if(tg)tg.textContent='정시분석기 · 12월 11일 실제 성적 반영';var ps=an.querySelectorAll('p');if(ps[0])ps[0].textContent='성적을 넣으면 대학별 환산점수는 무료로 나옵니다. 학과마다 안정·경합·부족 같은 다섯 단계, 작년 합격선 점수와 차이, 여러 해 흐름은 이용 코드로 봅니다.';}
 if(rv&&up){rv.href='https://blog.naver.com/kwon_th';rv.querySelector('.rv-m').textContent='후기 이벤트 — 후기를 공개된 곳에 남기시면 리포트 1번 더 · 서면 상담 다시 받기 1번 무료';}
 if(t>=D('2027-01-08T00:00:00+09:00')){var k=document.getElementById('ud-kid'),h=document.getElementById('ud-halves');if(k&&h)h.parentNode.insertBefore(k,h);}
 })();</script>
