@@ -103,6 +103,11 @@ body{word-break:keep-all;overflow-wrap:break-word}.nw{white-space:nowrap}
 </style>
 <style>
 body{word-break:keep-all;overflow-wrap:break-word}.nw{white-space:nowrap}
+.homea{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.homea:hover{color:var(--fg)}
+.tophome{margin-left:auto;font-size:13px;font-weight:600;color:var(--clay);text-decoration:none;white-space:nowrap}
+.backhome{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--clay);font-weight:600;font-size:15px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .gate{font-size:15px;background:var(--clay-soft);color:var(--fg);border-radius:8px;padding:10px 14px;margin:0;font-weight:600}
 .gate b{color:var(--clay)}
 .tools{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -138,13 +143,13 @@ table.pt{width:100%;border-collapse:collapse;font-size:15px;background:var(--pap
 </style></head><body>
 <div class="wrap">
   <div class="brand">
-    <svg viewBox="0 0 64 64" aria-hidden="true">
+    <a href="/" class="homea" data-t="홈으로_로고" aria-label="우리동네 입시연구소 홈페이지로"><svg viewBox="0 0 64 64" aria-hidden="true">
       <rect x="4" y="4" width="56" height="56" rx="14" fill="var(--paper)" stroke="var(--sub)" stroke-width="3.5" opacity=".9"/>
       <path d="M22 4v56M42 4v56M4 24h56M4 44h56" stroke="var(--line)" stroke-width="2"/>
       <path d="M15 49c10-1 16-8 22-18 4-7 6-11 9-14" fill="none" stroke="var(--navy)" stroke-width="5" stroke-linecap="round"/>
       <circle cx="47" cy="16" r="7" fill="var(--clay)"/>
     </svg>
-    우리동네 입시연구소<button type="button" class="themebtn" id="themebtn" aria-label="화면 밝기 바꾸기"><span id="themeico">🌙</span><span id="themetxt">어둡게</span></button>
+    우리동네 입시연구소</a><a href="/" class="tophome" data-t="홈으로_위">← 홈페이지</a><button type="button" class="themebtn" style="margin-left:8px" id="themebtn" aria-label="화면 밝기 바꾸기"><span id="themeico">🌙</span><span id="themetxt">어둡게</span></button>
   </div>
 
   
@@ -221,7 +226,7 @@ table.pt{width:100%;border-collapse:collapse;font-size:15px;background:var(--pap
     <div class="morelinks"><a href="/report/" data-t="리포트로">이용 코드만으로 받는 최종 지원 정리 <span class="nw">리포트(무료) ›</span></a><a href="https://uridongne-jeongsi.pages.dev/" data-t="정시분석기열기">정시분석기 열기 ›</a></div>
   </aside>
 
-  <footer>우리동네 입시연구소 · 입시 수학 18년</footer>
+  <footer><span>우리동네 입시연구소 · 입시 수학 18년</span><a class="backhome" href="/" data-t="홈으로_아래">← 홈페이지로</a></footer>
 </div>
 <div id="zoom" hidden role="dialog" aria-modal="true" aria-label="견본 크게 보기"><div class="zbar"><span id="zcap"></span><button type="button" id="zclose">닫기 ✕</button></div><div class="zimg"><img id="zimg" alt=""></div></div>
 <script>
