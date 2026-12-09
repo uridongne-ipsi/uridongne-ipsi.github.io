@@ -87,7 +87,7 @@
 }
 
 /* 2026-12-09 네 칸 정리: 띠 버튼만 누르고, 사진은 눌러서 크게 */
-.ud img[data-zoom]{cursor:zoom-in}
+.ud img[data-pop]{cursor:zoom-in}
 .ud .pmc{flex-wrap:wrap}
 .ud .pmc .pm-t{flex:1 1 0}
 .ud .band{flex:1 0 100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;padding:13px 16px;border-radius:12px;background:var(--navy);color:var(--navy-ink,#fff);text-decoration:none;font-size:.92rem;line-height:1.45;word-break:keep-all;box-shadow:0 3px 10px rgba(22,35,63,.16)}
@@ -101,11 +101,19 @@
 /* 2026-12-09 사용자 결정(2차 「남색·주황이 뻔히 있다」): 세 칸 안의 남색·주황(이름표·띠 버튼·글자·선)을 모두 빼고 글자색 한 가지로 */
 .ud .smp .tag,.ud .pmc .tag,.ud .pmc.pm2 .tag{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .ud .smp h2,.ud .pmc h2{color:var(--ink)}
-.ud .smp-l b,.ud .smp-l li.pd b,.ud .pmc ol.pm-steps b,.ud .pmc ol.pm-toc b,.ud .pmc .pm-price b,.ud .pmc .pm-q b,.ud .pmc .pm-when{color:var(--ink)}
-.ud .pmc .pm-q,.ud .pmc .pm-note{border-left-color:var(--line);background:var(--sunk)}
+.ud .smp-l b,.ud .smp-l li.pd b,.ud .pmc ol.pm-steps b,.ud .pmc ol.pm-toc b,.ud .pmc .pm-price b,.ud .pmc .pm-q b{color:var(--ink)}
+.ud .pmc .pm-q{border-left-color:var(--line);background:var(--sunk)}
+/* 2026-12-09 사용자 결정: 서면 상담 칸 마음 문구·「신청은 12월 11일」은 강조 — 주황 그대로(원래 pm-note·pm-when 색) */
 .ud .band,.ud .band.b2{background:transparent;color:var(--ink);border:1.5px solid var(--ink);box-shadow:none}
 .ud .band:hover{filter:none;background:var(--sunk)}
 .ud .rev.rv-off{cursor:default}.ud .rev.rv-off i{visibility:hidden}
+/* 견본 사진 창 */
+.pop{position:fixed;inset:0;z-index:60;background:rgba(10,12,18,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.pop-box{position:relative;width:min(820px,94vw);max-height:88vh;display:flex;flex-direction:column;background:var(--surface,#fff);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:14px}
+.pop-in{overflow:auto;border-radius:10px;border:1px solid var(--line);background:#fff;flex:1;min-height:0}
+.pop-in img{display:block;width:100%;height:auto}
+.pop-x{align-self:flex-end;margin:0 0 8px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.pop-cap{margin:8px 2px 0;font-size:.8rem;color:var(--muted);word-break:keep-all}
 /* 2026-12-09 사용자 결정: 왼쪽 위아래 칸 여백을 채움(PC) — 남색 칸은 글·버튼을 키우고, 견본 칸은 사진을 세로로 늘림 */
 @media (min-width:1080px){
  .ud #ud-now .an{padding:30px 32px}
@@ -929,7 +937,7 @@ try{
   <div class="smp" id="ud-smp">
    <span class="tag">결과 견본 · 가상 성적</span>
    <h2>정시분석기 결과는 이렇게 나옵니다</h2>
-   <span class="smp-f"><figure><img src="/promo/an_free.jpg" alt="무료 결과 견본 — 대학 단추판" loading="lazy" data-zoom data-t="견본칸_사진_무료"><small><b>무료</b> 대학마다 단추 색으로 내 칸 · <span class="nw2">누르면 크게</span></small></figure><figure><img src="/promo/an_paid.jpg" alt="전체 분석 결과 견본 — 학과 줄과 자세히" loading="lazy" data-zoom data-t="견본칸_사진_유료"><small><b>이용 코드</b> 학과마다 합격선·내 차이·지난 해 결과와 이유 · <span class="nw2">누르면 크게</span></small></figure></span>
+   <span class="smp-f"><figure><img src="/promo/an_free.jpg" alt="무료 결과 견본 — 대학 단추판" loading="lazy" data-pop data-t="견본칸_사진_무료"><small><b>무료</b> 대학마다 단추 색으로 내 칸 · <span class="nw2">누르면 크게 보기</span></small></figure><figure><img src="/promo/an_paid.jpg" alt="전체 분석 결과 견본 — 학과 줄과 자세히" loading="lazy" data-pop data-t="견본칸_사진_유료"><small><b>이용 코드</b> 학과마다 합격선·내 차이·지난 해 결과와 이유 · <span class="nw2">누르면 크게 보기</span></small></figure></span>
    <ul class="smp-l"><li id="ud-smp-free"><b>무료 · 12월 10일까지</b>대학별 환산점수 + 학과마다 다섯 칸 + 대학 단추 색</li><li class="pd"><b>이용 코드</b>작년 합격선과 내 차이 · 지난 해 결과 · 응시 조건 · 군별 담기 · 최종 지원 정리 리포트</li></ul>
    <span class="smp-t">12/11 실제 성적 → 12월 중순 대학별 변환표준점수 → 12/31~1/3 수시 이월 → 1/7 원서 마감까지, 같은 코드로 새 기준에 맞춰 다시 봅니다</span>
    </div>
@@ -947,7 +955,7 @@ try{
      <ul><li>원서마다 거는 것과 얻는 것</li><li>세 장이 같은 이유로 흔들리는지</li><li>지켜보실 것 하나 · 가족이 정하실 질문 하나</li></ul>
      <p><span class="nw2">코드당 1번 무료</span> · <span class="nw2">정시분석기 자료만으로 본 정리입니다</span> — <span class="nw2">진학사·고속성장분석기까지 함께 보고</span> <span class="nw2">상담자 의견이 필요하면 아래 서면 정시 상담</span></p>
      </span>
-    <figure><img src="/promo/report1.jpg" alt="최종 지원 정리 리포트 견본" loading="lazy" data-zoom data-t="리포트칸_사진"><small>견본(가상 학생) · 누르면 크게</small><span class="pm-under pm-q"><small>리포트에 들어가는 문장 — 견본</small><b>가 · A대 불어불문학과</b> 거는 것: 지난 4해 중 3해 합격선 이상 · 모집 7명 / 얻는 것: 합격선이 다군보다 백분위 9.2 높은 학과</span></figure>
+    <figure><img src="/promo/report1.jpg" alt="최종 지원 정리 리포트 견본" loading="lazy" data-pop data-t="리포트칸_사진"><small>견본(가상 학생) · 누르면 크게 보기</small><span class="pm-under pm-q"><small>리포트에 들어가는 문장 — 견본</small><b>가 · A대 불어불문학과</b> 거는 것: 지난 4해 중 3해 합격선 이상 · 모집 7명 / 얻는 것: 합격선이 다군보다 백분위 9.2 높은 학과</span></figure>
     <a class="band" href="https://blog.naver.com/kwon_th/224509937629" target="_blank" rel="noopener" data-t="리포트칸_띠_안내"><span>여기를 누르면 <b>견본 2장과 이용자방 안내</b>를 볼 수 있습니다</span><i>›</i></a>
    </div>
    <div class="pmc pm2" id="ud-pm2">
@@ -958,7 +966,7 @@ try{
      <ol class="pm-toc"><li><b>1장</b><span>내 성적과 세 도구를 한 그림에</span></li><li><b>2~4장</b><span>가·나·다 학과별 — 세 도구가 같은 쪽인지, 어디서 갈리는지</span></li><li><b>5장</b><span>같은 군 다른 칸 · 세 장이 함께 흔들리는지 · 받침돌</span></li><li><b>6장</b><span>원서 마감까지 할 일 · 상담자 의견</span></li></ol>
      <span class="pm-price"><b>이용자 전용 5만 원</b> · 신청 다음 날까지 회신<br>이용 코드(<span class="nw2">12/10까지 2만 원,</span> <span class="nw2">12/11부터 3만 원)와</span> 진학사 모의지원은 따로 필요합니다</span>
      </span>
-    <figure><img src="/promo/consult1.jpg" alt="서면 정시 상담 리포트 견본" loading="lazy" data-zoom data-t="서면상담칸_사진"><small>견본(가상 학생) · 누르면 크게</small><span class="pm-under pm-note">올해 개인 정시 상담은 마감했습니다. 그래도 정시분석기를 쓰시는 분들의 원서 고민은 끝까지 함께하고 싶어, 글로 받아 보시는 상담을 따로 열었습니다.<em>— 우리동네 입시연구소</em></span><span class="pm-under pm-when"><span class="nw2">신청은 12월 11일</span> <span class="nw2">성적 발표 뒤부터</span></span></figure>
+    <figure><img src="/promo/consult1.jpg" alt="서면 정시 상담 리포트 견본" loading="lazy" data-pop data-t="서면상담칸_사진"><small>견본(가상 학생) · 누르면 크게 보기</small><span class="pm-under pm-note">올해 개인 정시 상담은 마감했습니다. 그래도 정시분석기를 쓰시는 분들의 원서 고민은 끝까지 함께하고 싶어, 글로 받아 보시는 상담을 따로 열었습니다.<em>— 우리동네 입시연구소</em></span><span class="pm-under pm-when"><span class="nw2">신청은 12월 11일</span> <span class="nw2">성적 발표 뒤부터</span></span></figure>
     <a class="band b2" href="https://blog.naver.com/kwon_th/224509937629" target="_blank" rel="noopener" data-t="서면상담칸_띠_신청"><span>여기를 누르면 <b>리포트 6장 견본과 신청 방법</b>을 볼 수 있습니다</span><i>›</i></a>
    </div>
   </div>
@@ -2721,4 +2729,10 @@ if(an&&up){var tg=an.querySelector('.tag');if(tg)tg.textContent='정시분석기
 if(rv&&up){rv.classList.remove('rv-off');rv.href='https://blog.naver.com/kwon_th';rv.querySelector('.rv-m').textContent='후기 이벤트 — 후기를 공개된 곳에 남기시면 리포트 1번 더 · 서면 상담 다시 받기 1번 무료';}
 if(t>=D('2027-01-08T00:00:00+09:00')){var k=document.getElementById('ud-kid'),h=document.getElementById('ud-halves');if(k&&h)h.parentNode.insertBefore(k,h);}
 })();</script>
+<div class="pop" id="ud-pop" hidden><div class="pop-box" role="dialog" aria-modal="true" aria-label="견본 크게 보기"><button type="button" class="pop-x" id="ud-pop-x">닫기 ✕</button><div class="pop-in"><img id="ud-pop-img" alt=""></div><p class="pop-cap" id="ud-pop-cap"></p></div></div>
+<script>/* 2026-12-09 견본 사진 창(사용자 결정 — 화면 가득은 부담스러워 알맞은 크기 창으로) */(function(){var p=document.getElementById('ud-pop'),im=document.getElementById('ud-pop-img'),cp=document.getElementById('ud-pop-cap');
+function shut(){p.hidden=true;im.removeAttribute('src');document.documentElement.style.overflow='';}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('img[data-pop]');if(t){e.preventDefault();im.src=t.currentSrc||t.src;im.alt=t.alt;cp.textContent=t.alt+' · 견본(가상 학생)';p.hidden=false;document.documentElement.style.overflow='hidden';return;}
+if(!p.hidden&&(e.target===p||e.target.closest('#ud-pop-x')))shut();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)shut();});})();</script>
 </body></html>
