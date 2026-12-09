@@ -4,6 +4,7 @@
   if(window.__udTrack)return;window.__udTrack=1;
   function clean(t){return t.replace(/\s+/g," ").replace(/\d+\.\d+/g,"#").trim().slice(0,40);}
   function label(a){
+    if(a.dataset&&a.dataset.t)return a.dataset.t.slice(0,40); /* 2026-12-09 칸 이름표(data-t) — 사진 확대 누름도 */
     if(a.classList.contains("an-link"))return "analyzer";
     var t=clean(a.getAttribute("aria-label")||a.textContent||""),d=a.dataset||{};
     if(d.del!==undefined)return "삭제";
@@ -19,7 +20,7 @@
   }
   document.addEventListener("click",function(e){
     if(!e.isTrusted||typeof gtag!=="function")return;
-    var a=e.target.closest&&e.target.closest("a,button,[data-go],[role=button]");if(!a)return;
+    var a=e.target.closest&&e.target.closest("[data-t],a,button,[data-go],[role=button]");if(!a)return;
     var h=a.getAttribute("href")||"";if(/^(blob|data):/.test(h))return;
     gtag("event","site_click",{screen:(location.pathname+location.hash).slice(0,40),where:where(a),target:label(a),link:/^(javascript:|#$)/.test(h)?"":h.split("?")[0].slice(0,80)});
   },true);
