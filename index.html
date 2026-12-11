@@ -6,6 +6,11 @@
 /* 글씨체정리_1201: 작은 제목은 고딕 */
 .jr-group h2{font-family:var(--f-ui)}
 
+/* 2026-12-11 오른쪽 위 문구(왼쪽 「18년, 입시 현장에서…」와 대칭): PC는 같은 줄 오른쪽 반, 휴대폰은 이용자 혜택 제목 바로 위 */
+.ud .top-row{display:block}.ud .top1r{display:none}.ud .hr .top1m{margin:16px 0 -4px;word-break:keep-all}
+@media (max-width:1079px){.ud #ud-halves .hr>.top1m+.half-h{margin-top:0}}
+@media (min-width:1080px) and (max-width:1239px){.ud .top-row .top1{font-size:1.32rem}}
+@media (min-width:1080px){.ud .top-row{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;align-items:end}.ud .top-row .top1{margin:8px 0 -4px;word-break:keep-all;letter-spacing:-.03em}.ud .top1r{display:block}.ud .hr .top1m{display:none}}
 /* 2026-12-09 홍보 칸: 정시분석기 이용자 혜택(오른쪽 반) + 예비 고1·2·3 줄을 아래로 */
 .ud .hr.pm .half-h{border-color:var(--navy)}.ud .hr.pm .half-h b{color:var(--navy)}
 .ud .pmc{display:flex;gap:14px;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:16px;text-decoration:none;color:var(--ink);align-items:stretch}
@@ -920,7 +925,7 @@ try{
   <div class="home-inner">
     <div class="pwa-bar" id="pwa-bar" hidden></div>
 <div class="ud" id="ud-home">
- <h1 class="top1">18년, 입시 현장에서 직접 본 것을 담았습니다</h1>
+ <div class="top-row"><h1 class="top1">18년, 입시 현장에서 직접 본 것을 담았습니다</h1><p class="top1 top1r">결과 화면 너머에, 수험생과 함께 호흡한 사람이 있습니다</p></div>
  <section class="halves" id="ud-halves">
   <div class="half hl" id="ud-now">
    <div class="half-h"><b>수험생</b><span>지금 — 수능 뒤부터 정시 원서 마감(1월 7일)까지</span></div>
@@ -956,6 +961,7 @@ try{
   
   </div>
   <div class="half hr pm" id="ud-pm">
+   <p class="top1 top1m">결과 화면 너머에,<br>수험생과 함께 호흡한 사람이 있습니다</p>
    <div class="half-h"><b>정시분석기 이용자 혜택</b><span>이용 코드로 받으실 수 있는 것</span></div>
    <a class="rev rv-r rv-off" id="ud-pmrev" target="_blank" rel="noopener" data-t="이벤트띠"><span class="rv-t">이벤트</span><span class="rv-m">후기 이벤트는 마감했습니다 · 12월 11일 새로운 이벤트로 찾아오겠습니다</span><i>›</i></a>
    <div class="pmc pm1" id="ud-pm1">
