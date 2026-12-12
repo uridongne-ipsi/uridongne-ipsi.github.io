@@ -209,7 +209,7 @@ a.m-an{text-decoration:none;border-color:var(--line);margin:0;box-sizing:border-
   .site-col{display:flex;flex-direction:column;gap:12px;min-width:0}
   .site-col>*,.site-cols>*{margin-top:0!important;margin-bottom:0!important}
   #home-screen .paid{margin-top:22px}
-  #home-screen .paid .paid-grid,#paid-slot .paid-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #home-screen .paid .paid-grid,#paid-slot .paid-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .sub-screen.wrap,#calculator-screen.wrap{max-width:880px}
 }
 
@@ -1036,13 +1036,13 @@ try{
    <button class="line" type="button" data-go="info"><span>입시 정보<small>블로그 새 글 · 입시 일정 · 정시·수능 · 수리논술 · 학종</small></span>›</button>
   </section>
   <section class="lst">
-   <div class="sec-h"><b>상담·관리</b><span>유료</span></div>
+   <div class="sec-h"><b>상담·학습 PDF</b><span>유료</span></div>
    <a class="line" href="#ud-pm2"><span>정시 상담 · 마감<small>올해 개인 정시 상담은 마감했습니다 — 서면 정시 상담으로 안내드립니다</small></span>›</a>
-   <button class="line" type="button" data-go="mg"><span>월 관리<small>매달 정기 상담과 학년별 계획 · 유료</small></span>›</button>
+   <a class="line" href="/book/"><span>마지막 조각 · 수학 학습 PDF<small>공통수학 · 대수 · 미적분Ⅰ · 확률과 통계 · 예비 고1·2·3</small></span>›</a>
   </section>
  </div>
  <div class="three">
-  <button class="line" type="button" data-go="about"><span>만드는 사람<small>경력과 상담·관리 안내</small></span>›</button>
+  <button class="line" type="button" data-go="about"><span>만드는 사람<small>경력과 상담 안내</small></span>›</button>
   <button class="line" type="button" data-go="ask"><span>물어보기<small>일정·전형·자료 쓰는 법은 무료로 답해 드립니다</small></span>›</button>
   <button class="line" type="button" data-go="partner"><span>학원·제휴 문의<small>학원 공급·제휴·협업 문의는 카카오톡 1:1로 받습니다</small></span>›</button>
  </div>
@@ -1091,14 +1091,13 @@ try{
       <span class="home-feature-arrow" aria-hidden="true">›</span>
     </button>
     <button class="home-card" type="button" data-go="about" data-nmark="about">
-      <span class="home-feature-copy"><b>운영자 소개<i class="nbadge" data-n="about" hidden aria-label="새 소식">N</i></b><small>경력과 상담·관리 안내</small></span>
+      <span class="home-feature-copy"><b>운영자 소개<i class="nbadge" data-n="about" hidden aria-label="새 소식">N</i></b><small>경력과 상담 안내</small></span>
       <span class="home-feature-arrow" aria-hidden="true">›</span>
     </button>
     <section class="paid" aria-label="유료 서비스">
       <h2 class="paid-h">유료 서비스</h2>
       <div class="paid-grid">
         <a class="pd-link" href="/seomyeon/" data-nmark="jeongsi"><b>정시 상담 · 마감<i class="nbadge" data-n="jeongsi" hidden aria-label="새 소식">N</i></b><small>서면 정시 상담으로 안내</small></a>
-        <button type="button" data-go="mg" data-nmark="mg"><b>월 관리<i class="nbadge" data-n="mg" hidden aria-label="새 소식">N</i></b><small>매달 정기상담과 학년별 계획</small></button>
         <a class="pd-book" href="/book/"><b>마지막 조각<br>수학 학습 PDF</b><small>공통수학 · 대수 · 미적분Ⅰ · 확률과 통계<br>예비 고1·2·3</small></a>
         <button type="button" data-go="shop" data-nmark="shop"><b>수리논술<br>점수가 되는 답안<i class="nbadge" data-n="shop" hidden aria-label="새 소식">N</i></b><small>대학별 기출 6문항 PDF<br>채점 기준에 맞춰 쓰는 법</small></button>
       </div>
@@ -1385,13 +1384,6 @@ window.imRun=run;window.imAddFlow=addFlow;
     <span class="ask-promise">보통 하루 안에 답해 드립니다</span>
     <a class="btn primary wide" href="https://open.kakao.com/o/sMOPxKTi">1:1로 물어보기 →</a>
     <button class="ask-sub" type="button" data-go="calc">내신 성적이 있다면, 계산하고 한 줄 진단과 함께 보내기 →</button>
-  </section>
-  <section class="ask-card">
-    <span class="ask-step">03</span>
-    <h2>매달 옆에서 함께 보려면</h2>
-    <p>월 관리 회원은 우리 아이 질문까지, 횟수 제한 없이 언제든 카톡으로 물어보실 수 있습니다. 길게 따져 볼 결정은 정기상담에서 함께 정합니다.</p>
-    <ul><li>우리 아이 이번 수행평가 주제 괜찮을까요?”</li><li>이번 성적이면 지원 전형을 바꿔야 할까요?”</li></ul>
-    <button class="btn wide" type="button" data-go="mg">월 관리 안내 보기 →</button>
   </section>
 </div>
 

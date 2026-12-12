@@ -617,7 +617,7 @@ try{
       <span class="home-feature-arrow" aria-hidden="true">›</span>
     </button>
     <button class="home-card" type="button" data-go="about" data-nmark="about">
-      <span class="home-feature-copy"><b>운영자 소개<i class="nbadge" data-n="about" hidden aria-label="새 소식">N</i></b><small>경력과 상담·관리 안내</small></span>
+      <span class="home-feature-copy"><b>운영자 소개<i class="nbadge" data-n="about" hidden aria-label="새 소식">N</i></b><small>경력과 상담 안내</small></span>
       <span class="home-feature-arrow" aria-hidden="true">›</span>
     </button>
     <section class="paid" aria-label="유료 서비스">
@@ -626,7 +626,6 @@ try{
         <button type="button" data-go="shop" data-nmark="shop"><b>수리논술<br>점수가 되는 답안<i class="nbadge" data-n="shop" hidden aria-label="새 소식">N</i></b><small>대학별 기출 6문항 PDF<br>채점 기준에 맞춰 쓰는 법</small></button>
         <button type="button" data-go="ck" data-nmark="ck"><b>수리논술<br>내 답안 첨삭<i class="nbadge" data-n="ck" hidden aria-label="새 소식">N</i></b><small>어느 대학 문항이든<br>보내면 한 줄씩 짚어 회신</small></button>
         <button type="button" data-go="jeongsi" data-nmark="jeongsi"><b>정시 상담<i class="nbadge" data-n="jeongsi" hidden aria-label="새 소식">N</i></b><small>가채점 상담 · 본 상담</small></button>
-        <button type="button" data-go="mg" data-nmark="mg"><b>월 관리<i class="nbadge" data-n="mg" hidden aria-label="새 소식">N</i></b><small>매달 정기상담과 학년별 계획</small></button>
       </div>
     </section>
     <footer class="hfoot">
@@ -917,13 +916,6 @@ window.imRun=run;window.imAddFlow=addFlow;
     <span class="ask-promise">보통 하루 안에 답해 드립니다</span>
     <a class="btn primary wide" href="https://open.kakao.com/o/sMOPxKTi">1:1로 물어보기 →</a>
     <button class="ask-sub" type="button" data-go="calc">내신 성적이 있다면, 계산하고 한 줄 진단과 함께 보내기 →</button>
-  </section>
-  <section class="ask-card">
-    <span class="ask-step">03</span>
-    <h2>매달 옆에서 함께 보려면</h2>
-    <p>월 관리 회원은 우리 아이 질문까지, 횟수 제한 없이 언제든 카톡으로 물어보실 수 있습니다. 길게 따져 볼 결정은 정기상담에서 함께 정합니다.</p>
-    <ul><li>우리 아이 이번 수행평가 주제 괜찮을까요?”</li><li>이번 성적이면 지원 전형을 바꿔야 할까요?”</li></ul>
-    <button class="btn wide" type="button" data-go="mg">월 관리 안내 보기 →</button>
   </section>
 </div>
 
@@ -1278,7 +1270,7 @@ function seasonApply(d){const s=d&&d.season;const c=document.getElementById("sea
   let sub=s.sub||"";if(Array.isArray(s.rounds)){const nx=s.rounds.find(r=>r&&r.text&&Date.parse(r.at)>Date.now());if(nx)sub=nx.text;}
   $("season-g").textContent=s.tag||"지금 진행 중";$("season-t").textContent=s.title;$("season-s").textContent=sub;$("season-h").textContent=s.page_title||s.title;}
 /* 1.16: 첫 화면 「유료 서비스」 목록 — 자료함 저장소 pages.json "paid"(없으면 앱 안 기본본). 홈페이지가 복사해 둔 목록(.paid-grid)도 함께 바꿈 */
-const PAID_DEFAULT=[{"b": "수리논술\n점수가 되는 답안", "s": "대학별 기출 6문항 PDF\n채점 기준에 맞춰 쓰는 법", "go": "shop", "n": "shop"}, {"b": "수리논술\n내 답안 첨삭", "s": "어느 대학 문항이든\n보내면 한 줄씩 짚어 회신", "go": "ck", "n": "ck"}, {"b": "정시 상담", "s": "가채점 상담 · 본 상담", "go": "jeongsi", "n": "jeongsi"}, {"b": "월 관리", "s": "매달 정기상담과 학년별 계획", "go": "mg", "n": "mg"}, {"b": "마지막 조각\n수학 학습 PDF", "s": "공통수학 · 대수 · 미적분Ⅰ · 확률과 통계\n예비 고1·2·3", "url": "https://uridongne-ipsi.co.kr/book/", "n": "book"}];
+const PAID_DEFAULT=[{"b": "수리논술\n점수가 되는 답안", "s": "대학별 기출 6문항 PDF\n채점 기준에 맞춰 쓰는 법", "go": "shop", "n": "shop"}, {"b": "수리논술\n내 답안 첨삭", "s": "어느 대학 문항이든\n보내면 한 줄씩 짚어 회신", "go": "ck", "n": "ck"}, {"b": "정시 상담", "s": "가채점 상담 · 본 상담", "go": "jeongsi", "n": "jeongsi"}, {"b": "마지막 조각\n수학 학습 PDF", "s": "공통수학 · 대수 · 미적분Ⅰ · 확률과 통계\n예비 고1·2·3", "url": "https://uridongne-ipsi.co.kr/book/", "n": "book"}];
 function paidApply(d){const L=(d&&Array.isArray(d.paid)&&d.paid.length)?d.paid:PAID_DEFAULT;
   const h=L.map(it=>{if(!it||!it.b)return "";const nm=it.n?' data-nmark="'+pgA(it.n)+'"':"",nb=it.n?'<i class="nbadge" data-n="'+pgA(it.n)+'" hidden aria-label="새 소식">N</i>':"";
     const inner='<b>'+pgT(it.b)+nb+'</b><small>'+pgT(it.s||"")+'</small>';
