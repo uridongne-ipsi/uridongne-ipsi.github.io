@@ -946,18 +946,16 @@ try{
    <div class="jb-pg" id="ud-jbpg" aria-label="쪽 번호"></div>
    <a class="jb-more" href="https://blog.naver.com/kwon_th" target="_blank" rel="noopener" data-t="정시글_블로그">블로그에서 다른 글 더 보기 ›</a>
   </div>
-  <script>/* 2026-12-11 정시 글 모음: 고른 7편(FB) + 12/10 뒤에 발행한 「정시」 글(자료함 blog_all.json — 블로그 RSS로 5분마다 쌓임, 지워지지 않음)을 날짜순, 한 쪽 6편 쪽 번호 */
-  (function(){var FB=[{"d": "2026-12-12", "t": "서면 정시 상담 오픈, 리포트 6장과 세 학과 카톡 질의응답", "l": "https://blog.naver.com/kwon_th/224510032536"}, {"d": "2026-12-10", "t": "우리동네 정시분석기와 고속성장분석기, 무엇을 보는 도구인가", "l": "https://blog.naver.com/kwon_th/224510225191"}, {"d": "2026-12-09", "t": "정시분석기 업데이트, 「자세히」를 한눈에 정리하고 이용자방을 엽니다", "l": "https://blog.naver.com/kwon_th/224509937629"}, {"d": "2026-12-04", "t": "지방국립대 등록금 0원 확정, 2027 정시 지원 전략에서 달라지는 것", "l": "https://blog.naver.com/kwon_th/224503964400"}, {"d": "2026-12-03", "t": "진학사 모의지원만 믿어도 될까? 정시 분석 도구 제대로 쓰는 순서", "l": "https://blog.naver.com/kwon_th/224501251425"}, {"d": "2026-11-28", "t": "정시 신설학과, 작년 입결이 없을 때 합격선 잡는 법", "l": "https://blog.naver.com/kwon_th/224453164179"}, {"d": "2026-11-27", "t": "의약계열 추합이 많은 해, 정시 원서에 '추합 인원' 칸을 넣으세요", "l": "https://blog.naver.com/kwon_th/224460128018"}, {"d": "2026-11-14", "t": "2027 정시 계약학과 13곳, 합격선보다 의무 조건부터 비교하세요", "l": "https://blog.naver.com/kwon_th/224460113950"}],AFTER='2026-12-10',N=6,P=1,ALL=[],el=document.getElementById('ud-jb'),pg=document.getElementById('ud-jbpg');
+  <script>/* 2026-12-12 정시 글 모음(사용자 결정): 광고 성격 글(서면 상담·후기 이벤트·분석기 업데이트·분석기 비교)은 빼고 정보 전달 글만, 블로그 RSS(blog_all.json)에서 저절로 끌어오는 것도 뺌 — 글을 더할 때는 사용자가 「이 글 올려줘」라고 요청하면 아래 FB에 손으로 넣음. 날짜순, 한 쪽 6편 쪽 번호 */
+  (function(){var FB=[{"d": "2026-12-04", "t": "지방국립대 등록금 0원 확정, 2027 정시 지원 전략에서 달라지는 것", "l": "https://blog.naver.com/kwon_th/224503964400"}, {"d": "2026-12-03", "t": "진학사 모의지원만 믿어도 될까? 정시 분석 도구 제대로 쓰는 순서", "l": "https://blog.naver.com/kwon_th/224501251425"}, {"d": "2026-11-28", "t": "정시 신설학과, 작년 입결이 없을 때 합격선 잡는 법", "l": "https://blog.naver.com/kwon_th/224453164179"}, {"d": "2026-11-27", "t": "의약계열 추합이 많은 해, 정시 원서에 '추합 인원' 칸을 넣으세요", "l": "https://blog.naver.com/kwon_th/224460128018"}, {"d": "2026-11-14", "t": "2027 정시 계약학과 13곳, 합격선보다 의무 조건부터 비교하세요", "l": "https://blog.naver.com/kwon_th/224460113950"}],N=6,P=1,ALL=[],el=document.getElementById('ud-jb'),pg=document.getElementById('ud-jbpg');
   function md(d){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||'');return m?(+m[2])+'/'+(+m[3]):''}
   function esc(s){return String(s).replace(/[<>&"]/g,'')}
-  function set(a){var s={};ALL=a.filter(function(x){return (x.d||'').slice(0,10)>AFTER}).concat(FB).filter(function(x){if(s[x.l])return false;s[x.l]=1;return true}).sort(function(x,y){return (y.d||'')<(x.d||'')?-1:1});draw();}
   function draw(){var n=Math.max(1,Math.ceil(ALL.length/N));if(P>n)P=n;
    el.innerHTML=ALL.slice((P-1)*N,P*N).map(function(x){return '<li><a href="'+esc(x.l)+'" target="_blank" rel="noopener" data-t="정시글_글"><span class="jb-d">'+md(x.d)+'</span><span class="jb-t">'+esc(x.t)+'</span><i>›</i></a></li>'}).join('');
    var h='';if(n>1){h+='<button type="button" data-p="'+(P-1)+'"'+(P===1?' disabled':'')+' aria-label="앞 쪽">‹</button>';for(var k=1;k<=n;k++)h+='<button type="button" data-p="'+k+'"'+(k===P?' class="on" aria-current="page"':'')+'>'+k+'</button>';h+='<button type="button" data-p="'+(P+1)+'"'+(P===n?' disabled':'')+' aria-label="다음 쪽">›</button>';}
    pg.innerHTML=h;}
   pg.addEventListener('click',function(e){var b=e.target.closest('button[data-p]');if(!b||b.disabled)return;P=+b.getAttribute('data-p');draw();});
-  set([]);
-  fetch('https://uridongne-ipsi.co.kr/jaryo/blog_all.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var a=(j.items||[]).filter(function(x){return /정시/.test(x.cat||'')}).map(function(x){return {t:x.title,l:x.link,d:x.date}});if(a.length)set(a);}).catch(function(){});})();</script>
+  ALL=FB.slice().sort(function(x,y){return (y.d||'')<(x.d||'')?-1:1});draw();})();</script>
   
   </div>
   <div class="half hr pm" id="ud-pm">
