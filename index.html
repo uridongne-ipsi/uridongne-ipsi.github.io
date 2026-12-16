@@ -64,6 +64,7 @@
 .ud .pmc ol.pm-toc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.82rem;line-height:1.5;word-break:keep-all}
 .ud .pmc ol.pm-toc li{display:contents}.ud .pmc ol.pm-toc b{color:var(--accent);white-space:nowrap}
 /* 2차: 왼쪽 아래 결과 견본 칸 */
+.ud .chq .chq-p{margin:0;font-size:.88rem;line-height:1.6;color:var(--muted);word-break:keep-all}.ud .chq .chq-p b{color:var(--ink)}.ud .chq-f{display:flex;gap:8px}.ud .chq-f input{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 12px;border-radius:12px;border:2px solid var(--navy);background:var(--surface);color:var(--ink)}.ud .chq-f button{font:inherit;font-weight:700;padding:0 16px;border-radius:12px;border:0;background:var(--navy);color:var(--navy-ink);cursor:pointer}.ud .chq-ex{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.8rem}.ud .chq-ex span{color:var(--muted)}.ud .chq-ex a{padding:3px 10px;border-radius:999px;background:var(--sunk);color:var(--ink);text-decoration:none;font-weight:600}.ud .smp[hidden]{display:none}.ud #ud-halves .hl.chq-top>.chq{order:1}.ud #ud-halves .hl.chq-top>.an{order:2}@media (min-width:1080px){.ud .hl.chq-top>.chq{grid-row:3}.ud .hl.chq-top>.an{grid-row:4}}.ud .chq-how{list-style:none;margin:0;padding:10px 12px;border-radius:12px;background:var(--sunk);display:flex;flex-direction:column;gap:4px;font-size:.82rem;line-height:1.55;word-break:keep-all;color:var(--ink)}.ud .chq-how b{color:var(--accent)}.ud .chq .jb-more{margin-top:auto}
 .ud .smp{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1.5px solid var(--navy);border-radius:18px;padding:16px;text-decoration:none;color:var(--ink)}
 .ud .smp .tag{background:var(--navy);color:var(--navy-ink)}
 .ud .smp h2{font-family:var(--f-title);font-size:1.18rem;line-height:1.38;margin:0;color:var(--navy);word-break:keep-all}
@@ -939,7 +940,20 @@ try{
    <a class="big" href="/jeongsi/" data-t="남색칸_이용코드안내">이용 코드로 할 수 있는 것 보기 ›</a>
    <div class="an-sub"><a href="https://uridongne-jeongsi.pages.dev/?go=code" data-t="남색칸_코드">이용 코드로 들어가기</a><a href="https://uridongne-jeongsi.pages.dev/?go=free" data-t="남색칸_무료계산">무료 · 176개 대학 환산점수 계산</a></div>
   </div>
-  <div class="smp jb" id="ud-smp">
+  <div class="smp chq" id="ud-chq">
+   <span class="tag">무료 · 수시 추합 찾기</span>
+   <h2>작년 수시, 몇 번까지 빠졌을까</h2>
+   <p class="chq-p">대학·학과 이름을 넣으면 작년 수시에서 <b>예비번호 몇 번까지</b> 추가 합격했는지 보여 드립니다. <span class="nw">195개 대학</span> · <span class="nw">2만 9천여 개 학과·전형</span> · <span class="nw">2026학년도</span></p>
+   <form class="chq-f" action="/chuhap/" method="get" role="search"><input name="q" type="search" placeholder="예: 건국대 경영, 간호학과" aria-label="대학이나 학과 이름" autocomplete="off"><button type="submit" data-t="추합칸_찾기">찾기</button></form>
+   <div class="chq-ex"><span>예시</span><a href="/chuhap/?q=%EC%A4%91%EC%95%99%EB%8C%80%20%EA%B0%84%ED%98%B8" data-t="추합칸_예시">중앙대 간호</a><a href="/chuhap/?q=%EA%B2%BD%ED%9D%AC%EB%8C%80%20%EA%B2%BD%EC%98%81" data-t="추합칸_예시">경희대 경영</a><a href="/chuhap/?q=%EC%BB%B4%ED%93%A8%ED%84%B0%EA%B3%B5%ED%95%99" data-t="추합칸_예시">컴퓨터공학</a></div>
+   <ul class="chq-how"><li><b>숫자</b> — 최초 합격자를 뺀, 마지막으로 추가 합격한 예비번호</li><li><b>읽는 법</b> — 한 해 숫자로 단정하지 말고, 올해 모집 인원이 바뀌었는지도 함께</li><li><b>그다음</b> — 충원 마감(12/30)과 정시 접수(1/4)는 닷새 차이, 정시도 함께</li></ul>
+   <a class="jb-more" href="/chuhap/" data-t="추합칸_열기">수시 추합 찾기 열기 ›</a>
+  </div>
+  <script>/* 2026-12-15 수시 추합 찾기 칸(사용자 결정): 2026-12-30 22시(충원 등록 마감)까지는 수험생 칸 맨 위(정시분석기 남색 칸 위), 그 뒤에는 정시분석기 아래로 자동으로 내려감. 「원서 쓰기 전에 읽어 두면 좋은 글」(#ud-smp)은 잠시 숨김(지우지 않음) */
+  (function(){var c=document.getElementById('ud-chq'),now=document.getElementById('ud-now');if(!c||!now)return;var an=now.querySelector('.an');
+   if(Date.now()<Date.parse('2026-12-30T22:00:00+09:00')){if(an)now.insertBefore(c,an);now.classList.add('chq-top');}
+  })();</script>
+  <div class="smp jb" id="ud-smp" hidden>
    <span class="tag">정시 글 · 블로그</span>
    <h2>원서 쓰기 전에 읽어 두면 좋은 글</h2>
    <ul class="jb-l" id="ud-jb"></ul>

@@ -1,0 +1,217 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SG586MWQHP"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());if(location.hostname==="uridongne-ipsi.co.kr")gtag("config","G-SG586MWQHP");</script>
+<title>수시 추합 몇 번까지? 작년 대학·학과별 예비번호 찾기 | 우리동네 입시연구소</title>
+<meta name="description" content="작년(2026학년도) 수시에서 대학·학과·전형마다 예비번호 몇 번까지 추가 합격했는지(충원 합격 순위) 한 번에 찾아보세요. 대학어디가에 각 대학이 공개한 결과를 모았습니다.">
+<meta property="og:title" content="수시 추합 몇 번까지? 작년 대학·학과별 예비번호 찾기"><meta property="og:description" content="대학·학과 이름으로 검색하면 작년 수시의 마지막 충원 합격 순위(몇 번까지 빠졌나)와 모집 인원·경쟁률이 나옵니다."><meta property="og:url" content="https://uridongne-ipsi.co.kr/chuhap/"><meta property="og:type" content="website"><meta property="og:site_name" content="우리동네 입시연구소">
+<link rel="canonical" href="https://uridongne-ipsi.co.kr/chuhap/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+/* 2026-12-15 수시 추합 찾기 — /jeongsi/와 같은 틀(모눈 바탕·명조 제목·주황 강조). 자료: data.json(만드는 법 chuhap 작업 폴더 build.py) */
+:root{
+  --bg:#F6F2E9; --grid:rgba(22,35,63,.055); --paper:#FFFDF8; --sunk:#EFE9DC; --line:#E2DCCD;
+  --fg:#16233F; --sub:#5F6A82; --clay:#A84D1F; --clay-soft:#F3E2D7; --navy:#16233F; --on-navy:#F6F2E9; --ok:#2C6E5A;
+  --f-display:'Gowun Batang','Nanum Myeongjo','AppleMyungjo',serif;
+  --f-body:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#111829; --grid:rgba(236,231,218,.05); --paper:#19223A; --sunk:#141C30; --line:#2B3552;
+  --fg:#ECE7DA; --sub:#A3ABBE; --clay:#E39468; --clay-soft:#3B2A23; --navy:#ECE7DA; --on-navy:#111829; --ok:#5FAE93;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;
+  background-image:repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 28px)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px;display:flex;flex-direction:column;gap:26px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:4px}
+.nw{white-space:nowrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--sub)}
+.brand svg{width:30px;height:30px;flex:none}
+.homea{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.tophome{margin-left:auto;font-size:13px;font-weight:600;color:var(--clay);text-decoration:none;white-space:nowrap}
+.themebtn{margin-left:8px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--fg);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;flex:none}
+header{display:flex;flex-direction:column;gap:12px}
+.week{display:inline-flex;align-self:flex-start;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--clay);background:var(--clay-soft);border-radius:999px;padding:4px 12px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,6.6vw,40px);line-height:1.28;margin:0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--clay)}
+.lede{margin:0;color:var(--sub);font-size:16px}
+.srch{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;display:flex;flex-direction:column;gap:10px}
+.sbox{display:flex;gap:8px}
+.sbox input{flex:1;min-width:0;font:inherit;font-size:17px;padding:13px 14px;border-radius:14px;border:2px solid var(--navy);background:var(--paper);color:var(--fg)}
+.sbox input::placeholder{color:var(--sub)}
+.sbox button{font:inherit;font-weight:700;padding:0 18px;border-radius:14px;border:0;background:var(--navy);color:var(--on-navy);cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:.84rem;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--fg);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+.ex{font-size:.84rem;color:var(--sub)}
+.ex button{font:inherit;color:var(--clay);background:none;border:0;padding:0 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.how{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:.92rem}
+.how h2{font-family:var(--f-body);font-size:1rem;margin:0 0 6px}
+.how ol{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.how p{margin:0}
+.how b{color:var(--clay)}
+.cnt{font-size:.88rem;color:var(--sub);margin:0}
+.res{display:flex;flex-direction:column;gap:12px}
+.uni{font-family:var(--f-display);font-size:1.25rem;font-weight:700;margin:10px 0 0;border-bottom:2px solid var(--navy);padding-bottom:4px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.uni small{font-family:var(--f-body);font-size:.8rem;font-weight:600;color:var(--sub)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.card .hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.card .hk{font-weight:700;font-size:1.05rem}
+.card .tg{font-size:.74rem;font-weight:700;border-radius:6px;padding:1px 7px;background:var(--clay-soft);color:var(--clay)}
+.card.sp{background:var(--sunk)}
+.card .jn{font-size:.82rem;color:var(--sub);width:100%}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{padding:5px 6px;text-align:right;border-top:1px solid var(--line)}
+th{font-size:.76rem;color:var(--sub);font-weight:600;border-top:0}
+td:first-child,th:first-child{text-align:left}
+td.no{font-weight:700;color:var(--clay);font-size:1rem}
+td.no.z{color:var(--ok)}
+td small{color:var(--sub);font-size:.72rem}
+td.no.na{color:var(--sub);font-weight:400;font-size:.82rem}
+.warn{margin:6px 0 0;font-size:.78rem;color:var(--sub)}
+.more{align-self:center;font:inherit;font-weight:700;padding:10px 22px;border-radius:999px;border:1px solid var(--navy);background:var(--paper);color:var(--navy);cursor:pointer}
+.empty{background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:16px;color:var(--sub);font-size:.92rem}
+.an{background:var(--navy);color:var(--on-navy);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.an .t{font-size:.78rem;font-weight:700;align-self:flex-start;background:var(--clay);color:#fff;border-radius:999px;padding:2px 10px}
+.an h2{font-family:var(--f-display);margin:0;font-size:1.3rem;line-height:1.4}
+.an p{margin:0;font-size:.92rem;opacity:.92}
+.an a.big{display:block;text-align:center;background:var(--on-navy);color:var(--navy);text-decoration:none;font-weight:700;padding:12px;border-radius:12px}
+.an .sub2{display:flex;gap:8px;flex-wrap:wrap}
+.an .sub2 a{flex:1;text-align:center;border:1px solid rgba(246,242,233,.45);border-radius:12px;padding:9px;text-decoration:none;font-size:.88rem;font-weight:600}
+:root[data-theme="dark"] .an .sub2 a{border-color:rgba(17,24,41,.35)}
+.sched{font-size:.88rem}
+.sched table{font-size:.88rem}
+.sched td{text-align:left}
+.foot{font-size:.8rem;color:var(--sub);border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.foot p{margin:0}
+.load{color:var(--sub);font-size:.92rem}
+</style></head><body>
+<div class="wrap">
+  <div class="brand">
+    <a href="/" class="homea" data-t="홈으로_로고" aria-label="우리동네 입시연구소 홈페이지로"><svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="4" y="4" width="56" height="56" rx="14" fill="var(--paper)" stroke="var(--sub)" stroke-width="3.5" opacity=".9"/>
+      <path d="M22 4v56M42 4v56M4 24h56M4 44h56" stroke="var(--line)" stroke-width="2"/>
+      <path d="M15 49c10-1 16-8 22-18 4-7 6-11 9-14" fill="none" stroke="var(--navy)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="47" cy="16" r="7" fill="var(--clay)"/>
+    </svg>우리동네 입시연구소</a><a href="/" class="tophome" data-t="홈으로_위">← 홈페이지</a><button type="button" class="themebtn" id="themebtn" aria-label="화면 밝기 바꾸기"><span id="themeico">🌙</span><span id="themetxt">어둡게</span></button>
+  </div>
+
+  <header>
+    <span class="week">무료 · 수시 추합 찾기</span>
+    <h1>작년 수시, <em class="nw">몇 번까지</em> 빠졌을까</h1>
+    <p class="lede">대학·학과 이름을 넣으면 작년(2026학년도) 수시에서 <b>예비번호 몇 번까지 추가 합격했는지</b>, 모집 인원과 경쟁률을 함께 보여 드립니다.</p>
+  </header>
+
+  <div class="srch">
+    <form class="sbox" id="f" role="search"><input id="q" type="search" placeholder="예: 건국대 경영, 간호학과" autocomplete="off" aria-label="대학이나 학과 이름"><button type="submit">찾기</button></form>
+    <div class="chips" id="tchips" aria-label="전형 고르기">
+      <button type="button" data-t="-1" aria-pressed="true">전체</button><button type="button" data-t="0" aria-pressed="false">교과</button><button type="button" data-t="1" aria-pressed="false">종합</button><button type="button" data-t="3" aria-pressed="false">논술</button><button type="button" data-t="2" aria-pressed="false">실기</button>
+    </div>
+  </div>
+
+  <section class="res" id="res" aria-live="polite">
+    <p class="load" id="load">자료를 불러오는 중입니다…</p>
+  </section>
+
+  <section class="how" aria-labelledby="how-h">
+    <h2 id="how-h">숫자 읽는 법</h2>
+    <p><b>「마지막 예비번호」</b>는 최초 합격자를 뺀, 마지막으로 추가 합격한 사람의 예비번호입니다(대학어디가의 「충원 합격 순위」). 0번이면 추가 합격이 한 명도 없었다는 뜻입니다. 다만 대학에 따라 추가 합격한 사람 수와 같은 숫자로 올라와 있는 곳도 있어, 실제로 연락이 간 번호는 이보다 클 수 있습니다.</p>
+    <ol>
+      <li>작년 한 해 숫자로 단정하지 마세요. 같은 학과도 해마다 크게 흔들립니다. 지원한 대학 입학처의 입시결과 게시판에서 <b>재작년 결과까지 함께</b> 보시면 범위가 보입니다.</li>
+      <li>올해 <b>모집 인원이 작년과 다르면</b> 그대로 견주지 마세요. 인원이 늘면 번호도 함께 커집니다.</li>
+      <li>작년 번호 안쪽이면 「가능성이 있다」, 밖이면 「정시도 함께 준비한다」로 읽으세요. <b>올해도 된다는 보장은 아닙니다.</b></li>
+    </ol>
+  </section>
+
+  <section class="an" aria-label="우리동네 정시분석기">
+    <span class="t">추합을 기다리는 동안</span>
+    <h2>충원 등록 마감(12/30)과 정시 원서 접수(1/4)는 닷새 차이입니다</h2>
+    <p>추합 결과를 다 보고 나서 정시를 시작하면 원서를 고를 시간이 없습니다. 실제 수능 성적으로 정시 위치를 미리 확인해 두세요.</p>
+    <a class="big" href="/jeongsi/" data-t="추합_정시분석기">우리동네 정시분석기 보기 ›</a>
+    <div class="sub2"><a href="https://uridongne-jeongsi.pages.dev/?go=free" data-t="추합_무료계산">무료 · 환산점수 계산</a><a href="/" data-t="추합_홈">홈페이지에서 다른 자료 보기</a></div>
+  </section>
+
+  <section class="how sched" aria-labelledby="sc-h">
+    <h2 id="sc-h">2027 수시 발표 뒤 일정</h2>
+    <table><tbody>
+      <tr><td>12/18(금)까지</td><td>수시 합격자 발표</td></tr>
+      <tr><td>12/21(월)~23(수)</td><td>최초 합격자 등록</td></tr>
+      <tr><td>12/24(목)~29(화)</td><td>충원 합격 통보(홈페이지 발표는 14시까지, 그 뒤는 전화 등 개별 통보)</td></tr>
+      <tr><td>12/30(수) 22시</td><td>충원 합격자 등록 마감(대학별 마감 시각은 더 이를 수 있음)</td></tr>
+    </tbody></table>
+    <p class="warn">한국대학교육협의회 「2027학년도 대학입학전형시행계획 주요사항」 기준. 내 대학의 시각은 입학처 공지로 꼭 확인하세요.</p>
+  </section>
+
+  <div class="foot">
+    <p>자료: 대학어디가(한국대학교육협의회) 「전형 평가기준 및 전년도 결과공개」에 각 대학이 올린 2026학년도 수시 결과(<span id="ver">2026-12-15</span> 모음). 대학이 공개하지 않은 칸은 「공개 안 함」으로 나옵니다. 모집 인원은 이월 인원을 더한 최종 모집 인원입니다.</p>
+    <p>대학이 직접 정한 값이라 대학마다 세는 방식에 차이가 있을 수 있습니다. 지원 판단 전에는 각 대학 입학처의 입시결과 자료로 한 번 더 확인하세요.</p>
+    <p>우리동네 입시연구소 · <a href="/">uridongne-ipsi.co.kr</a></p>
+  </div>
+</div>
+<script>
+(function(){
+var D=null,T=-1,LIM=40,shown=0,hits=[];
+var res=document.getElementById('res'),q=document.getElementById('q');
+var ALIAS={'연대':'연세대','고대':'고려대','성대':'성균관대','성균대':'성균관대','외대':'한국외국어대','한국외대':'한국외국어대','건대':'건국대','홍대':'홍익대','이대':'이화여자대','이화여대':'이화여자대','숙대':'숙명여자대','숙명여대':'숙명여자대','시립대':'서울시립대','과기대':'서울과학기술대','서울과기대':'서울과학기술대','중대':'중앙대','경희':'경희대'};
+function nz(s){return String(s).toLowerCase().replace(/\s+/g,'').replace(/대학교/g,'대').replace(/여자대/g,'여대')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function track(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(e){}}
+var SP=/기회균형|농어촌|특성화|재직자|고른기회|사회배려|기초생활|차상위|장애|서해|북한|보훈|만학|특수교육|재외|다문화|저소득|사회통합|군인|소방|경찰|선원|성인/;
+function idx(){D.K=D.R.map(function(r){return nz(D.U[r[0]][0]+' '+r[3]+' '+D.J[r[2]])});D.S=D.J.map(function(j){return SP.test(j)?1:0});}
+function search(){
+  var raw=q.value.trim();
+  if(!D){return}
+  var toks=raw.split(/\s+/).filter(Boolean).map(function(t){return nz(ALIAS[t]||t)});
+  hits=[];
+  if(toks.length){
+    for(var i=0;i<D.R.length;i++){var r=D.R[i];if(T>=0&&r[1]!==T)continue;var k=D.K[i],ok=true;for(var j=0;j<toks.length;j++){if(k.indexOf(toks[j])<0){ok=false;break}}if(ok)hits.push(i)}
+    hits.sort(function(a,b){var A=D.R[a],B=D.R[b];var ua=D.U[A[0]][0],ub=D.U[B[0]][0];if(ua!==ub)return ua<ub?-1:1;if(A[3]!==B[3])return A[3]<B[3]?-1:1;var sa=D.S[A[2]],sb=D.S[B[2]];if(sa!==sb)return sa-sb;if(A[1]!==B[1])return A[1]-B[1];return D.J[A[2]]<D.J[B[2]]?-1:1});
+  }
+  shown=0;res.innerHTML='';
+  if(!toks.length){res.innerHTML='<div class="empty">위 칸에 대학이나 학과 이름을 넣어 주세요. 대학과 학과를 띄어 쓰면 함께 찾습니다(예: 「중앙대 간호」).</div>';return}
+  if(!hits.length){res.innerHTML='<div class="empty">「'+esc(raw)+'」에 맞는 결과가 없습니다. 대학 이름만, 또는 학과 이름의 앞 두세 글자만 넣어 보세요. 대학어디가에 결과를 올리지 않은 대학·학과(KAIST 등 과학기술원·사관학교·경찰대 등)는 나오지 않습니다.</div>';track('chuhap_none',{q:raw.slice(0,40)});return}
+  var p=document.createElement('p');p.className='cnt';var un0=D.U[D.R[hits[0]][0]][0],uniOnly=toks.every(function(t){return nz(un0).indexOf(t)>=0}),un=un0.replace(/대학교.*$/,'대');
+  p.textContent=hits.length.toLocaleString()+'건 찾았습니다'+(hits.length>LIM?(uniOnly?' · 학과 이름도 함께 넣어 보세요(예: 「'+un+' 경영」)':' · 대학 이름도 함께 넣어 보세요(예: 「중앙대 '+raw.split(/\s+/)[0].slice(0,4)+'」)'):'');res.appendChild(p);
+  more();
+  track('chuhap_search',{q:raw.slice(0,40),n:hits.length});
+  try{history.replaceState(null,'','?q='+encodeURIComponent(raw)+(T>=0?'&t='+T:''))}catch(e){}
+}
+function yrow(y,v,prev){
+  if(!v)return '<tr><td>'+y+'</td><td colspan="3" class="no na">결과 없음</td></tr>';
+  var mo=v[0],cp=v[1],ch=v[2],nt=v[3]?D.N[v[3]-1]:'';
+  var no=ch===null?'<td class="no na">공개 안 함'+(nt?'<br>('+esc(nt)+')':'')+'</td>':(ch===0?'<td class="no z">0번(추합 없음)</td>':'<td class="no">'+ch+'번</td>');
+  return '<tr><td>'+y+'</td><td>'+(mo||'-')+'</td><td>'+(cp===null||cp===0?'-':cp+' : 1')+'</td>'+no+'</tr>';
+}
+function card(i){
+  var r=D.R[i],ys=r.slice(4),mos=ys.filter(Boolean).map(function(v){return v[0]}).filter(Boolean);
+  var changed=mos.length>1&&Math.max.apply(null,mos)!==Math.min.apply(null,mos);
+  var h='<div class="card'+(D.S[r[2]]?' sp':'')+'"><div class="hd"><span class="hk">'+esc(r[3])+'</span><span class="tg">'+D.T[r[1]]+'</span><span class="jn">'+esc(D.J[r[2]])+'</span></div>';
+  h+='<table><thead><tr><th>학년도</th><th>모집</th><th>경쟁률</th><th>마지막 예비번호</th></tr></thead><tbody>';
+  for(var k=0;k<D.years.length;k++)h+=yrow(D.years[k]+(k===0?' <small>작년</small>':''),ys[k]);
+  h+='</tbody></table>';
+  if(changed)h+='<p class="warn">모집 인원이 바뀐 해가 있습니다 — 번호를 그대로 견주지 마세요.</p>';
+  return h+'</div>';
+}
+function more(){
+  var old=res.querySelector('.more');if(old)old.remove();
+  var frag='',lastU=shown?D.R[hits[shown-1]][0]:-1,end=Math.min(hits.length,shown+LIM);
+  for(var n=shown;n<end;n++){var r=D.R[hits[n]];if(r[0]!==lastU){frag+='<h2 class="uni">'+esc(D.U[r[0]][0])+'<small>'+esc(D.U[r[0]][1])+'</small></h2>';lastU=r[0]}frag+=card(hits[n])}
+  res.insertAdjacentHTML('beforeend',frag);shown=end;
+  if(shown<hits.length){var b=document.createElement('button');b.type='button';b.className='more';b.textContent='더 보기 ('+(hits.length-shown).toLocaleString()+'건 남음)';b.onclick=more;res.appendChild(b)}
+}
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();q.blur();search()});
+var tm;q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(search,350)});
+document.getElementById('tchips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;T=+b.getAttribute('data-t');[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});search()});
+var sp=new URLSearchParams(location.search);if(sp.get('q'))q.value=sp.get('q');if(sp.get('t')){var tb=document.querySelector('#tchips [data-t="'+sp.get('t')+'"]');if(tb)tb.click()}
+fetch('data.json').then(function(r){return r.json()}).then(function(d){D=d;idx();document.getElementById('ver').textContent=d.v;var l=document.getElementById('load');if(l)l.remove();search()}).catch(function(){document.getElementById('load').textContent='자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'});
+})();
+(function(){
+  var root=document.documentElement,K='uridongne-theme';
+  function apply(t){root.setAttribute('data-theme',t);var d=t==='dark';document.getElementById('themeico').textContent=d?'☀️':'🌙';document.getElementById('themetxt').textContent=d?'밝게':'어둡게';}
+  var saved=null;try{saved=localStorage.getItem(K)}catch(e){}
+  apply(saved==='dark'?'dark':'light');
+  document.getElementById('themebtn').addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';apply(n);try{localStorage.setItem(K,n)}catch(e){}});
+})();
+</script>
+<script src="/track.js" defer></script>
+</body></html>
