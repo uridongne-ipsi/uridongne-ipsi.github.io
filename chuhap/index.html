@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
 <style>
+/* 2026-12-16: 검색 기록은 1.5초 멈췄거나 「찾기」를 눌렀을 때만 */
 /* 2026-12-15 수시 추합 찾기 — /jeongsi/와 같은 틀(모눈 바탕·명조 제목·주황 강조). 자료: data.json(만드는 법 chuhap 작업 폴더 build.py) */
 :root{
   --bg:#F6F2E9; --grid:rgba(22,35,63,.055); --paper:#FFFDF8; --sunk:#EFE9DC; --line:#E2DCCD;
@@ -158,7 +159,8 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function track(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(e){}}
 var SP=/기회균형|농어촌|특성화|재직자|고른기회|사회배려|기초생활|차상위|장애|서해|북한|보훈|만학|특수교육|재외|다문화|저소득|사회통합|군인|소방|경찰|선원|성인/;
 function idx(){D.K=D.R.map(function(r){return nz(D.U[r[0]][0]+' '+r[3]+' '+D.J[r[2]])});D.S=D.J.map(function(j){return SP.test(j)?1:0});}
-function search(){
+var lt;function logS(n,p,now){clearTimeout(lt);if(now)track(n,p);else lt=setTimeout(function(){track(n,p)},1500);}
+function search(now){
   var raw=q.value.trim();
   if(!D){return}
   var toks=raw.split(/\s+/).filter(Boolean).map(function(t){return nz(ALIAS[t]||t)});
@@ -169,11 +171,11 @@ function search(){
   }
   shown=0;res.innerHTML='';
   if(!toks.length){res.innerHTML='<div class="empty">위 칸에 대학이나 학과 이름을 넣어 주세요. 대학과 학과를 띄어 쓰면 함께 찾습니다(예: 「중앙대 간호」).</div>';return}
-  if(!hits.length){res.innerHTML='<div class="empty">「'+esc(raw)+'」에 맞는 결과가 없습니다. 대학 이름만, 또는 학과 이름의 앞 두세 글자만 넣어 보세요. 대학어디가에 결과를 올리지 않은 대학·학과(KAIST 등 과학기술원·사관학교·경찰대 등)는 나오지 않습니다.</div>';track('chuhap_none',{q:raw.slice(0,40)});return}
+  if(!hits.length){res.innerHTML='<div class="empty">「'+esc(raw)+'」에 맞는 결과가 없습니다. 대학 이름만, 또는 학과 이름의 앞 두세 글자만 넣어 보세요. 대학어디가에 결과를 올리지 않은 대학·학과(KAIST 등 과학기술원·사관학교·경찰대 등)는 나오지 않습니다.</div>';logS('chuhap_none',{q:raw.slice(0,40)},now);return}
   var p=document.createElement('p');p.className='cnt';var un0=D.U[D.R[hits[0]][0]][0],uniOnly=toks.every(function(t){return nz(un0).indexOf(t)>=0}),un=un0.replace(/대학교.*$/,'대');
   p.textContent=hits.length.toLocaleString()+'건 찾았습니다'+(hits.length>LIM?(uniOnly?' · 학과 이름도 함께 넣어 보세요(예: 「'+un+' 경영」)':' · 대학 이름도 함께 넣어 보세요(예: 「중앙대 '+raw.split(/\s+/)[0].slice(0,4)+'」)'):'');res.appendChild(p);
   more();
-  track('chuhap_search',{q:raw.slice(0,40),n:hits.length});
+  logS('chuhap_search',{q:raw.slice(0,40),n:hits.length},now);
   try{history.replaceState(null,'','?q='+encodeURIComponent(raw)+(T>=0?'&t='+T:''))}catch(e){}
 }
 function yrow(y,v,prev){
@@ -199,7 +201,7 @@ function more(){
   res.insertAdjacentHTML('beforeend',frag);shown=end;
   if(shown<hits.length){var b=document.createElement('button');b.type='button';b.className='more';b.textContent='더 보기 ('+(hits.length-shown).toLocaleString()+'건 남음)';b.onclick=more;res.appendChild(b)}
 }
-document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();q.blur();search()});
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();q.blur();search(true)});
 var tm;q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(search,350)});
 document.getElementById('tchips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;T=+b.getAttribute('data-t');[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});search()});
 var sp=new URLSearchParams(location.search);if(sp.get('q'))q.value=sp.get('q');if(sp.get('t')){var tb=document.querySelector('#tchips [data-t="'+sp.get('t')+'"]');if(tb)tb.click()}
