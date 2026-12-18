@@ -52,6 +52,8 @@ h1 em{font-style:normal;color:var(--clay)}
 .how p{margin:0}
 .how b{color:var(--clay)}
 .cnt{font-size:.88rem;color:var(--sub);margin:0}
+.jsl{display:block;background:var(--paper);border:1px solid var(--navy);border-radius:12px;padding:10px 14px;color:var(--navy);text-decoration:none;font-size:.9rem;font-weight:600;line-height:1.5;word-break:keep-all}
+.jsl b{color:var(--clay)}
 .res{display:flex;flex-direction:column;gap:12px}
 .uni{font-family:var(--f-display);font-size:1.25rem;font-weight:700;margin:10px 0 0;border-bottom:2px solid var(--navy);padding-bottom:4px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .uni small{font-family:var(--f-body);font-size:.8rem;font-weight:600;color:var(--sub)}
@@ -174,6 +176,7 @@ function search(now){
   if(!hits.length){res.innerHTML='<div class="empty">「'+esc(raw)+'」에 맞는 결과가 없습니다. 대학 이름만, 또는 학과 이름의 앞 두세 글자만 넣어 보세요. 대학어디가에 결과를 올리지 않은 대학·학과(KAIST 등 과학기술원·사관학교·경찰대 등)는 나오지 않습니다.</div>';logS('chuhap_none',{q:raw.slice(0,40)},now);return}
   var p=document.createElement('p');p.className='cnt';var un0=D.U[D.R[hits[0]][0]][0],uniOnly=toks.every(function(t){return nz(un0).indexOf(t)>=0}),un=un0.replace(/대학교.*$/,'대');
   p.textContent=hits.length.toLocaleString()+'건 찾았습니다'+(hits.length>LIM?(uniOnly?' · 학과 이름도 함께 넣어 보세요(예: 「'+un+' 경영」)':' · 대학 이름도 함께 넣어 보세요(예: 「중앙대 '+raw.split(/\s+/)[0].slice(0,4)+'」)'):'');res.appendChild(p);
+  res.insertAdjacentHTML('beforeend','<a class="jsl" href="/jeongsi/" data-t="추합_결과줄">추합이 안 오면 바로 정시입니다. <span class="nw">정시 원서 접수(1/4) 전에</span> <b class="nw">우리동네 정시분석기로 미리 보기 ›</b></a>');
   more();
   logS('chuhap_search',{q:raw.slice(0,40),n:hits.length},now);
   try{history.replaceState(null,'','?q='+encodeURIComponent(raw)+(T>=0?'&t='+T:''))}catch(e){}
