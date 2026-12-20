@@ -493,6 +493,15 @@ a.m-an{text-decoration:none;border-color:var(--line);margin:0;box-sizing:border-
  .np-big{font-size:1.25rem}
 }
 </style>
+<style>/* 2026-12-20 첫 화면 지면 바탕(흰 종이 + 표지 테두리 + 양옆 경계선) */
+:root{--np-paper:#FBFAF7;--np-edge:#E4DCCB}
+:root[data-theme="dark"]{--np-paper:#121C31;--np-edge:#24324F}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--np-paper:#121C31;--np-edge:#24324F}}
+.np-paper{background:var(--np-paper);padding-bottom:18px;box-shadow:-28px 0 0 var(--np-paper),28px 0 0 var(--np-paper),-29px 0 0 var(--np-edge),29px 0 0 var(--np-edge)}
+.np-shelf .np-cv4 img,.np-shelf .np-cv3 img,.np-shelf .np-cv1 img{border:1px solid rgba(22,35,63,.16);box-shadow:0 6px 16px rgba(22,35,63,.14)}
+:root[data-theme="dark"] .np-shelf img{border-color:rgba(255,255,255,.12)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .np-shelf img{border-color:rgba(255,255,255,.12)}}
+</style>
 </head><body>
 <header class="site-h" id="site-h">
  <div class="site-h-in">
@@ -1040,6 +1049,7 @@ try{
     <div class="pwa-bar" id="pwa-bar" hidden></div>
 <div class="ud np" id="ud-home">
  <!-- 2026-12-20 F3 신문 1면형(사용자 결정). 규칙: 머리기사 하나 · 책장 한 줄 · 도구 한 묶음 — 칸을 더 늘리지 않는다 -->
+ <div class="np-paper">
  <header class="np-mast">
   <div class="np-date"><b id="np-issue">12 · 1월호 — 정시</b><span class="rev" id="ud-price"><span class="rv-m">원서 마감까지</span></span></div>
   <h1 class="np-title">우리동네 입시연구소</h1>
@@ -1196,6 +1206,7 @@ try{
    <button type="button" data-go="partner">학원 · 제휴 문의 ›</button>
   </div>
  </section>
+ </div>
 
  <!-- 옛 날짜 코드가 찾는 칸(이번 주 수학) — 화면에는 보이지 않음 -->
  <div id="ud-wm" hidden><em id="ud-wm-tag"></em><img id="ud-wm-img" alt=""><small id="ud-wm-src"></small></div>
