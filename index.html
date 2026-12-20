@@ -410,6 +410,9 @@ a.m-an{text-decoration:none;border-color:var(--line);margin:0;box-sizing:border-
 .np-ev{display:flex;gap:10px;align-items:baseline;margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:.88rem}
 .np-ev b{color:var(--accent);font-weight:600;flex:none}.np-ev i{font-style:normal;margin-left:auto;color:var(--accent)}
 .np-ev.rv-off{display:none}
+.np-fig{margin:6px 0 6px}
+.np-fig img{display:block;width:100%;height:170px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:4px;background:var(--surface);cursor:zoom-in;box-shadow:0 3px 10px rgba(22,35,63,.08)}
+.np-fig small{display:block;margin-top:4px;font-size:.74rem;color:var(--muted)}
 .np-head[hidden],.np-readwrap[hidden],.np-box[hidden]{display:none}
 #ud-home.np #ud-wm{display:none!important} /* 옛 날짜 코드가 hidden을 풀어도 보이지 않게 — 이번 주 수학은 도구 목록에서 */
 .np-cols2{grid-template-columns:1fr 1fr}
@@ -476,6 +479,7 @@ a.m-an{text-decoration:none;border-color:var(--line);margin:0;box-sizing:border-
  .np-title{font-size:1.9rem}.np-h{font-size:1.6rem}
  .np-cols{grid-template-columns:1fr}
  .np-col{border-left:0;padding:14px 0;border-bottom:1px solid var(--line)}
+ .np-fig img{height:130px}
  .np-books{grid-template-columns:1fr;row-gap:22px}
  .np-bk,.np-bk1,.np-bk:nth-child(2),.np-bk:nth-child(3){grid-column:auto;border-left:0;padding:0 0 22px!important;border-bottom:1px solid var(--line)}
  .np-bk:last-child{border-bottom:0;padding-bottom:0!important}
@@ -1052,6 +1056,7 @@ try{
      <span class="np-step">1 · 직접 보기</span>
      <h3>우리동네 정시분석기</h3>
      <p>내 점수로 지난 결과를 대학 · 학과별로 살펴봅니다. <span class="nw2">여러 해 입결(2022~2026)</span> · <span class="nw2">학과마다 칸 + 판단 근거</span></p>
+     <figure class="np-fig"><img src="/promo/an_paid.jpg" alt="정시분석기 이용 코드 결과 화면" data-pop data-t="1면_견본_분석기"><small>견본 · 누르면 크게 보기</small></figure>
      <a class="np-btn" href="/jeongsi/" data-t="1면_이용코드안내">이용 코드로 할 수 있는 것 보기</a>
      <a class="np-a" href="https://uridongne-jeongsi.pages.dev/?go=code" data-t="1면_코드">이용 코드로 들어가기 ›</a>
      <a class="np-a" href="https://uridongne-jeongsi.pages.dev/?go=free" data-t="1면_무료계산">무료 · 176개 대학 환산점수 계산 ›</a>
@@ -1060,12 +1065,14 @@ try{
      <span class="np-step">2 · 정리해서 보기</span>
      <h3>최종 지원 정리 리포트</h3>
      <p>가·나·다 세 원서를 지난 5해 합격 자료로 함께 본 정리를 사진 2장으로 보내 드립니다. <span class="nw2">이용 코드 혜택 · 코드당 1번</span></p>
+     <figure class="np-fig"><img src="/promo/report1.jpg" alt="최종 지원 정리 리포트" data-pop data-t="1면_견본_리포트"><small>견본 · 누르면 크게 보기</small></figure>
      <a class="np-a" href="/report/" data-t="1면_리포트">견본 2장과 이용자방 안내 ›</a>
     </div>
     <div class="np-col">
      <span class="np-step">3 · 사람에게 묻기</span>
      <h3>서면 정시 상담</h3>
      <p>정시분석기 · 고속성장분석기 · 진학사의 판단을 나란히 놓고, 상담자 의견까지 리포트 6장에 담아 드립니다. <span class="nw2">이용자 전용 · 신청 다음 날까지 회신</span></p>
+     <figure class="np-fig"><img src="/promo/consult1.jpg" alt="서면 정시 상담 리포트" data-pop data-t="1면_견본_서면상담"><small>견본 · 누르면 크게 보기</small></figure>
      <a class="np-a" href="/seomyeon/" data-t="1면_서면상담">리포트 6장 견본과 신청 방법 ›</a>
     </div>
    </div>
