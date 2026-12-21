@@ -167,7 +167,7 @@ var ALIAS={'연대':'연세대','고대':'고려대','성대':'성균관대','�
 /* 새 별칭: 원래 낱말로도 함께 찾음 */
 var ALIAS2={'한기대':'한국기술교육대','한국기술대':'한국기술교육대','기술교육대':'한국기술교육대','코리아텍':'한국기술교육대','koreatech':'한국기술교육대','명대':'명지대','항공대':'한국항공대','교통대':'국립한국교통대','한국교통대':'국립한국교통대','한국해양대':'국립한국해양대','한체대':'한국체육대','교원대':'한국교원대','경상대':'경상국립대','안동대':'국립경국대','경국대':'국립경국대','한국산업기술대':'한국공학대','산기대':'한국공학대','단대':'단국대','대가대':'대구가톨릭대','차의과대':'차의과학대','차의대':'차의과학대'};
 /* 자료의 캠퍼스 표기 ↔ 사람들이 치는 이름 */
-var CAMP={'강원대학교':'춘천','강원대학교(제2캠퍼스)':'삼척 도계','건국대학교':'서울','건국대학교(글로컬)':'충주','건양대학교':'논산','건양대학교(제2캠퍼스)':'대전','경기대학교':'수원','경기대학교(제2캠퍼스)':'서울','경동대학교(제3캠퍼스)':'원주 문막','경동대학교(제4캠퍼스)':'양주','고려대학교':'서울 안암','고려대학교(세종)':'세종 조치원','단국대학교':'죽전 용인','단국대학교(제2캠퍼스)':'천안','동국대학교':'서울','동국대학교(WISE)':'경주 와이즈','명지대학교':'용인','명지대학교(제2캠퍼스)':'서울','상명대학교':'서울','상명대학교(제2캠퍼스)':'천안','안양대학교(제2캠퍼스)':'강화','연세대학교':'서울 신촌','연세대학교(미래)':'원주 미래','인천가톨릭대학교(제2캠퍼스)':'송도','전남대학교':'광주','전남대학교(제2캠퍼스)':'여수','중앙대학교':'서울','중앙대학교(제2캠퍼스)':'안성 다빈치','한양대학교':'서울','한양대학교(ERICA)':'안산 에리카','홍익대학교':'서울','홍익대학교(제2캠퍼스)':'세종 조치원'};
+var CAMP={'강원대학교':'춘천','강원대학교(제2캠퍼스)':'삼척 도계','강원대학교(제3캠퍼스)':'강릉 강릉원주','강원대학교(제4캠퍼스)':'원주 강릉원주','가톨릭대학교':'부천 성심','가톨릭대학교(제2캠퍼스)':'성의','가톨릭대학교(제3캠퍼스)':'성신','을지대학교':'대전','을지대학교(제2캠퍼스)':'성남 의정부','건국대학교':'서울','건국대학교(글로컬)':'충주','건양대학교':'논산','건양대학교(제2캠퍼스)':'대전','경기대학교':'수원','경기대학교(제2캠퍼스)':'서울','경동대학교(제3캠퍼스)':'원주 문막','경동대학교(제4캠퍼스)':'양주','고려대학교':'서울 안암','고려대학교(세종)':'세종 조치원','단국대학교':'죽전 용인','단국대학교(제2캠퍼스)':'천안','동국대학교':'서울','동국대학교(WISE)':'경주 와이즈','명지대학교':'용인','명지대학교(제2캠퍼스)':'서울','상명대학교':'서울','상명대학교(제2캠퍼스)':'천안','안양대학교(제2캠퍼스)':'강화','연세대학교':'서울 신촌','연세대학교(미래)':'원주 미래','인천가톨릭대학교(제2캠퍼스)':'송도','전남대학교':'광주','전남대학교(제2캠퍼스)':'여수','중앙대학교':'서울','중앙대학교(제2캠퍼스)':'안성 다빈치','한양대학교':'서울','한양대학교(ERICA)':'안산 에리카','홍익대학교':'서울','홍익대학교(제2캠퍼스)':'세종 조치원'};
 var CSET={};Object.keys(CAMP).forEach(function(k){CAMP[k].split(' ').forEach(function(c){CSET[c]=1})});
 /* 학과 약칭 */
 var DEPT={'화공':['화학공','화학생물공','화공'],'생물':['생물','생명'],'메디칼':['메디컬'],'컴공':['컴퓨터공'],'전전':['전자전기','전기전자'],'글경':['글로벌경영'],'글금':['글로벌금융'],'신방':['신문방송','미디어커뮤니케이션','언론'],'미컴':['미디어커뮤니케이션'],'정외':['정치외교'],'사복':['사회복지'],'물치':['물리치료'],'임병':['임상병리'],'산공':['산업공','산업경영공'],'수리논술':['논술'],'의대':['의예','의학과'],'치대':['치의예','치의학'],'약대':['약학'],'수의대':['수의예','수의학'],'간호대':['간호'],'기회균형':['기회균형','기회균등','고른기회','사회배려','사회통합']};
@@ -193,9 +193,8 @@ function hit(i,g){var k=D.K[i],u=D.R[i][0];for(var a=0;a<g.length;a++){var t=g[a
 function find(gs,t){var o=[];if(!gs.length)return o;for(var i=0;i<D.R.length;i++){if(t>=0&&D.R[i][1]!==t)continue;var ok=true;for(var j=0;j<gs.length;j++)if(!hit(i,gs[j])){ok=false;break}if(ok)o.push(i)}return o}
 function words(raw){
   var w=raw.normalize('NFC').replace(/[ㄱ-ㅎㅏ-ㅣ]+/g,' ').split(/[\s,，、;+|]+/).map(function(t){t=nz(ALIAS[t]||t);return /교대$/.test(t)&&FORM[t]||t}).filter(Boolean);
-  /* 강원대 강릉·원주캠퍼스는 옛 강릉원주대 */
-  if(w.some(function(t){return /^강원대/.test(t)})&&w.some(function(t){return /^(강릉|원주)(캠퍼스|캠)?$/.test(t)}))w=['강릉원주대'].concat(w.filter(function(t){return !/^강원대학?$|^(강릉|원주)(캠퍼스|캠)?$/.test(t)}));
-  return w.map(function(t){return /^강릉(캠퍼스|캠)$/.test(t)?'강릉원주대':t});
+  /* 옛 강릉원주대 = 강원대 강릉·원주캠퍼스 */
+  return [].concat.apply([],w.map(function(t){var m=t.match(/^(국립)?강릉원주대학?(.*)$/);return m?['강원대','강릉원주'].concat(m[2]?[m[2]]:[]):[t]}));
 }
 function strict(w){
   return w.map(function(t){
@@ -215,7 +214,7 @@ function split(w){
     while((m=t.match(/^(.+?)(수리논술|논술|학생부교과|학생부종합|교과|종합|실기|기회균형|농어촌)(전형)?$/))){tail.unshift({t:m[2]});t=m[1]}
     var c=t.match(/^(.+?)(캠퍼스|캠)$/);
     if(c){if(CSET[c[1]])o.push({c:c[1]})}
-    else if(CSET[t]&&o.some(function(x){return x.u}))o.push({c:t});
+    else if(CSET[t]&&(o.some(function(x){return x.u})||!/^(서울|세종|광주|대전|수원|용인|미래)$/.test(t)))o.push({c:t});
     else if(t&&!NOISE.test(t))o.push({t:t});
     o=o.concat(tail);
   });
@@ -262,7 +261,6 @@ function lookup(w,t){
   var ty=typo(ps);if(ty)for(d=0;d<2;d++){h=find(groups(ty,d),t);if(h.length)return{h:h,fix:label(ty)}}
   return{h:[],ps:ty||ps};
 }
-var GW='강원대 강릉·원주캠퍼스(옛 강릉원주대)의 2026학년도 결과는 이 자료에 들어 있지 않습니다.';
 function sayNone(raw,w,r){
   var h='<div class="empty"><p>',b='',q1='「'+esc(raw)+'」',all=T>=0?lookup(w,-1).h.length:0,n=none(w),us=(r.ps||[]).filter(function(p){return p.u});
   if(all){h+=q1+' 결과가 <b>'+D.T[T]+'</b> 전형에는 없습니다. 전체 전형에서는 '+all.toLocaleString()+'건이 나옵니다.</p>';b='<button type="button" data-go="all">전체 전형에서 다시 찾기</button>'}
@@ -270,7 +268,6 @@ function sayNone(raw,w,r){
   else{
     var nr=NOROW.filter(function(x){return us.some(function(p){return p.u===x[0]})})[0];
     if(nr)h+=esc(nr[1])+' 결과는 이 자료에 들어 있지 않습니다. 학교 입학처의 입시결과를 확인해 주세요.</p>';
-    else if(us.length&&us[0].u==='강릉원주대')h+=GW+' 학교 입학처의 입시결과를 확인해 주세요.</p>';
     else if(us.length){var nm=nice(us[0].u);h+=q1+'에 맞는 결과가 없습니다. 학과 이름이 해마다 바뀌기도 하니 '+esc(nm)+' 전체에서 비슷한 이름을 찾아보세요.</p>';b='<button type="button" data-go="'+esc(nm)+'">'+esc(nm)+' 전체 보기</button>'}
     else h+=q1+'에 맞는 결과가 없습니다. 대학 이름만, 또는 학과 이름의 앞 두세 글자만 넣어 보세요.</p><p>4년제 대학 자료라 <b>전문대</b>(2·3년제)는 나오지 않습니다. KAIST 등 과학기술원·사관학교·경찰대처럼 대학어디가에 결과가 없는 곳도 나오지 않습니다.</p>';
   }
@@ -288,7 +285,6 @@ function search(now){
   var p=document.createElement('p');p.className='cnt';var un0=D.U[D.R[hits[0]][0]][0],uniOnly=toks.every(function(t){return nz(un0).indexOf(t)>=0})||toks.some(function(t){return FORM[t]}),un=un0.replace(/대학교.*$/,'대');
   p.textContent=hits.length.toLocaleString()+'건 찾았습니다'+(hits.length>LIM&&!R.fix?(uniOnly?' · 학과 이름도 함께 넣어 보세요(예: 「'+un+' 경영」)':' · 대학 이름도 함께 넣어 보세요(예: 「중앙대 '+raw.split(/\s+/)[0].slice(0,4)+'」)'):'');res.appendChild(p);
   if(R.fix)res.insertAdjacentHTML('beforeend','<p class="fix">'+(nz(R.fix)===nz(raw)?'그대로는 없어 <b>비슷한 학과 이름까지 넓혀</b> 찾은 결과입니다.':'「'+esc(raw)+'」 그대로는 없어 <b>「'+esc(R.fix)+'」</b> 검색 결과를 보여 드립니다.')+'</p>');
-  if(D.UN[D.R[hits[0]][0]]==='강릉원주대'&&toks.some(function(t){return /강릉|원주/.test(t)}))res.insertAdjacentHTML('beforeend','<p class="fix">'+GW+'</p>');
   res.insertAdjacentHTML('beforeend','<a class="jsl" href="/jeongsi/" data-t="추합_결과줄">추합이 안 오면 바로 정시입니다. <span class="nw">정시 원서 접수(1/4) 전에</span> <b class="nw">우리동네 정시분석기로 미리 보기 ›</b></a>');
   more();
   logS('chuhap_search',{q:raw.slice(0,40),n:hits.length},now);
@@ -302,6 +298,8 @@ function yrow(y,v,old){
   else no=ch===null?'<td class="no na">공개 안 함'+(nt?'<br>('+esc(nt)+')':'')+'</td>':(ch===0?'<td class="no z">0번(추합 없음)</td>':'<td class="no">'+ch+'번</td>');
   return '<tr'+(old?' class="old"':'')+'><td>'+y+'</td><td>'+(mo||'-')+'</td><td>'+(cp===null||cp===0||cp===undefined?'-':cp+' : 1')+'</td>'+no+'</tr>';
 }
+/* 「제3캠퍼스」만으로는 어디인지 몰라 지역 이름을 붙임 */
+function place(u){var a=D.U[u][1],c=D.UC[u][0];return /제\d캠퍼스/.test(D.U[u][0])&&c&&c!==a?a+' · '+c+'캠퍼스':a}
 function card(i){
   var r=D.R[i],ys=r.slice(4),mos=ys.filter(Boolean).map(function(v){return v[0]}).filter(Boolean);
   var changed=mos.length>1&&Math.max.apply(null,mos)!==Math.min.apply(null,mos);
@@ -320,7 +318,7 @@ function card(i){
 function more(){
   var old=res.querySelector('.more');if(old)old.remove();
   var frag='',lastU=shown?D.R[hits[shown-1]][0]:-1,end=Math.min(hits.length,shown+LIM);
-  for(var n=shown;n<end;n++){var r=D.R[hits[n]];if(r[0]!==lastU){frag+='<h2 class="uni">'+esc(D.U[r[0]][0])+'<small>'+esc(D.U[r[0]][1])+'</small></h2>';lastU=r[0]}frag+=card(hits[n])}
+  for(var n=shown;n<end;n++){var r=D.R[hits[n]];if(r[0]!==lastU){frag+='<h2 class="uni">'+esc(D.U[r[0]][0])+'<small>'+esc(place(r[0]))+'</small></h2>';lastU=r[0]}frag+=card(hits[n])}
   res.insertAdjacentHTML('beforeend',frag);shown=end;
   if(shown<hits.length){var b=document.createElement('button');b.type='button';b.className='more';b.textContent='더 보기 ('+(hits.length-shown).toLocaleString()+'건 남음)';b.onclick=more;res.appendChild(b)}
 }
