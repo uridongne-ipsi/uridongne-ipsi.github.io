@@ -124,7 +124,7 @@ tr.old td{background:color-mix(in srgb,var(--sub) 6%,transparent)}
     <ol>
       <li>작년 한 해 숫자로 단정하지 마세요. 같은 학과도 해마다 크게 흔들립니다. 그 전 해 숫자가 함께 나오는 학과는 <b>여러 해를 나란히</b> 보시고, 없는 학과는 지원한 대학 입학처의 입시결과 게시판에서 재작년 결과까지 보시면 범위가 보입니다.</li>
       <li>올해 <b>모집 인원이 작년과 다르면</b> 그대로 견주지 마세요. 인원이 늘면 번호도 함께 커집니다.</li>
-      <li>2025학년도 이전 칸은 예비번호가 아니라 <b>추가 합격한 사람 수</b>입니다. 예비번호는 보통 이보다 크거나 같습니다.</li>
+      <li>「○명」으로 적힌 칸(2025학년도 이전, 한국항공대는 2026학년도도)은 예비번호가 아니라 <b>추가 합격한 사람 수</b>입니다. 추가 합격한 사람 수는 예비번호와 다를 수 있습니다. 동점자 처리나 세는 방식이 대학마다 다르기 때문입니다.</li>
       <li>작년 번호 안쪽이면 「가능성이 있다」, 밖이면 「정시도 함께 준비한다」로 읽으세요. <b>올해도 된다는 보장은 아닙니다.</b></li>
     </ol>
   </section>
@@ -150,7 +150,7 @@ tr.old td{background:color-mix(in srgb,var(--sub) 6%,transparent)}
 
   <div class="foot">
     <p>자료: 대학어디가(한국대학교육협의회) 「전형 평가기준 및 전년도 결과공개」에 각 대학이 올린 2026학년도 수시 결과(<span id="ver">2026-12-15</span> 모음). 대학이 공개하지 않은 칸은 「공개 안 함」으로 나옵니다. 모집 인원은 이월 인원을 더한 최종 모집 인원입니다.</p>
-    <p>2025·2024학년도(일부 대학): 대학 발표와 대학어디가에 공개된 결과를 모은 자료입니다. 이 해의 숫자는 추가 합격 인원이며, 2026학년도와 세는 방식이 조금 다를 수 있습니다.</p>
+    <p>2025·2024학년도(일부 대학): 대학 발표와 대학어디가에 공개된 결과를 모은 자료입니다. 이 해의 숫자는 추가 합격 인원이며, 2026학년도와 세는 방식이 조금 다를 수 있습니다. 한국항공대는 2026학년도도 대학이 발표한 입시결과의 추가 합격 인원입니다.</p>
     <p>대학이 직접 정한 값이라 대학마다 세는 방식에 차이가 있을 수 있습니다. 지원 판단 전에는 각 대학 입학처의 입시결과 자료로 한 번 더 확인하세요.</p>
     <p>우리동네 입시연구소 · <a href="/">uridongne-ipsi.co.kr</a></p>
   </div>
@@ -189,22 +189,22 @@ function yrow(y,v,old){
   if(!v)return '<tr><td>'+y+'</td><td colspan="3" class="no na">결과 없음</td></tr>';
   var mo=v[0],cp=v[1],ch=v[2],nt=v[3]?D.N[v[3]-1]:'';
   var no;
-  if(old)no=(ch===0?'<td class="no p z">0명(추합 없음)</td>':'<td class="no p">'+ch+'명</td>');
+  if(old||v[4])no=(ch===0?'<td class="no p z">0명(추합 없음)</td>':'<td class="no p">'+ch+'명</td>');
   else no=ch===null?'<td class="no na">공개 안 함'+(nt?'<br>('+esc(nt)+')':'')+'</td>':(ch===0?'<td class="no z">0번(추합 없음)</td>':'<td class="no">'+ch+'번</td>');
   return '<tr'+(old?' class="old"':'')+'><td>'+y+'</td><td>'+(mo||'-')+'</td><td>'+(cp===null||cp===0||cp===undefined?'-':cp+' : 1')+'</td>'+no+'</tr>';
 }
 function card(i){
   var r=D.R[i],ys=r.slice(4),mos=ys.filter(Boolean).map(function(v){return v[0]}).filter(Boolean);
   var changed=mos.length>1&&Math.max.apply(null,mos)!==Math.min.apply(null,mos);
-  var hasOld=ys.slice(1).some(Boolean);
+  var hasOld=ys.slice(1).some(Boolean),per=!!(ys[0]&&ys[0][4]);
   var h='<div class="card'+(D.S[r[2]]?' sp':'')+'"><div class="hd"><span class="hk">'+esc(r[3])+'</span><span class="tg">'+D.T[r[1]]+'</span><span class="jn">'+esc(D.J[r[2]])+'</span></div>';
-  h+='<table><thead><tr><th>학년도</th><th>모집</th><th>경쟁률</th><th>'+(hasOld?'추가 합격':'마지막 예비번호')+'</th></tr></thead><tbody>';
+  h+='<table><thead><tr><th>학년도</th><th>모집</th><th>경쟁률</th><th>'+(hasOld||per?'추가 합격':'마지막 예비번호')+'</th></tr></thead><tbody>';
   for(var k=0;k<D.years.length;k++){
     if(k>0&&!ys[k])continue;
     h+=yrow(D.years[k]+(k===0?' <small>작년</small>':''),ys[k],k>0);
   }
   h+='</tbody></table>';
-  if(hasOld)h+='<p class="warn">'+D.years[0]+'학년도는 마지막 예비번호, 그 전 해는 추가 합격한 <b>사람 수</b>입니다. 포기한 사람이 있으면 실제로 연락이 간 예비번호는 이보다 클 수 있습니다.</p>';
+  if(hasOld||per)h+='<p class="warn">'+(ys[0]&&!per?D.years[0]+'학년도는 마지막 예비번호, 그 전 해는':'이 표의 숫자는')+' 추가 합격한 <b>사람 수</b>입니다. 추가 합격한 사람 수는 예비번호와 다를 수 있습니다. 동점자 처리나 세는 방식이 대학마다 다르기 때문입니다.</p>';
   if(changed)h+='<p class="warn">모집 인원이 바뀐 해가 있습니다 — 번호를 그대로 견주지 마세요.</p>';
   return h+'</div>';
 }
