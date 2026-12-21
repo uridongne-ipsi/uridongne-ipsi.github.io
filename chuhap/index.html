@@ -294,7 +294,7 @@ function yrow(y,v,old){
   if(!v)return '<tr><td>'+y+'</td><td colspan="3" class="no na">결과 없음</td></tr>';
   var mo=v[0],cp=v[1],ch=v[2],nt=v[3]?D.N[v[3]-1]:'';
   var no;
-  if(old||v[4])no=(ch===0?'<td class="no p z">0명(추합 없음)</td>':'<td class="no p">'+ch+'명</td>');
+  if(old||v[4])no=(ch===null?'<td class="no na">확인 안 됨</td>':ch===0?'<td class="no p z">0명(추합 없음)</td>':'<td class="no p">'+ch+'명</td>');
   else no=ch===null?'<td class="no na">공개 안 함'+(nt?'<br>('+esc(nt)+')':'')+'</td>':(ch===0?'<td class="no z">0번(추합 없음)</td>':'<td class="no">'+ch+'번</td>');
   return '<tr'+(old?' class="old"':'')+'><td>'+y+'</td><td>'+(mo||'-')+'</td><td>'+(cp===null||cp===0||cp===undefined?'-':cp+' : 1')+'</td>'+no+'</tr>';
 }
