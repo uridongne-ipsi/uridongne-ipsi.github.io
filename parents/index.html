@@ -16,7 +16,7 @@
 <style>
 :root{--bg:#F6F2E9;--grid:rgba(22,35,63,.045);--surface:#FFFDF8;--sunk:#F8F4EB;--ink:#16233F;--muted:#55607A;--line:#E3DCCC;--accent:#A84D1F;--accent-soft:#F4E4D8;--navy:#16233F;--navy-ink:#F6F2E9;
  --f-title:"Gowun Batang","Nanum Myeongjo","AppleMyungjo",serif;--f-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color-scheme:light}
-:root[data-theme="dark"]{--bg:#0F1729;--grid:rgba(241,236,225,.035);--surface:#16233F;--sunk:#132038;--ink:#F1ECE1;--muted:#A3ACC0;--line:#283859;--accent:#DB8656;--accent-soft:#3a2518;--navy:#F1ECE1;--navy-ink:#16233F;color-scheme:dark}
+:root[data-theme="dark"]{--bg:#202A3F;--grid:rgba(245,241,232,.035);--surface:#34425E;--sunk:#232E45;--ink:#F5F1E8;--muted:#BCC4D4;--line:#4B5A78;--accent:#F0A679;--accent-soft:#493F48;--navy:#F5F1E8;--navy-ink:#202A3F;color-scheme:dark;--on-ac:#241208}
 *{box-sizing:border-box}
 body{margin:0;background-color:var(--bg);background-image:repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 52px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 52px);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.65;word-break:keep-all;border-bottom:8px solid var(--accent)}
 a{color:inherit}
@@ -27,7 +27,7 @@ h1,h2,h3{font-family:var(--f-title);margin:0;line-height:1.35;text-wrap:balance}
 .brand{font-family:var(--f-title);font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tg{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-size:1.05rem}
 .wrap{max-width:1080px;margin:0 auto;padding:22px 18px 60px;display:flex;flex-direction:column;gap:44px}
-.tag{display:inline-block;font-size:.76rem;font-weight:700;border-radius:999px;padding:3px 11px;background:var(--accent);color:#fff}
+.tag{display:inline-block;font-size:.76rem;font-weight:700;border-radius:999px;padding:3px 11px;background:var(--accent);color:var(--on-ac,#fff)}
 .sec>h2{font-size:1.45rem;margin:8px 0 12px;color:var(--navy)}
 .sec>.lead{margin:0 0 16px;color:var(--muted)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
@@ -40,7 +40,7 @@ h1,h2,h3{font-family:var(--f-title);margin:0;line-height:1.35;text-wrap:balance}
 .covers img{width:100%;display:block;border-radius:5px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(22,35,63,.16)}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;border-radius:12px;padding:12px 18px;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;font-family:inherit;border:1.5px solid var(--accent);background:none;color:var(--accent)}
-.btn.p{background:var(--accent);color:#fff}
+.btn.p{background:var(--accent);color:var(--on-ac,#fff)}
 .btn.n{border-color:var(--navy);color:var(--navy)}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .facts span{font-size:.8rem;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 11px}
@@ -54,7 +54,7 @@ h1,h2,h3{font-family:var(--f-title);margin:0;line-height:1.35;text-wrap:balance}
 .flow{display:grid;gap:10px;counter-reset:f}
 .flow li{list-style:none;display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .flow li::before{counter-increment:f;content:counter(f);flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--navy-ink);display:grid;place-items:center;font-weight:700;font-size:.85rem}
-.flow li.on::before{background:var(--accent);color:#fff}
+.flow li.on::before{background:var(--accent);color:var(--on-ac,#fff)}
 .flow b{color:var(--ink)}.flow small{display:block;color:var(--muted);font-size:.84rem}
 .flow{padding:0;margin:0}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
@@ -127,7 +127,7 @@ h1,h2,h3{font-family:var(--f-title);margin:0;line-height:1.35;text-wrap:balance}
 
 /* 2026-12-20 알고 가는 입시: 학년 색 */
 :root{--g1:#2F6B5A;--g2:#2B4C7E;--g3:#A84D1F}
-:root[data-theme="dark"]{--g1:#6FB49E;--g2:#7FA3DA;--g3:#DB8656}
+:root[data-theme="dark"]{--g1:#97D8AC;--g2:#B0C8F2;--g3:#EFCB78}
 :root[data-g="1"]{--gc:var(--g1)}:root[data-g="2"]{--gc:var(--g2)}:root[data-g="3"]{--gc:var(--g3)}
 .nw{white-space:nowrap}
 .hero .sub{font-size:1.02rem;line-height:1.55}
@@ -137,7 +137,7 @@ h1,h2,h3{font-family:var(--f-title);margin:0;line-height:1.35;text-wrap:balance}
 .gpick .g small{font-weight:400;font-size:.74rem;color:var(--muted)}
 .gpick .g1.on{border-color:var(--g1);background:var(--g1);color:#fff}.gpick .g2.on{border-color:var(--g2);background:var(--g2);color:#fff}.gpick .g3.on{border-color:var(--g3);background:var(--g3);color:#fff}
 .gpick .g.on small{color:rgba(255,255,255,.85)}
-:root[data-theme="dark"] .gpick .g.on{color:#0F1729}:root[data-theme="dark"] .gpick .g.on small{color:rgba(15,23,41,.8)}
+:root[data-theme="dark"] .gpick .g.on{color:#202A3F}:root[data-theme="dark"] .gpick .g.on small{color:rgba(15,23,41,.8)}
 .parts{display:grid;gap:10px}
 .parts div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:2px}
 .parts em{font-style:normal;font-size:.74rem;font-weight:700;color:var(--muted)}
