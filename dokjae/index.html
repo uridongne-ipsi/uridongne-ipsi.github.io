@@ -73,6 +73,11 @@ h1,h2,h3{font-family:var(--f-title);margin:0;line-height:1.35;text-wrap:balance}
 .when{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line)}.when td{padding:12px 14px;border-bottom:1px solid var(--line);font-size:.94rem;vertical-align:top}.when td:first-child{font-weight:700;color:var(--navy)}
 .two{display:grid;gap:22px}.nw{white-space:nowrap}.say2{margin:14px 0 0;color:var(--muted)}
 @media (min-width:900px){.hero{grid-template-columns:5fr 6fr;align-items:center;gap:36px}.hero h1{font-size:2.5rem}.nots,.steps{grid-template-columns:repeat(3,1fr)}.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}}
+.past{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:36px;align-items:center}
+.past figure{margin:0}
+.past img{display:block;width:100%;height:auto;border-radius:12px}
+.past figcaption{margin-top:8px;font-size:13px;opacity:.75;word-break:keep-all}
+@media(max-width:800px){.past{grid-template-columns:1fr;gap:14px}}
 </style>
 </head>
 <body>
@@ -96,10 +101,14 @@ h1,h2,h3{font-family:var(--f-title);margin:0;line-height:1.35;text-wrap:balance}
 
  <section class="sec story">
   <h2>혼자서도 잘할 학생이 왜 재수학원에 갈까요</h2>
+  <div class="past"><div>
   <p>재수학원에 있을 때 늘 궁금했습니다. 누가 보지 않아도 독서실에서 혼자 해내겠다 싶은 학생들도 적지 않은 돈을 내고 학원에 다녔습니다. 이유를 물으면 두 가지로 모였습니다.</p>
   <p class="q">내가 맞는 방향으로 가고 있는지 봐 주는 사람이 필요해서,<br>그리고 어딘가에 속해 있다는 느낌이 필요해서.</p>
   <p>혼자 재수하는 학생에게 없는 것도 이 두 가지입니다. 독재나침반은 여기에서 시작했습니다.</p>
-  <p>「독재나침반」은 2021년 12월, 재수학원에서 학생들을 가르치던 때 먼저 지어 둔 이름입니다. 「독서실에서 재수할 때 필요한 나침반」이라는 뜻의 유튜브 채널로 시작했지만 오래 이어 가지 못했습니다. 그때 하려던 일을 이번에는 매일 들어올 수 있는 공간으로 만들었습니다.</p>
+   <p>「독재나침반」은 2021년 12월, 재수학원에서 학생들을 가르치던 때 먼저 지어 둔 이름입니다. 「독서실에서 재수할 때 필요한 나침반」이라는 뜻의 유튜브 채널로 시작했지만 오래 이어 가지 못했습니다. 그때 하려던 일을 이번에는 매일 들어올 수 있는 공간으로 만들었습니다.</p>
+  </div>
+   <figure><img src="img/channel.jpg" width="1000" height="548" loading="lazy" alt="예전 유튜브 채널 「독재나침반」 화면 — 독서실에서 재수할 때 필요한 나침반"><figcaption>2021년 12월에 만든 유튜브 채널 「독재나침반」</figcaption></figure>
+  </div>
  </section>
 
  <section class="sec">
