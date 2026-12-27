@@ -1,0 +1,294 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SG586MWQHP"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());if(location.hostname==="uridongne-ipsi.co.kr")gtag("config","G-SG586MWQHP");</script>
+<title>2027 정시 원서접수 마감 시간, 대학별 마감·경쟁률 공개 시각 | 우리동네 입시연구소</title>
+<meta name="description" content="2027학년도 정시 원서접수 마감 시간을 187개 대학에서 모았습니다. 가·나·다군 대학 세 곳을 고르면 마지막 경쟁률 공개, 마감, 최종 경쟁률, 서류 마감까지 시간 순서로 보여 드립니다.">
+<meta property="og:title" content="내 원서 마감 시간표 — 2027 정시 원서접수 마감 시간"><meta property="og:description" content="가·나·다군 대학 세 곳을 고르면 언제까지 무엇을 해야 하는지 시간 순서로 보여 드립니다."><meta property="og:url" content="https://uridongne-ipsi.co.kr/magam/"><meta property="og:type" content="website"><meta property="og:site_name" content="우리동네 입시연구소">
+<link rel="canonical" href="https://uridongne-ipsi.co.kr/magam/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+/* 2026-12-27 내 원서 마감 시간표 — /chuhap/과 같은 틀. 자료: data.txt + build.py(요강 시각 · 접수 사이트 날짜 대조) */
+:root{
+  --bg:#F6F2E9; --grid:rgba(22,35,63,.055); --paper:#FFFDF8; --sunk:#EFE9DC; --line:#E2DCCD;
+  --fg:#16233F; --sub:#5F6A82; --clay:#A84D1F; --clay-soft:#F3E2D7; --navy:#16233F; --on-navy:#F6F2E9; --ok:#2C6E5A;
+  --f-display:'Gowun Batang','Nanum Myeongjo','AppleMyungjo',serif;
+  --f-body:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#202A3F; --grid:rgba(245,241,232,.035); --paper:#34425E; --sunk:#232E45; --line:#4B5A78;
+  --fg:#F5F1E8; --sub:#BCC4D4; --clay:#F0A679; --clay-soft:#493F48; --navy:#F5F1E8; --on-navy:#202A3F; --ok:#97D8C0;
+  color-scheme:dark;--on-ac:#241208}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;
+  background-image:repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 28px)}
+.wrap{max-width:760px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:26px}
+a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:4px}
+.nw{white-space:nowrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--sub)}
+.brand svg{width:30px;height:30px;flex:none}
+.homea{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.tophome{margin-left:auto;font-size:13px;font-weight:600;color:var(--clay);text-decoration:none;white-space:nowrap}
+.themebtn{margin-left:8px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--fg);font-size:.82rem;font-weight:600;flex:none}
+header{display:flex;flex-direction:column;gap:12px}
+.week{display:inline-flex;align-self:flex-start;font-size:13px;font-weight:600;color:var(--clay);background:var(--clay-soft);border-radius:999px;padding:4px 12px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,6.6vw,40px);line-height:1.28;margin:0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--clay)}
+.lede{margin:0;color:var(--sub)}
+h2{font-family:var(--f-display);font-size:1.35rem;line-height:1.4;margin:0}
+section{display:flex;flex-direction:column;gap:12px}
+/* 고르기 */
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.slot{position:relative;background:var(--paper);border:2px solid var(--navy);border-radius:14px;padding:10px 12px;min-height:88px;display:flex;flex-direction:column;gap:2px}
+.slot label,.slot .g{font-size:.8rem;font-weight:700;color:var(--clay)}
+.slot input{width:100%;font:inherit;font-size:16px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--fg);padding:6px 0;border-radius:0}
+.slot input::placeholder{color:var(--sub)}
+.slot.on{border-color:var(--line)}.slot input:focus-visible{outline:0}.slot:not(.on):focus-within{border-color:var(--clay)}
+.slot b{font-size:1.08rem;line-height:1.35;padding-right:26px}.slot small{color:var(--sub);font-size:.84rem}
+.slot .x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;background:none;color:var(--sub);font-size:1.1rem;line-height:1}
+.sug{position:absolute;left:-2px;right:-2px;top:100%;z-index:9;margin:4px 0 0;padding:4px;list-style:none;background:var(--paper);border:1px solid var(--navy);border-radius:12px;max-height:264px;overflow:auto;box-shadow:0 10px 24px rgba(22,35,63,.16)}
+.sug button{width:100%;text-align:left;border:0;background:none;color:var(--fg);padding:9px 10px;border-radius:8px;display:flex;justify-content:space-between;gap:8px;font-size:.95rem}
+.sug button:hover,.sug button.hi{background:var(--sunk)}.sug small{color:var(--sub);white-space:nowrap}
+.sug p{margin:0;padding:8px 10px;font-size:.86rem;color:var(--sub)}
+.hint{margin:0;font-size:.88rem;color:var(--sub)}
+.lnk{border:0;background:none;padding:0;color:var(--clay);text-decoration:underline;text-underline-offset:3px}
+/* 시간표 */
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;gap:14px}
+.sheet .top{display:flex;flex-direction:column;gap:2px;border-bottom:2px solid var(--navy);padding-bottom:12px}
+.sheet .top small{color:var(--sub);font-size:.86rem}
+.sheet .top b{font-family:var(--f-display);font-size:1.4rem;line-height:1.4}
+.sheet .top b em{font-style:normal;color:var(--clay)}
+.tip{margin:0;background:var(--clay-soft);border-radius:12px;padding:11px 14px;font-size:.94rem}
+.tip p{margin:0}.tip p+p{margin-top:6px}.tip b{color:var(--clay)}
+.day h3{margin:4px 0 2px;font-size:1rem;font-weight:700}
+.day ol{list-style:none;margin:0;padding:0}
+.ev{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.ev time{font-weight:600;font-variant-numeric:tabular-nums;color:var(--sub);padding-top:1px}
+.ev b{font-weight:600}.ev small{display:block;color:var(--sub);font-size:.84rem;line-height:1.5}
+.ev.c time,.ev.c b{color:var(--clay);font-weight:700}.ev.c b{font-size:1.08rem}
+.ev.k{background:var(--clay-soft);border-radius:10px;padding:10px 12px;margin:2px -12px;border-top-color:transparent}.ev.k+.ev{border-top-color:transparent}
+.ev.k time{color:var(--fg)}
+.ev.past{opacity:.5}
+.act{display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1 1 150px;text-align:center;font-weight:700;padding:12px;border-radius:12px;border:1px solid var(--navy);background:var(--paper);color:var(--navy)}
+.btn.p{background:var(--navy);color:var(--on-navy)}
+.fine{margin:0;font-size:.8rem;color:var(--sub)}
+/* 전체 대학 */
+.sbox input{width:100%;font:inherit;font-size:17px;padding:13px 14px;border-radius:14px;border:2px solid var(--navy);background:var(--paper);color:var(--fg)}
+.sbox input::placeholder{color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font-size:.84rem;font-weight:600;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--fg)}
+.chips button[aria-pressed="true"]{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+.grp h3{font-size:1.02rem;margin:8px 0 0;padding-bottom:4px;border-bottom:2px solid var(--navy);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.grp h3 small{font-weight:600;font-size:.82rem;color:var(--sub)}
+.grp.e h3{color:var(--clay);border-color:var(--clay)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.row b{font-weight:600}.row small{display:block;font-size:.84rem;color:var(--sub);line-height:1.5}
+.add{display:flex;gap:5px}
+.add button{min-width:38px;height:36px;padding:0 6px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--fg);font-size:.88rem;font-weight:600}
+.add button[aria-pressed="true"]{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+.grp h3 button{flex:1;display:flex;justify-content:space-between;align-items:baseline;gap:8px;border:0;background:none;color:inherit;font-weight:700;padding:4px 0;text-align:left}.grp h3 i{font-style:normal;color:var(--clay);text-decoration:underline;text-underline-offset:3px;margin-left:4px}
+.nm{margin:0;padding:8px 0 6px;font-size:.9rem;color:var(--sub)}
+#list{display:flex;flex-direction:column;gap:10px}
+.how{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:.94rem;gap:8px}
+.how h2{font-family:var(--f-body);font-size:1.04rem}
+.how ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}.how b{color:var(--clay)}
+.an{background:var(--navy);color:var(--on-navy);border-radius:18px;padding:18px;gap:10px}
+.an p{margin:0;font-size:.92rem;opacity:.92}
+.an a.big{display:block;text-align:center;background:var(--on-navy);color:var(--navy);text-decoration:none;font-weight:700;padding:12px;border-radius:12px}
+.an a.s{text-align:center;font-size:.9rem;font-weight:600;text-underline-offset:3px}
+.foot{font-size:.8rem;color:var(--sub);border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}.foot p{margin:0}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(12,18,34,.78);display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px;overflow:auto}
+.ov img{max-width:min(420px,100%);height:auto;border-radius:12px}.ov p{margin:0;color:#fff;font-weight:600;text-align:center}
+.ov div{display:flex;gap:8px}.ov a,.ov button{padding:11px 20px;border-radius:12px;border:0;background:#FFFDF8;color:#16233F;font-weight:700;text-decoration:none}
+@media (max-width:600px){.slots{grid-template-columns:1fr;gap:8px}.slot{min-height:0;padding:9px 12px}.slot.on{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline;column-gap:4px}.slot.on small{grid-column:2}.slot input{border:0;padding:4px 0}.sheet{padding:16px 16px 14px}}
+</style></head><body>
+<div class="wrap">
+  <div class="brand">
+    <a href="/" class="homea" data-t="홈으로_로고" aria-label="우리동네 입시연구소 홈페이지로"><svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="4" y="4" width="56" height="56" rx="14" fill="var(--paper)" stroke="var(--sub)" stroke-width="3.5" opacity=".9"/>
+      <path d="M22 4v56M42 4v56M4 24h56M4 44h56" stroke="var(--line)" stroke-width="2"/>
+      <path d="M15 49c10-1 16-8 22-18 4-7 6-11 9-14" fill="none" stroke="var(--navy)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="47" cy="16" r="7" fill="var(--clay)"/>
+    </svg>우리동네 입시연구소</a><a href="/" class="tophome" data-t="홈으로_위">← 홈페이지</a><button type="button" class="themebtn" id="themebtn" aria-label="화면 밝기 바꾸기"><span id="themeico">🌙</span><span id="themetxt">어둡게</span></button>
+  </div>
+  <header>
+    <span class="week">무료 · 원서 마감 시간표</span>
+    <h1>내 정시 원서, <em class="nw">언제까지</em> 넣어야 할까</h1>
+    <p class="lede">쓸 대학 세 곳을 고르면 <span class="nw">마지막 경쟁률 공개,</span> <span class="nw">원서 마감,</span> <span class="nw">최종 경쟁률,</span> <span class="nw">서류 마감을</span> <span class="nw">시간 순서로</span> 정리해 드립니다.</p>
+  </header>
+
+  <section aria-label="대학 고르기">
+    <div class="slots" id="slots"></div>
+    <p class="hint" id="hint">한 곳만 골라도 됩니다. <button type="button" class="lnk" id="demo" data-t="마감_예시">예시로 먼저 보기</button></p>
+  </section>
+
+  <section class="sheet" id="sheet" aria-live="polite" hidden></section>
+
+  <section id="all" aria-labelledby="all-h">
+    <h2 id="all-h">대학별 마감 시각 <span class="nw">모두 보기</span></h2>
+    <div class="sbox"><input id="q" type="search" placeholder="대학 이름으로 찾기" autocomplete="off" aria-label="대학 이름으로 찾기"></div>
+    <div class="chips" id="gc" aria-label="모집군"><button type="button" data-g="" aria-pressed="true">전체</button><button type="button" data-g="가" aria-pressed="false">가군</button><button type="button" data-g="나" aria-pressed="false">나군</button><button type="button" data-g="다" aria-pressed="false">다군</button></div>
+    <div id="list"></div>
+  </section>
+
+  <section class="how">
+    <h2>원서 넣기 전에 알아 둘 것</h2>
+    <ul>
+      <li><b>마감 3시간 전</b> 숫자가 마감 전에 볼 수 있는 마지막 경쟁률입니다. 올해는 모든 대학이 이 기준을 따르고, 최종 경쟁률은 마감 다음 날 오전 9시에 나옵니다.</li>
+      <li>그래서 <b>1월 6일에 마감하는 대학</b>의 최종 경쟁률은, 1월 7일에 마감하는 대학의 원서를 쓰기 전에 볼 수 있습니다.</li>
+      <li><b>전형료 결제까지</b> 마쳐야 접수가 끝납니다. 결제한 뒤에는 대학이나 학과를 바꾸거나 취소할 수 없습니다.</li>
+      <li>마지막 한 시간은 접속이 몰립니다. 공통원서와 사진은 <b>접수 시작 전에</b> 미리 저장해 두세요.</li>
+      <li>요강이 나온 뒤 마감이 바뀐 대학도 있습니다. <b>경북대</b>는 1/6에서 <span class="nw">1/7 18:00로,</span> <b>순천대</b>는 18:00에서 <span class="nw">21:00로</span> 늦춰졌습니다.</li>
+    </ul>
+  </section>
+
+  <section class="an" aria-label="우리동네 정시분석기">
+    <h2>세 곳을 아직 못 정했다면</h2>
+    <p>내 점수로 학과마다 작년 합격선과 얼마나 차이 나는지, 여러 해 동안 어떻게 움직였는지 먼저 살펴보세요.</p>
+    <a class="big" href="/jeongsi/" data-t="마감_정시분석기">우리동네 정시분석기 보기 ›</a>
+    <a class="s" href="https://uridongne-jeongsi.pages.dev/?go=free" data-t="마감_무료계산">무료로 환산점수만 계산하기</a>
+  </section>
+
+  <div class="foot">
+    <p>마감 시각과 서류 마감: 각 대학 2027학년도 정시모집요강. 접수 날짜는 2026년 12월 27일에 원서접수 사이트 목록과 대조했습니다. 대학이 일정을 바꿀 수 있으니, <b>원서를 넣기 전에 입학처 공지를 한 번 더 확인하세요.</b></p>
+    <p>경쟁률 공개 시각: 교육부가 2026년 12월에 발표한 기준. 서류 마감은 서류를 내야 하는 지원자(검정고시, 특별전형 등)만 해당하고, 전형에 따라 더 이를 수 있습니다.</p>
+    <p>작년 경쟁률: 접수 마지막 날 언론에 실린 대학별 경쟁률과 대학어디가의 최종 경쟁률을 같은 모집단위끼리 더해 비교한 값입니다. 대학 전체 발표와 조금 다를 수 있습니다.</p>
+    <p>「시각은 입학처 확인」인 13곳은 요강에서 마감 시각을 찾지 못한 대학입니다. 본교에서만 접수하는 일부 신학대학과 특수대학은 넣지 않았습니다.</p>
+    <p>우리동네 입시연구소 · <a href="/">uridongne-ipsi.co.kr</a></p>
+  </div>
+</div>
+<div class="ov" id="ov" hidden></div>
+<script>
+(function(){
+/* [이름, 군, 시작일, 마감일, 마감 시각(''=요강에 시각 없음), 서류 마감, 별칭, 작년[몇 시간 전, 직전, 최종, 배수]] */
+var D=[["서울대","나",4,6,"18:00","1/7(목) 18:00","서울대학교",[3.0,2.16,3.82,1.77]],["연세대","가나",4,6,"17:00","1/7(목) 17:00","연대 신촌"],["고려대","가",4,6,"18:00","온라인 1/6(수) 18:00","고대 안암",[3.0,1.54,4.07,2.65]],["성균관대","가나다",4,7,"18:00","1/8(금) 14:00","성대 성균대",[8.0,1.85,5.7,3.07]],["서강대","나다",4,7,"18:00","1/11(월) 17:00","",[3.0,5.0,8.81,1.76]],["한양대","가나다",4,7,"18:00","1/8(금) 17:00","",[8.0,1.62,6.55,4.04]],["이화여대","가나다",4,6,"17:00","1/7(목) 17:00","이대 이화여자대"],["중앙대","가나다",4,7,"18:00","1/8(금) 16:00","중대 안성 다빈치"],["경희대","가나",5,7,"18:00","1/11(월) 17:00","국제캠",[4.0,1.86,4.24,2.28]],["한국외대","가나다",5,7,"17:00","1/8(금) 17:00","외대 한국외국어대"],["서울시립대","가나",4,6,"18:00","1/7(목) 소인까지","시립대"],["건국대","가나다",5,7,"17:00","1/8(금) 17:00","건대",[3.0,4.07,7.14,1.75]],["동국대","가나다",5,7,"17:00","1/8(금)",""],["홍익대","가나다",4,7,"18:00","1/8(금) 16:00","홍대 세종",[3.0,4.99,8.93,1.79]],["서울과기대","가나다",4,7,"18:00","1/11(월) 18:00","과기대 서울과학기술대"],["숙명여대","가나",5,7,"17:00","1/8(금)","숙대 숙명여자대",[2.0,2.22,4.27,1.92]],["인하대","가나다",4,7,"18:00","1/13(수) 17:00","",[4.0,2.5,5.24,2.09]],["아주대","나다",4,7,"18:00","1/12(화) 18:00","",[1.0,4.45,5.35,1.2]],["부산대","가나다",5,7,"18:00","1/8(금) 12:00",""],["부산대 초등교육(연제)","나",4,7,"17:00","1/8(금)","부산교대 부산교육대"],["경북대","가나",4,7,"18:00","1/7(목) 18:00",""],["국민대","가나다",4,7,"18:00","1/12(화) 18:00",""],["숭실대","가나다",4,7,"18:00","1/8(금) 17:00","",[4.0,2.45,5.48,2.23]],["세종대","가나다",4,7,"18:00","1/8(금) 18:00",""],["단국대","가나다",4,6,"18:00","1/8(금) 18:00","단대 죽전 천안",[4.0,2.28,5.18,2.27]],["부경대","가나다",4,7,"18:00","1/11(월) 18:00","국립부경대"],["광운대","가나다",4,7,"17:00","1/8(금) 소인까지",""],["명지대","가나다",4,7,"17:00","1/8(금) 소인까지","명대"],["상명대(서울)","가나",4,7,"18:00","1/11(월) 14:00",""],["상명대(천안)","가나",4,7,"18:00","1/8(금) 17:00",""],["가톨릭대","가나다",4,7,"18:00","1/11(월)","카톨릭대 성심 성의"],["서울여대","가나다",4,7,"18:00","1/13(수) 10:00","서울여자대"],["성신여대","가나다",4,7,"18:00","1/8(금)","성신여자대"],["인천대","가나다",4,7,"18:00","1/11(월) 17:00","국립인천대"],["한양대(ERICA)","가나다",5,7,"18:00","1/8(금) 18:00","에리카 안산"],["한국항공대","가나다",4,7,"18:00","1/11(월) 12:00","항공대"],["한국공학대","가나다",4,7,"18:00","1/8(금) 15:00","산기대 산업기술대"],["동덕여대","가나다",4,7,"18:00","1/11(월) 18:00","동덕여자대"],["덕성여대","가나다",4,7,"18:00","1/13(수) 소인까지","덕성여자대"],["한성대","가나다",4,7,"18:00","1/8(금) 17:00",""],["서경대","가나다",4,7,"18:00","1/8(금) 16:00",""],["삼육대","가나다",4,7,"18:00","1/11(월) 17:00",""],["가천대","가나다",4,7,"18:00","1/8(금) 13:00",""],["경기대","가나다",4,7,"17:00","1/8(금) 17:00",""],["충남대","가나",4,7,"18:00","1/8(금)",""],["전남대","가나다",4,7,"18:00","1/8(금) 18:00","여수"],["전북대","가나",4,7,"19:00","1/11(월) 18:00",""],["충북대","가나다",4,7,"19:00","1/13(수) 18:00",""],["경상국립대","가나다",4,7,"18:00","1/8(금) 도착까지","경상대 진주"],["강원대","가나다",4,7,"20:00","1/8(금) 12:00","춘천 삼척 강릉원주대 강릉 원주"],["제주대","나다",4,7,"18:00","1/12(화) 18:00",""],["서울교대","나",4,7,"18:00","1/8(금) 소인까지","서울교육대"],["경인교대","나",4,7,"18:00","1/12(화) 소인까지","경인교육대"],["한국교원대","가",5,7,"18:00","1/12(화) 도착까지","교원대"],["한국체대","가",5,7,"16:00","1/11(월) 18:00","한체대 한국체육대"],["고려대(세종)","가나다",4,7,"18:00","1/8(금) 18:00","고대세종"],["연세대(미래)","가나",4,7,"17:00","1/8(금) 13:00","원주 연대미래"],["울산대","가나다",4,7,"18:00","1/8(금) 18:00",""],["한국기술교육대","가나다",4,7,"19:00","1/12(화) 소인까지","한기대 코리아텍"],["한밭대","가나다",4,7,"18:00","1/11(월) 17:00","국립한밭대"],["한국교통대","가다",4,7,"18:00","1/13(수) 18:00","교통대 국립한국교통대"],["금오공대","가나다",4,7,"19:00","1/11(월) 소인까지","국립금오공과대"],["한국해양대","가다",4,7,"18:00","1/11(월) 18:00","해양대 국립한국해양대"],["창원대","가나다",4,7,"18:00","1/8(금) 소인까지","국립창원대"],["공주대","가나",4,7,"18:00","1/11(월) 18:00","국립공주대"],["순천대","가다",4,7,"21:00","1/12(화) 18:00","국립순천대"],["목포대","가나다",4,7,"18:00","1/13(수) 18:00","국립목포대"],["군산대","가다",4,7,"20:00","1/11(월) 18:00","국립군산대"],["경국대","가나다",4,7,"21:00","1/12(화) 18:00","안동대 국립경국대"],["한경국립대","다",4,7,"18:00","1/13(수) 18:00","한경대"],["목포해양대","가",4,7,"18:00","1/11(월) 18:00","국립목포해양대"],["대구교대","나",4,7,"18:00","1/13(수) 18:00","대구교육대"],["광주교대","나",4,7,"18:00","","광주교육대"],["공주교대","나",5,7,"16:00","1/8(금)","공주교육대"],["전주교대","나",4,7,"17:00","1/11(월) 도착까지","전주교육대"],["청주교대","나",4,7,"17:00","1/8(금) 18:00","청주교육대"],["춘천교대","나",4,7,"17:00","1/14(목) 18:00","춘천교육대"],["진주교대","나",4,7,"18:00","1/8(금) 소인까지","진주교육대"],["동아대","가나다",4,7,"18:00","1/13(수) 17:00",""],["영남대","가나다",4,7,"18:00","1/11(월) 17:00",""],["계명대","가나다",4,7,"18:00","1/8(금) 18:00",""],["조선대","가나",4,7,"18:00","1/11(월) 17:00",""],["인제대","가다",4,7,"18:00","1/8(금) 17:00",""],["경성대","가나다",4,7,"18:00","1/11(월) 소인까지",""],["동의대","가나다",4,7,"18:00","1/14(목)",""],["순천향대","가나다",4,7,"19:00","1/12(화) 17:00",""],["한림대","가나다",4,7,"20:00","1/8(금) 17:00",""],["경남대","가나다",4,7,"18:00","1/15(금) 17:00",""],["고신대","나다",4,7,"18:00","1/14(목) 18:00",""],["대구가톨릭대","가나다",4,7,"18:00","1/11(월) 18:00","대가대"],["대구대","가나다",4,7,"18:00","1/11(월) 17:00",""],["한동대","다",4,7,"18:00","1/8(금) 18:00",""],["동국대(WISE)","가다",4,7,"18:00","1/8(금) 18:00","경주 와이즈"],["건국대(글로컬)","다",4,7,"19:00","1/8(금) 17:00","충주"],["가톨릭관동대","나다",4,7,"23:30","1/13(수) 17:00","관동대"],["원광대","가나다",4,7,"18:00","1/13(수) 17:00",""],["부산외대","가나",4,7,"18:00","1/12(화) 16:00","부산외국어대"],["을지대","가나다",4,7,"18:00","1/14(목) 17:00",""],["차의과학대","나다",4,7,"18:00","1/8(금)","차의과대 차의대"],["대구한의대","가나",4,7,"18:00","1/14(목) 17:00",""],["동서대","가나다",4,7,"18:00","1/11(월) 17:00",""],["동명대","가나다",4,7,"18:00","1/13(수) 18:00",""],["신라대","가나다",4,7,"18:00","1/14(목) 17:00",""],["부산가톨릭대","가나다",4,7,"18:00","1/13(수) 17:00",""],["수원대","나다",4,7,"18:00","1/14(목) 도착까지",""],["용인대","나",4,7,"18:00","1/15(금) 15:00",""],["한남대","가나다",4,7,"19:00","1/14(목) 17:00",""],["대전대","가나다",4,7,"20:00","1/15(금) 17:00",""],["우송대","가나다",4,7,"19:00","1/11(월) 17:00",""],["목원대","가나다",4,7,"21:00","1/15(금) 17:00",""],["호서대","가나다",4,7,"18:00","1/12(화) 소인까지",""],["선문대","나다",4,7,"19:00","1/11(월) 18:00",""],["남서울대","가나다",4,7,"18:00","",""],["백석대","가나",4,7,"18:00","1/14(목) 13:00",""],["상지대","가나다",4,7,"22:00","1/8(금) 16:00",""],["세명대","나다",4,7,"22:00","1/14(목) 17:00",""],["청주대","가나다",4,7,"21:00","1/15(금)",""],["서원대","가나다",4,7,"21:00","1/14(목) 17:00",""],["대진대","가나다",4,7,"18:00","1/13(수) 17:00",""],["성결대","가나다",4,7,"18:00","1/12(화) 16:00",""],["한세대","가다",4,7,"18:00","1/12(화) 17:00",""],["한신대","가다",4,7,"18:00","1/18(월) 17:00",""],["안양대","나다",4,7,"18:00","1/13(수) 17:00",""],["평택대","가나다",4,7,"18:00","1/14(목) 소인까지",""],["협성대","가나다",4,7,"18:00","1/11(월) 15:00",""],["신한대","가나다",4,7,"23:59","1/12(화) 18:00",""],["강남대","가나다",4,7,"18:00","1/11(월) 17:00",""],["성공회대","가나다",4,7,"18:00","1/13(수) 17:00",""],["서울신대","가나다",4,7,"18:00","1/12(화) 16:00","서울신학대"],["나사렛대","가나다",4,7,"18:00","1/11(월) 17:00",""],["건양대","가나다",4,7,"18:00","1/14(목) 16:00",""],["한서대","가나다",4,7,"18:00","1/14(목) 17:00",""],["중부대","가나다",4,7,"","1/18(월) 17:00",""],["극동대","나다",4,7,"","",""],["우석대","나다",4,7,"18:00","1/11(월) 소인까지",""],["전주대","가나다",4,7,"18:00","1/12(화) 18:00",""],["호남대","나",4,7,"18:00","1/15(금) 17:00",""],["광주대","가다",4,7,"18:00","1/15(금) 18:00",""],["동신대","가다",4,7,"18:00","1/15(금) 18:00",""],["경일대","가나다",4,7,"18:00","1/13(수) 18:00",""],["경운대","가나다",4,7,"20:00","1/15(금)",""],["김천대","가",4,7,"17:00","1/11(월) 17:00",""],["동양대","가나다",4,7,"20:00","1/15(금)",""],["위덕대","나다",4,7,"","1/14(목)",""],["창신대","가",4,7,"18:00","1/13(수) 18:00",""],["한라대","가나다",4,7,"23:59","1/13(수) 소인까지",""],["경동대","가나다",4,7,"24:00","1/8(금)",""],["강서대","나다",4,7,"17:00","1/14(목) 18:00",""],["유원대","가다",4,7,"","1/13(수) 도착까지",""],["중원대","가",4,7,"18:00","1/13(수) 17:00",""],["청운대","",4,7,"19:00","1/8(금) 도착까지",""],["세한대","가나",4,7,"18:00","1/14(목)",""],["송원대","가나",4,7,"18:00","1/15(금)",""],["초당대","가나다",4,7,"18:00","1/14(목) 18:00",""],["남부대","가나",4,7,"18:00","1/14(목) 18:00",""],["광주여대","가나",4,7,"20:00","1/15(금)","광주여자대"],["한국성서대","다",4,7,"18:00","1/14(목) 17:00","성서대"],["서울기독대","나다",4,7,"","1/15(금) 소인까지",""],["루터대","다",4,7,"","1/12(화) 16:00",""],["칼빈대","다",4,7,"16:00","1/14(목) 16:00",""],["아신대","나",4,7,"18:00","1/14(목) 소인까지",""],["예수대","다",4,7,"17:00","1/14(목)",""],["신경주대","가",4,7,"18:00","1/15(금)",""],["제주국제대","가",4,7,"18:00","1/14(목) 17:00",""],["대구예술대","가나",4,7,"18:00","1/8(금) 17:00",""],["추계예대","가나다",4,7,"18:00","1/12(화) 17:00","추계예술대"],["금강대","다",4,7,"20:00","1/15(금) 17:00",""],["가톨릭꽃동네대","나",4,7,"21:00","1/14(목) 17:00","꽃동네대"],["가야대","다",4,7,"18:00","",""],["화성의과학대","다",4,7,"19:00","1/18(월)",""],["호원대","가나",4,7,"18:00","1/14(목)",""],["서울한영대","나",4,7,"18:00","1/13(수) 17:00",""],["감리교신학대","나",4,7,"17:00","1/8(금) 17:00","감신대"],["총신대","가다",4,7,"18:00","1/12(화) 17:00",""],["장로회신학대","나다",4,7,"18:00","1/7(목) 18:00","장신대"],["서울장신대","다",4,7,"18:00","",""],["부산장신대","가",4,7,"21:00","1/15(금) 17:00",""],["호남신학대","가",4,7,"17:00","1/11(월)","호남신대"],["한국침례신학대","다",4,6,"18:00","1/8(금) 17:00","침신대"],["목포가톨릭대","가",4,7,"","",""],["인천가톨릭대","나다",4,7,"18:00","1/12(화) 18:00",""],["배재대","가나다",4,7,"","",""],["영산대","가다",4,7,"","","와이즈유"],["광신대","가",4,7,"","",""],["대신대","다",4,7,"","",""],["예원예술대","가나다",4,7,"","","예원예대"],["한일장신대","나",4,7,"","",""]];
+var G=['가','나','다'],HK={'가':'ga','나':'na','다':'da'},W=['일','월','화','수','목','금','토'],P={'가':null,'나':null,'다':null};
+var $=function(i){return document.getElementById(i)},H=36e5;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function nz(s){return String(s||'').normalize('NFC').toLowerCase().replace(/[\s·.,()\-]+/g,'').replace(/^국립/,'').replace(/대학교?/g,'대').replace(/여자대/g,'여대').replace(/교육대$/,'교대')}
+function at(d,t){var a=t.split(':');return Date.UTC(2027,0,d,+a[0]-9,+a[1])}
+function k(ms){var x=new Date(ms+9*H);return{m:x.getUTCMonth()+1,d:x.getUTCDate(),w:W[x.getUTCDay()],t:('0'+x.getUTCHours()).slice(-2)+':'+('0'+x.getUTCMinutes()).slice(-2)}}
+function dl(u){return '1/'+u[3]+'('+W[new Date(Date.UTC(2027,0,u[3])).getUTCDay()]+')'}
+function end(u){return u[4]?at(u[3],u[4]):null}
+function last(u){return u[4]?at(u[3],u[4]==='23:59'?'24:00':u[4])-3*H:null}
+function fin(u){return at(u[3]+1,'09:00')}
+function track(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(e){}}
+D.forEach(function(u){u.k=[nz(u[0])].concat(u[6]?u[6].split(' ').map(nz):[])});
+function has(u,g){return !u[1]||u[1].indexOf(g)>=0}
+function search(q,g){var n=nz(q);if(!n)return g?[]:D.slice();
+  return D.map(function(u){var s=-1;u.k.forEach(function(x,i){var v=x===n?0:x.indexOf(n)===0?1:x.indexOf(n)>0?2:-1;if(v>=0&&(s<0||v<s))s=v});return[s,u]}).filter(function(a){return a[0]>=0&&(!g||has(a[1],g))}).sort(function(a,b){return a[0]-b[0]}).map(function(a){return a[1]})}
+function exact(q){var n=nz(q);if(!n)return null;for(var i=0;i<D.length;i++)if(D[i].k[0]===n)return D[i];for(i=0;i<D.length;i++)if(D[i].k.indexOf(n)>=0)return D[i];return null}
+
+/* 고르기 */
+function slots(focus){
+  $('slots').innerHTML=G.map(function(g){var u=P[g];
+    return u?'<div class="slot on"><span class="g">'+g+'군</span><b>'+esc(u[0])+'</b><small>'+dl(u)+' '+(u[4]||'시각은 입학처 확인')+' 마감</small><button type="button" class="x" data-x="'+g+'" data-t="마감_빼기" aria-label="'+g+'군 '+esc(u[0])+' 빼기">✕</button></div>'
+    :'<div class="slot"><label for="i'+HK[g]+'">'+g+'군</label><input id="i'+HK[g]+'" data-g="'+g+'" type="text" placeholder="대학 이름" autocomplete="off"><ul class="sug" hidden></ul></div>'}).join('');
+  if(focus){var i=$('i'+HK[focus]);if(i)i.focus()}
+  $('hint').hidden=G.some(function(g){return P[g]});}
+function sug(inp){var ul=inp.nextElementSibling,g=inp.dataset.g,v=inp.value;if(!nz(v)){ul.hidden=true;return}
+  var r=search(v,g).slice(0,8);
+  ul.innerHTML=r.length?r.map(function(u,i){return '<li><button type="button" class="'+(i?'':'hi')+'" data-p="'+D.indexOf(u)+'" data-g="'+g+'" data-t="마감_고르기"><span>'+esc(u[0])+'</span><small>'+dl(u)+(u[4]?' '+u[4]:'')+'</small></button></li>'}).join('')
+   :'<li><p>'+(search(v).length?esc(search(v)[0][0])+'은(는) '+g+'군 모집이 없습니다.':'목록에 없는 대학입니다. 이름을 다시 확인해 주세요.')+'</p></li>';
+  ul.hidden=false}
+function pick(g,u,quiet){P[g]=u;if(u&&!quiet)track('magam_pick',{uni:u[0],gun:g});save();draw()}
+function save(){var h=G.filter(function(g){return P[g]}).map(function(g){return HK[g]+'='+encodeURIComponent(P[g][0])}).join('&');
+  try{history.replaceState(null,'',location.pathname+location.search+(h?'#'+h:''))}catch(e){}
+  try{localStorage.setItem('ud-magam',h)}catch(e){}}
+function load(h){var ok=false;String(h||'').replace(/^#/,'').split('&').forEach(function(p){var a=p.split('=');G.forEach(function(g){if(a[0]===HK[g]&&a[1]){var u=null;try{u=exact(decodeURIComponent(a[1]))}catch(e){}if(u&&has(u,g)){P[g]=u;ok=true}}})});return ok}
+
+/* 시간표 */
+function picks(){var o=[];G.forEach(function(g){var u=P[g];if(!u)return;var f=o.filter(function(x){return x.u===u})[0];if(f)f.g+='·'+g;else o.push({u:u,g:g})});return o}
+function ro(w){var c=w.charCodeAt(w.length-1);return (c>=0xAC00&&(c-0xAC00)%28)?'은':'는'}
+function events(ps){var E=[];
+  ps.forEach(function(p){var u=p.u,n=u[0],e=end(u),s=u[7];
+    if(e!==null){E.push({t:last(u),o:1,b:n+' 마지막 경쟁률 공개',s:s?'작년에는 마감 '+s[0]+'시간 전 '+s[1].toFixed(2)+' 대 1이 최종 '+s[2].toFixed(2)+' 대 1이 됐습니다'+(n==='단국대'?'(죽전)':''):''});
+      E.push({t:e,o:2,c:'c',l:u[4],day:u[3],b:n+' 원서 마감',s:p.g+'군 · 전형료 결제까지 이 시각 안에'})}
+    else E.push({t:at(u[3],'23:58'),o:2,c:'c',l:'확인',day:u[3],b:n+' 원서 마감',s:p.g+'군 · 마감 시각을 확인하지 못했습니다. 입학처에서 꼭 확인하세요'});
+    var later=ps.filter(function(q){return (end(q.u)||at(q.u[3],'18:00'))>fin(u)&&q.u!==u}).map(function(q){return q.u[0]});
+    E.push({t:fin(u),o:3,c:later.length?'k':'',b:n+' 최종 경쟁률',s:later.length?'이 숫자를 보고 '+later.join(', ')+' 원서를 정할 수 있습니다':''});
+    var m=/1\/(\d+)\((.)\)(?: (\d\d:\d\d))?( ?소인까지| ?도착까지)?/.exec(u[5]);
+    if(m)E.push({t:at(+m[1],m[3]||'23:59'),o:4,l:m[3]||'　',b:n+' 서류 마감',s:'해당자만'+(m[4]?' · '+(/소인/.test(m[4])?'우체국 소인이 이 날짜까지면 인정':'이 날짜까지 도착해야 인정'):'')+(/온라인/.test(u[5])?' · 온라인 제출 기준':'')})});
+  return E.sort(function(a,b){return a.t-b.t||a.o-b.o})}
+function left(ms){var m=Math.floor(ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?d+'일'+(h?' '+h+'시간':''):h?h+'시간 '+m%60+'분':m+'분'}
+function tips(ps){var f=ps.filter(function(p){return p.u[3]===6}),s=ps.filter(function(p){return p.u[3]===7}),N=function(a){return a.map(function(p){return '<b>'+esc(p.u[0])+'</b>'}).join(', ')},o=[];
+  var nm=function(a){return a[a.length-1].u[0].replace(/\(.*$/,'')};
+  if(f.length&&s.length)o.push(N(f)+ro(nm(f))+' 1월 6일에 먼저 마감합니다. 1월 7일 오전 9시에 나오는 최종 경쟁률을 보고 '+N(s)+' 원서를 정할 수 있습니다.');
+  else if(ps.length>1)o.push((ps.length>2?'세 곳':'두 곳')+' 모두 1월 '+ps[0].u[3]+'일에 마감합니다. 최종 경쟁률을 보고 정할 수 있는 곳이 없으니, 마감 3시간 전 숫자까지만 보고 정하게 됩니다.');
+  var l=ps.filter(function(p){return p.u[2]===5});if(l.length)o.push(N(l)+ro(nm(l))+' 1월 5일(화)부터 원서를 받습니다.');
+  return o}
+function draw(){slots();list();var ps=picks(),S=$('sheet');if(!ps.length){S.hidden=true;return}
+  var E=events(ps),now=Date.now(),nx=E.filter(function(e){return e.c==='c'&&e.t>now})[0],h='<div class="top"><small>'+(nx?'가장 가까운 마감까지 '+left(nx.t-now):'고른 대학의 원서 접수가 끝났습니다')+'</small><b>'+(nx?'<em>1/'+nx.day+'('+W[new Date(Date.UTC(2027,0,nx.day)).getUTCDay()]+') '+(nx.l==='확인'?'':nx.l)+'</em> '+esc(nx.b):'이제 최종 경쟁률과 서류를 확인하세요')+'</b></div>';
+  var T=tips(ps);if(T.length)h+='<div class="tip">'+T.map(function(t){return '<p>'+t+'</p>'}).join('')+'</div>';
+  var cur='';E.forEach(function(e){var x=e.day?{m:1,d:e.day,w:W[new Date(Date.UTC(2027,0,e.day)).getUTCDay()]}:k(e.t),d=x.m+'월 '+x.d+'일 '+x.w+'요일';if(d!==cur){if(cur)h+='</ol></div>';h+='<div class="day"><h3>'+d+'</h3><ol>';cur=d}
+    h+='<li class="ev '+(e.c||'')+(e.t<now?' past':'')+'"><time>'+(e.l||x.t)+'</time><div><b>'+esc(e.b)+'</b>'+(e.s?'<small>'+esc(e.s)+'</small>':'')+'</div></li>'});
+  h+='</ol></div><div class="act"><button type="button" class="btn p" id="img" data-t="마감_그림저장">그림으로 저장</button><button type="button" class="btn" id="cp" data-t="마감_링크복사">이 시간표 링크 복사</button></div><p class="fine">대학 일정은 바뀔 수 있습니다. 원서를 넣기 전에 입학처 공지를 한 번 더 확인하세요.</p>';
+  S.innerHTML=h;S.hidden=false}
+
+/* 전체 대학 */
+var F={q:'',g:'',o:{}};
+function row(u){var d=u[5]?'서류 '+u[5]:'서류 마감은 요강 확인';
+  return '<div class="row"><div><b>'+esc(u[0])+'</b><small>'+(u[2]===5?'1/5(화)부터 접수 · ':'')+esc(d)+(u[7]?' · <span class="nw">작년 마감 '+u[7][0]+'시간 전</span> <span class="nw">'+u[7][1].toFixed(2)+' → 최종 '+u[7][2].toFixed(2)+'</span>':'')+'</small></div><div class="add">'+G.filter(function(g){return has(u,g)}).map(function(g){var on=P[g]===u;return '<button type="button" data-a="'+D.indexOf(u)+'" data-g="'+g+'" data-t="마감_목록고르기" aria-pressed="'+on+'" aria-label="'+esc(u[0])+' '+g+'군으로 '+(on?'빼기':'넣기')+'">'+g+'</button>'}).join('')+'</div></div>'}
+function list(){var r=search(F.q).filter(function(u){return !F.g||has(u,F.g)}),M={},K=[];
+  r.forEach(function(u){var x=u[3]+' '+(u[4]||'99');if(!M[x]){M[x]=[];K.push(x)}M[x].push(u)});K.sort();
+  var one=nz(F.q)||r.length<=12,h='';K.forEach(function(x){var a=M[x],u=a[0],op=one||u[3]===6||F.o[x],ttl=dl(u)+' '+(u[4]||'시각은 입학처 확인');if(!nz(F.q))a.sort(function(p,q){return D.indexOf(p)-D.indexOf(q)});
+    h+='<div class="grp'+(u[3]===6?' e':'')+'">'+(one||u[3]===6?'<h3><span>'+ttl+'</span><small>'+a.length+'곳</small></h3>':'<h3><button type="button" data-o="'+x+'" data-t="마감_묶음열기" aria-expanded="'+!!op+'"><span>'+ttl+'</span><small>'+a.length+'곳 <i>'+(op?'접기':'펼치기')+'</i></small></button></h3>')
+      +(op?a.map(row).join(''):'<p class="nm">'+a.map(function(u){return '<span class="nw">'+esc(u[0])+'</span>'}).join(', ')+'</p>')+'</div>'});
+  $('list').innerHTML=h||'<p class="hint">찾는 대학이 없습니다. 이름을 다시 확인해 주세요.</p>'}
+
+/* 그림 */
+function image(){var ps=picks(),E=events(ps),c=document.createElement('canvas'),x=c.getContext('2d'),w=1080,L=72,B='"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif',T='"Gowun Batang","Nanum Myeongjo",serif';
+  function wrap(s,f,mw){x.font=f;var o=[],l='';s.split(' ').forEach(function(t){var n=l?l+' '+t:t;if(x.measureText(n).width>mw&&l){o.push(l);l=t}else l=n});if(l)o.push(l);return o}
+  function go(dr){var y=96;function tx(s,X,f,col){if(dr){x.font=f;x.fillStyle=col;x.fillText(s,X,y)}}
+    tx('내 원서 마감 시간표','72'*1,'700 58px '+T,'#16233F');y+=52;tx(ps.map(function(p){return p.g+'군 '+p.u[0]}).join('  ·  '),L,'600 30px '+B,'#5F6A82');y+=34;
+    if(dr){x.fillStyle='#16233F';x.fillRect(L,y,w-2*L,4)}y+=20;var cur='';
+    E.forEach(function(e){var q=e.day?{m:1,d:e.day,w:W[new Date(Date.UTC(2027,0,e.day)).getUTCDay()]}:k(e.t),d=q.m+'월 '+q.d+'일 '+q.w+'요일';
+      if(d!==cur){cur=d;y+=50;tx(d,L,'700 34px '+B,'#16233F');y+=20}
+      var ls=e.s?wrap(e.s,'400 27px '+B,w-L*2-150):[],hh=62+ls.length*38;
+      if(dr){if(e.c==='k'){x.fillStyle='#F3E2D7';x.fillRect(L-20,y+4,w-2*L+40,hh+6)}else{x.fillStyle='#E2DCCD';x.fillRect(L,y,w-2*L,2)}}
+      y+=46;var col=e.c==='c'?'#A84D1F':'#16233F';tx(e.l||q.t,L,'600 32px '+B,e.c==='c'?col:'#5F6A82');tx(e.b,L+150,(e.c==='c'?'700 36px ':'600 32px ')+B,col);
+      ls.forEach(function(s){y+=38;tx(s,L+150,'400 27px '+B,'#5F6A82')});y+=20});
+    y+=54;tx('원서를 넣기 전에 입학처 공지를 한 번 더 확인하세요.',L,'400 26px '+B,'#5F6A82');y+=40;tx('우리동네 입시연구소  uridongne-ipsi.co.kr/magam',L,'600 28px '+B,'#A84D1F');return y+56}
+  function run(){var h=go(false);c.width=w;c.height=h;x.fillStyle='#FFFDF8';x.fillRect(0,0,w,h);go(true);var s=c.toDataURL('image/png'),o=$('ov');
+    o.innerHTML='<p>그림을 길게 눌러 저장하거나 아래 단추를 누르세요</p><img alt="내 원서 마감 시간표 그림" src="'+s+'"><div><a href="'+s+'" download="내_원서_마감_시간표.png">내려받기</a><button type="button" id="ovx">닫기</button></div>';o.hidden=false;$('ovx').focus();track('magam_image',{n:ps.length})}
+  if(document.fonts&&document.fonts.load)Promise.all(['700 58px "Gowun Batang"','400 27px "IBM Plex Sans KR"','600 32px "IBM Plex Sans KR"','700 36px "IBM Plex Sans KR"'].map(function(f){return document.fonts.load(f,'내 원서 마감 시간표 '+E.map(function(e){return e.b+e.s}).join(''))})).then(run,run);else run()}
+
+document.addEventListener('input',function(e){var i=e.target;if(i.dataset&&i.dataset.g&&i.tagName==='INPUT')sug(i);if(i.id==='q'){F.q=i.value;list();clearTimeout(F.t);F.t=setTimeout(function(){if(nz(F.q))track('magam_search',{q:F.q.slice(0,30),n:search(F.q).length})},1500)}});
+document.addEventListener('keydown',function(e){var i=e.target;if(e.key==='Escape'){$('ov').hidden=true;document.querySelectorAll('.sug').forEach(function(s){s.hidden=true})}
+  if(!i.dataset||!i.dataset.g||i.tagName!=='INPUT')return;var bs=[].slice.call(i.nextElementSibling.querySelectorAll('button')),n=bs.findIndex(function(b){return b.classList.contains('hi')});
+  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&bs.length){e.preventDefault();bs[n].classList.remove('hi');n=(n+(e.key==='ArrowDown'?1:bs.length-1))%bs.length;bs[n].classList.add('hi');bs[n].scrollIntoView({block:'nearest'})}
+  if(e.key==='Enter'&&!e.isComposing&&bs[n]){e.preventDefault();choose(i.dataset.g,D[+bs[n].dataset.p])}});
+function choose(g,u){pick(g,u);var n=G.filter(function(x){return !P[x]&&G.indexOf(x)>G.indexOf(g)})[0];if(n&&innerWidth>600)slots(n)}
+document.addEventListener('click',function(e){var b=e.target.closest('button'),d=b&&b.dataset;
+  if(!e.target.closest('.slot'))document.querySelectorAll('.sug').forEach(function(s){s.hidden=true});
+  if(e.target===$('ov')){$('ov').hidden=true;return}
+  if(!b)return;
+  if(d.p)choose(d.g,D[+d.p]);
+  else if(d.x){pick(d.x,null);slots(d.x)}
+  else if(d.a){var u=D[+d.a];pick(d.g,P[d.g]===u?null:u)}
+  else if(b.closest('#gc')){F.g=d.g;document.querySelectorAll('#gc button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});list()}
+  else if(d.o){F.o[d.o]=!F.o[d.o];list()}
+  else if(b.id==='demo'){load('ga='+encodeURIComponent('연세대')+'&na='+encodeURIComponent('서강대')+'&da='+encodeURIComponent('중앙대'));draw()}
+  else if(b.id==='img')image();
+  else if(b.id==='ovx')$('ov').hidden=true;
+  else if(b.id==='cp'){save();var u2=location.href,ok=function(){b.textContent='복사했습니다';setTimeout(function(){b.textContent='이 시간표 링크 복사'},1800)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u2).then(ok,function(){prompt2(u2)});else prompt2(u2)}});
+function prompt2(t){var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');$('cp').textContent='복사했습니다'}catch(e){}i.remove()}
+window.addEventListener('hashchange',function(){P={'가':null,'나':null,'다':null};load(location.hash);draw()});
+
+if(!load(location.hash)){try{load(localStorage.getItem('ud-magam'))}catch(e){}}
+var q=new URLSearchParams(location.search).get('q');if(q){F.q=q;$('q').value=q}
+draw();if(q){track('magam_search',{q:q.slice(0,30),n:search(q).length});$('all').scrollIntoView()}
+setInterval(function(){if($('ov').hidden&&!$('sheet').hidden){var y=document.activeElement;if(!y||y.tagName!=='INPUT')draw()}},60000);
+})();
+(function(){
+  var root=document.documentElement,K='uridongne-theme';
+  function apply(t){root.setAttribute('data-theme',t);var d=t==='dark';document.getElementById('themeico').textContent=d?'☀️':'🌙';document.getElementById('themetxt').textContent=d?'밝게':'어둡게';}
+  var saved=null;try{saved=localStorage.getItem(K)}catch(e){}
+  apply(saved==='dark'?'dark':'light');
+  document.getElementById('themebtn').addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';apply(n);try{localStorage.setItem(K,n)}catch(e){}});
+})();
+</script>
+<script src="/track.js" defer></script>
+</body></html>
