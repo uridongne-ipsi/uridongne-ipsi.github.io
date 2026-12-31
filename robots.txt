@@ -1,3 +1,13 @@
+# AI 학습용 수집은 허락하지 않습니다. 검색용 로봇은 그대로 허용합니다.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: CCBot
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: meta-externalagent
+Disallow: /
+
 User-agent: *
 Allow: /
 
