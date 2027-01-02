@@ -7,7 +7,7 @@
   var isAn=/uridongne-jeongsi/.test(location.hostname)||window.UD_MENU_AN===1,B=isAn?H:"";
   if(window.UD_MENU_BASE!==undefined)B=window.UD_MENU_BASE;
   var seg=(location.pathname.match(/\/([a-z0-9]+)\/(index\.html)?$/)||[])[1]||"";
-  var cur=isAn?"an":({chuhap:"ch",jeongsi:"an",report:"an",seomyeon:"an",book:"paid",firstanswer:"paid",realanswer:"paid",parents:"paid","try":"solve",balpyo:"bp","2028":"d28",ask:"ask"})[seg]||"";
+  var cur=isAn?"an":({chuhap:"ch",jeongsi:"an",report:"an",seomyeon:"an",book:"paid",firstanswer:"paid",realanswer:"paid",shortanswer:"paid",parents:"paid","try":"solve",balpyo:"bp","2028":"d28",ask:"ask"})[seg]||"";
   /* 날짜 코드 — index.html과 같음 */
   var J8=window.UD_MENU_0108===1||now>=Date.parse("2027-01-08T00:00:00+09:00"),CH=now<Date.parse("2026-12-30T22:00:00+09:00");
   /* 정시 추합(/balpyo/)·2028 대입안내판(/2028/)이 올라간 뒤에만 true로 — 1/6에 첫 화면을 올릴 때 함께 바꿈 */
