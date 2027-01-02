@@ -7,7 +7,7 @@
   var isAn=/uridongne-jeongsi/.test(location.hostname)||window.UD_MENU_AN===1,B=isAn?H:"";
   if(window.UD_MENU_BASE!==undefined)B=window.UD_MENU_BASE;
   var seg=(location.pathname.match(/\/([a-z0-9]+)\/(index\.html)?$/)||[])[1]||"";
-  var cur=isAn?"an":({chuhap:"ch",jeongsi:"an",report:"an",seomyeon:"an",book:"paid",firstanswer:"paid",realanswer:"paid",parents:"paid","try":"solve",balpyo:"bp","2028":"d28"})[seg]||"";
+  var cur=isAn?"an":({chuhap:"ch",jeongsi:"an",report:"an",seomyeon:"an",book:"paid",firstanswer:"paid",realanswer:"paid",parents:"paid","try":"solve",balpyo:"bp","2028":"d28",ask:"ask"})[seg]||"";
   /* 날짜 코드 — index.html과 같음 */
   var J8=window.UD_MENU_0108===1||now>=Date.parse("2027-01-08T00:00:00+09:00"),CH=now<Date.parse("2026-12-30T22:00:00+09:00");
   /* 정시 추합(/balpyo/)·2028 대입안내판(/2028/)이 올라간 뒤에만 true로 — 1/6에 첫 화면을 올릴 때 함께 바꿈 */
@@ -16,7 +16,7 @@
   var swap=J8&&READY_BP;
   if(swap){M.push(["bp",B+"/balpyo/","정시 추합","메뉴_정시추합"]);if(READY_28)M.push(["d28",B+"/2028/","2028 대입안내판","메뉴_대입안내판"]);}else M.push(A);
   if(CH)M.push(["ch",B+"/chuhap/","수시 추합","메뉴_수시추합"]);
-  M.push(["calc",B+"/#calc","내신 계산","메뉴_내신계산"],["imosu",B+"/#imosu","모의고사 라인","메뉴_모의고사라인"],["info",B+"/#info","입시 정보","메뉴_입시정보"],["jaryo",B+"/#jaryo","자료함","메뉴_자료함"],["paid",B+"/#paid","책·학습 PDF","메뉴_책학습PDF"],["solve",B+"/#solve","풀어 보기","메뉴_풀어보기"],["ask",B+"/#ask","물어보기","메뉴_물어보기"]);
+  M.push(["calc",B+"/#calc","내신 계산","메뉴_내신계산"],["imosu",B+"/#imosu","모의고사 라인","메뉴_모의고사라인"],["info",B+"/#info","입시 정보","메뉴_입시정보"],["jaryo",B+"/#jaryo","자료함","메뉴_자료함"],["paid",B+"/#paid","책·학습 PDF","메뉴_책학습PDF"],["solve",B+"/#solve","풀어 보기","메뉴_풀어보기"],["ask",B+"/ask/","물어보기","메뉴_물어보기"]);
   function li(m){return '<a class="um-i'+(m[0]===cur?' on" aria-current="page':'')+'" data-k="'+m[0]+'" data-t="'+m[3]+'" href="'+m[1]+'">'+m[2]+'</a>';}
   var DR=[["home",B+"/","홈","메뉴_홈"]].concat(M,[["about",B+"/#about","운영자 소개","메뉴_운영자소개"]],swap?[A]:[]);
   var css='.um{--b:#F6F2E9;--k:#16233F;--l:#E3DCCC;--s:#F8F4EB;--p:#FFFDF8;--a:#A84D1F;--m:#55607A;--n:#16233F;--ni:#F6F2E9;--gl:rgba(22,35,63,.16);position:sticky;top:0;z-index:'+(isAn?8:20)+';background:rgba(246,242,233,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--l);font:400 15px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--k);word-break:keep-all}'
