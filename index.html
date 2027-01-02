@@ -3069,7 +3069,7 @@ if(pb){var K=function(d){return Math.floor((d+9*3600e3)/864e5)};var dd=K(D('2027
 if(t>=D('2027-01-08T00:00:00+09:00')){pb.hidden=true;pb.style.display='none';}
 else{/* 2026-12-27 사용자 결정: 반영 완료 + 남은 업데이트. 2026-12-28 성균관대 산식까지 반영해 괄호를 뺌(SK) *//* 2027-01-01 사용자 결정: 이월 진행 상황을 보임. 나머지 대학까지 다 넣으면 IW=true로 */var SK=false,IW=false,nx=[];nx.push('요강 수정(~1/7)');
 var dl=t>=D('2027-01-04T00:00:00+09:00')?'원서 접수 중 · 마감까지 '+(dd===0?'오늘(D-day)':'D-'+dd):'원서 마감까지 D-'+dd;
-pb.querySelector('.rv-m').innerHTML='<span class="nw2">'+dl+' ·</span> <span class="nw2">변환표준점수 반영 완료'+(SK?'(성균관대는 발표되는 대로)':'')+'</span><br><span class="nw2">'+(IW?'수시 이월 반영 완료':'수시 이월 115개 대학 반영(1/2) ·')+'</span> '+(IW?'':'<span class="nw2">나머지는 공고되는 대로</span>')+'<br><span class="nw2">남은 업데이트:</span> '+nx.map(function(x,i){return '<span class="nw2">'+x+(i<nx.length-1?' ·':'')+'</span>';}).join(' ');}}
+pb.querySelector('.rv-m').innerHTML='<span class="nw2">'+dl+' ·</span> <span class="nw2">변환표준점수 반영 완료'+(SK?'(성균관대는 발표되는 대로)':'')+'</span><br><span class="nw2">'+(IW?'수시 이월 반영 완료':'수시 이월 118개 대학 반영(1/2) ·')+'</span> '+(IW?'':'<span class="nw2">나머지는 공고되는 대로</span>')+'<br><span class="nw2">남은 업데이트:</span> '+nx.map(function(x,i){return '<span class="nw2">'+x+(i<nx.length-1?' ·':'')+'</span>';}).join(' ');}}
 var rv=document.getElementById('ud-pmrev');
 /* 2026-12-10 서면 상담 칸 가격·신청 문구(data-d11) */document.querySelectorAll('[data-d11]').forEach(function(e){if(up)e.innerHTML=e.getAttribute('data-d11');});
 var sf=document.getElementById('ud-smp-free');
